@@ -868,7 +868,7 @@ button:not(:disabled):active{transform:scale(.97)}
 .mm-cb{margin:18px 0 0;padding:16px;border-radius:20px;background:linear-gradient(135deg,#0B1B3F 0%,#14306B 100%);color:#F5D27A;display:flex;align-items:center;justify-content:space-between;gap:10px;box-shadow:0 10px 24px rgba(11,27,63,.35);border:1px solid rgba(245,210,122,.35)}
 .mm-cbt b{display:block;font-size:16px;color:#F5D27A}.mm-cbt span{font-size:11.5px;color:#C9D6F2}
 .mm-cb button{flex:none;background:linear-gradient(135deg,#F5D27A,#D9A441);color:#3A2A05;border:0;border-radius:13px;padding:11px 13px;font-weight:800;font-size:12.5px;box-shadow:0 5px 14px rgba(217,164,65,.45)}
-.mm-sv{position:sticky;bottom:calc(66px + env(safe-area-inset-bottom,0px));z-index:5;padding:8px 0}
+.mm-sv{position:sticky;bottom:calc(66px + env(safe-area-inset-bottom,0px));z-index:5;padding:22px 0 8px;margin-top:6px;background:linear-gradient(180deg,rgba(255,255,255,0) 0,var(--bg) 62%);pointer-events:none}.mm-sv .blk{pointer-events:auto}
 .mm-sv .blk{background:var(--rb);box-shadow:0 8px 20px rgba(37,99,235,.4);border-radius:16px;padding:15px}
 .esh-ov{position:fixed;inset:0;z-index:70;background:rgba(10,18,40,.55);backdrop-filter:blur(3px);display:flex;align-items:flex-end;justify-content:center;animation:fade .2s both;overscroll-behavior:contain}
 .esh{background:#fff;width:100%;max-width:560px;max-height:92vh;border-radius:26px 26px 0 0;display:flex;flex-direction:column;animation:eshup .38s cubic-bezier(.34,1.3,.64,1) both;box-shadow:0 -12px 40px rgba(0,0,0,.25)}
@@ -1479,6 +1479,18 @@ function itemArt(m) {
    Add another licensed source by adding one entry to PHOTO_PROVIDERS. Nothing here is required:
    owners can always upload their own photo. API keys never live in this file: a keyed source
    (Pexels) is reached through PHOTO_PROXY, a small server function that holds the key. */
+/* v31: AI reader/labeller. The keys live on the server (ai-vision-proxy); this file never sees them. Used only where an AI call is wanted; every caller falls back to the old behaviour if it fails. */
+const AI_PROXY = SB_URL + "/functions/v1/ai-vision-proxy";
+async function aiPost(body, au) {
+  const hd = { "Content-Type": "application/json", apikey: SB_KEY }, b = Object.assign({}, body);
+  if (au && au.slug) { b.slug = au.slug; b.pin = au.pin; }
+  else { const { data } = await sb.auth.getSession(); const t = data && data.session && data.session.access_token; if (!t) throw new Error("no_session"); hd.Authorization = "Bearer " + t; }
+  const r = await fetch(AI_PROXY, { method: "POST", headers: hd, body: JSON.stringify(b) });
+  let j = null; try { j = await r.json(); } catch (e) {}
+  if (!r.ok || !j || !j.ok) { const e = new Error((j && j.error) || "http_" + r.status); e.status = r.status; e.detail = (j && j.detail) || ""; throw e; }
+  return j;
+}
+const aiWhy = e => ({ unauthorized: "sign-in not accepted", forbidden: "not allowed", rate_limited: "AI limit reached, try again in a few minutes", ai_failed: "AI could not read it", no_session: "please sign in again", server_not_configured: "server not set up", http_404: "AI function is not deployed yet" })[e && e.message] || ("AI problem: " + String((e && e.message) || "?").slice(0, 30));
 const PHOTO_PROXY = SB_URL + "/functions/v1/food-photos";   /* e.g. "https://<project>.functions.supabase.co/pexels-proxy" (see pexels-proxy.ts) */
 /* Unsplash Access Key (public by design, safe in the browser). The Secret Key must NEVER be placed in this file. */
 const UNSPLASH_ACCESS_KEY = "Wg-Bpti07dCsEbDx3ReBOsHmcBeaW0BsPecdIp-KpEw";
@@ -1602,6 +1614,15 @@ async function photoAuto(name) {
   let rr; try { rr = await photoSearchAny(n); } catch (e) { return null; }
   const hs = rr.hits || []; const tryList = hs.filter(h => h.src === "Unsplash").slice(0, 3).concat(hs.filter(h => h.src !== "Unsplash").slice(0, 3));
   for (const h of tryList) { try { const r = await photoPick(h); photoUsed(h, n, ""); return r; } catch (e) {} }
+  return null;
+}
+
+/* same as photoAuto, but the shared-bank write and the Unsplash ping are kept for after Final Save */
+async function photoAutoDeferred(name, cat) {
+  const n = String(name || "").trim(); if (n.length < 2) return null;
+  let rr; try { rr = await photoSearchAny(n); } catch (e) { return null; }
+  const hs = rr.hits || []; const tryList = hs.filter(h => h.src === "Unsplash").slice(0, 3).concat(hs.filter(h => h.src !== "Unsplash").slice(0, 3));
+  for (const h of tryList) { try { const r = await photoPick(h); r.eff = { ph: r.photo, used: null, dl: "", share: { h, name: n, cat: cat || "" } }; return r; } catch (e) {} }
   return null;
 }
 
@@ -1815,16 +1836,66 @@ function mountEditor(el, items, opts) {
     let lastP = 0; const job = window.Tesseract.recognize(cv, "eng", { logger: m => { if (m && m.progress != null && imp && Date.now() - lastP > 600) { lastP = Date.now(); imp.msg = "Reading menu photo... " + Math.round((m.progress || 0) * 100) + "% (" + String(m.status || "").replace(/_/g, " ") + ")"; const mg = el.querySelector(".mm-pg ~ .sm,.sm[style*='var(--fg)']"); if (mg) mg.textContent = imp.msg; } } });
     const r = await Promise.race([job, new Promise((_, rej) => setTimeout(() => rej(new Error("ocr_timeout")), 150000))]); return (r && r.data && r.data.text) || "";
   }
+  /* ---- v31: AI menu reader. It only fills the preview list: ZERO database writes. ---- */
+  const KNOWN_SIZES = ["Single", "Quarter", "Half", "Full", "Half Kg", "1 Kg", "Regular", "Small", "Medium", "Large"];
+  async function aiPages(fl) {
+    const pages = [];
+    for (const f of fl) {
+      if (pages.length >= 12) break;
+      if (/^image\//.test(f.type)) { const u = await shrink(f, 1600, 1600, 1200000, false); pages.push({ mime: "image/jpeg", b64: u.split(",")[1] }); }
+      else if (/\.pdf$/i.test(f.name) || f.type === "application/pdf") {
+        const lib = await loadPdfJs(), doc = await lib.getDocument({ data: await f.arrayBuffer() }).promise;
+        for (let p = 1; p <= Math.min(doc.numPages, 12) && pages.length < 12; p++) {
+          const pg = await doc.getPage(p), v0 = pg.getViewport({ scale: 1 }), k = Math.min(3, 1600 / Math.max(v0.width, v0.height)), vp = pg.getViewport({ scale: k });
+          const cv = document.createElement("canvas"); cv.width = Math.round(vp.width); cv.height = Math.round(vp.height);
+          const cx = cv.getContext("2d"); cx.fillStyle = "#fff"; cx.fillRect(0, 0, cv.width, cv.height);
+          await pg.render({ canvasContext: cx, viewport: vp }).promise;
+          pages.push({ mime: "image/jpeg", b64: cv.toDataURL("image/jpeg", 0.82).split(",")[1] });
+        }
+      }
+    }
+    return pages;
+  }
+  async function aiImport(fl) {
+    const isVis = f => /^image\//.test(f.type) || /\.pdf$/i.test(f.name) || f.type === "application/pdf";
+    const vis = fl.filter(isVis), txtF = fl.filter(f => !isVis(f));
+    let tx = ""; for (const f of txtF.slice(0, 6)) tx += (await f.text()) + "\n";
+    const rows = [], skipped = [], seen = new Set(); let notes = "";
+    if (vis.length) {
+      imp.msg = "Preparing pages..."; render();
+      const pages = await aiPages(vis); if (!pages.length) throw new Error("no_pages");
+      for (let i = 0; i < pages.length; i += 3) {
+        imp.msg = "AI is reading your menu... page " + Math.min(i + 3, pages.length) + " of " + pages.length; render();
+        const res = (await aiPost({ action: "parse_menu", images: pages.slice(i, i + 3) }, opts.aiAuth())).result || {};
+        if (res.notes) notes = String(res.notes).slice(0, 200);
+        (res.skipped || []).forEach(x => skipped.push(((x.text || "(unreadable line)") + " \u2014 " + (x.reason || "skipped")).slice(0, 110)));
+        (res.items || []).forEach(x => {
+          const nm = String(x.name || "").trim().slice(0, 60); if (nm.length < 2) return;
+          const cat = String(x.category || "Menu").trim().slice(0, 30) || "Menu", key = nm.toLowerCase() + "|" + cat.toLowerCase();
+          if (seen.has(key)) { skipped.push(nm + " \u2014 repeated"); return; } seen.add(key);
+          const row = { name: nm, price: Math.round(+x.price) || 0, cat, ai: true, v: x.veg_type === "nonveg" ? "n" : x.veg_type === "veg" ? "v" : "", d: String(x.description || "").slice(0, 140), conf: +x.confidence || 0 };
+          const sz = (x.sizes || []).filter(z => KNOWN_SIZES.includes(z.label) && +z.price > 0);
+          if (sz.length >= 2) { row.sizes = {}; sz.forEach(z => { row.sizes[z.label] = Math.round(+z.price); }); row.price = Math.min.apply(null, sz.map(z => Math.round(+z.price))); }
+          else if ((x.sizes || []).length >= 2) skipped.push(nm + " \u2014 size names not recognised, added with the lowest price only");
+          if (!(row.price > 0)) { skipped.push(nm + " \u2014 no price"); return; }
+          rows.push(row);
+        });
+      }
+    }
+    if (tx.trim()) parseMenuText(tx).forEach(r => rows.push(r));
+    imp.rows = rows; imp.skipped = skipped; imp.ai = true; if (tx.trim()) imp.text = ((imp.text || "") + "\n" + tx).trim();
+    imp.msg = rows.length ? "AI read " + rows.length + " items. Check the list below. Nothing is saved yet." + (notes ? " (" + notes + ")" : "") : "AI could not find items with prices. Try a clearer photo or paste the list as text.";
+  }
   const impHtml = () => {
     if (!imp) return impOk ? `<div class="mm-ok">${li("check")} ${esc(impOk)}</div>` : "";
-    const rows = imp.rows || [];
+    const rows = imp.rows || [], sk = imp.skipped || [];
     return `<div class="card" style="margin:10px 0"><div class="row nw"><b class="sp">Import Menu</b><button class="s ghost" data-e="impclose" aria-label="Close">${li("x")}</button></div>
       <div class="xs mut" style="margin:4px 0 8px">One item per line, for example <b>Paneer Tikka 180</b>, <b>Masala Chai,20,Hot Drinks</b> or <b>Paneer Tikka 180/320</b> (half / full). A line without a price becomes a category heading.</div>
       <textarea id="imp-t" rows="7" placeholder="Starters&#10;Paneer Tikka 180/320&#10;Veg Spring Roll 90&#10;Hot Drinks&#10;Masala Chai 20">${esc(imp.text || "")}</textarea>
       <div class="row" style="margin-top:8px"><button class="s sec" data-e="imppdf">${li("download")} Upload menu photos, PDF, CSV or TXT</button><button class="s" data-e="impparse">Preview items</button></div>
       ${(imp.busy || /^Reading/.test(imp.msg || "")) ? '<div class="mm-pg"><i></i></div>' : ""}${imp.msg ? `<div class="sm" style="margin-top:8px;color:var(--fg)">${esc(imp.msg)}</div>` : ""}
-      ${rows.length ? `<div class="sm" style="margin:10px 0 4px"><b>${rows.length} items found</b></div><div style="max-height:260px;overflow:auto;border:1px solid var(--bd);border-radius:12px;padding:4px 10px">${rows.map(r => `<div class="row nw" style="padding:6px 0;border-bottom:1px solid var(--bd)"><div class="sp"><b>${esc(r.name)}</b><div class="xs mut">${esc(r.cat)}${r.por ? " · Half / Full" : ""}</div></div><b>${r.por ? "₹" + r.por.Half + " / ₹" + r.por.Full : "₹" + r.price}</b></div>`).join("")}</div>
-        <div class="row nw" style="margin-top:10px"><button class="blk ok sp" style="margin:0" data-e="impadd" ${imp.busy ? "disabled" : ""}>${imp.busy || "✓ Save &amp; Import All"}</button><button class="s bad" data-e="impclose">✕ Reject / Cancel</button></div>` : ""}</div>`;
+      ${rows.length ? `<div class="sm" style="margin:10px 0 4px"><b>${rows.length} items found</b></div><div style="max-height:260px;overflow:auto;border:1px solid var(--bd);border-radius:12px;padding:4px 10px">${rows.map(r => `<div class="row nw" style="padding:6px 0;border-bottom:1px solid var(--bd)"><div class="sp"><b>${esc(r.name)}</b><div class="xs mut">${esc(r.cat)}${r.sizes ? " · " + Object.keys(r.sizes).join(" / ") : r.por ? " · Half / Full" : ""}${r.v === "n" ? " · Non-Veg" : r.v === "v" ? " · Veg" : ""}</div></div><b>${r.sizes ? Object.keys(r.sizes).map(k => "₹" + r.sizes[k]).join(" / ") : r.por ? "₹" + r.por.Half + " / ₹" + r.por.Full : "₹" + r.price}</b></div>`).join("")}</div>
+        <div class="row nw" style="margin-top:10px"><button class="blk ok sp" style="margin:0" data-e="impadd" ${imp.busy ? "disabled" : ""}>${imp.busy || "✓ Add to menu draft"}</button><button class="s bad" data-e="impclose">✕ Reject / Cancel</button></div><div class="xs mut" style="margin-top:6px">Nothing is saved yet. After adding, check the items in the list, then tap <b>Save menu</b>.</div>` : ""}${sk.length ? `<div class="xs" style="margin-top:10px;color:var(--bad)"><b>${sk.length} line${sk.length === 1 ? "" : "s"} not added</b> — add these by hand if you need them:<div class="mut" style="margin-top:4px;max-height:110px;overflow:auto">${sk.slice(0, 30).map(x => esc(x)).join("<br>")}${sk.length > 30 ? "<br>..." : ""}</div></div>` : ""}</div>`;
   };
   let autoBusy = "";
   const vlist = () => { const s = vq.trim().toLowerCase();
@@ -1936,9 +2007,12 @@ function mountEditor(el, items, opts) {
     else if (a === "impclose") { imp = null; render(); }
     else if (a === "imppdf") {
       const fl = await pickFiles("image/*,.pdf,.csv,.txt,text/csv,text/plain,application/pdf"); if (!fl.length) return;
+      let aiNote = ""; imp.skipped = [];
+      if (opts.aiAuth) { try { await aiImport(fl); render(); return; } catch (er) { aiNote = "The AI reader was not available (" + aiWhy(er) + "), so the older reader was used."; imp.rows = []; } }
       imp.msg = "Reading " + fl.length + " file" + (fl.length > 1 ? "s" : "") + "..."; render();
       try { let tx = ""; let k = 0; for (const f of fl.slice(0, 12)) { k++; if (/^image\//.test(f.type)) { imp.msg = "Reading menu photo " + k + " of " + Math.min(fl.length, 12) + "... this can take a minute"; render(); tx += await imgToText(f) + "\n"; } else tx += (/\.pdf$/i.test(f.name) || f.type === "application/pdf" ? await pdfToText(f) : await f.text()) + "\n"; } imp.text = tx; imp.rows = parseMenuText(imp.text); imp.msg = imp.rows.length ? "Check the list below. You can edit anything later." : "No items with prices found. Use a clearer photo or paste the list as text."; }
       catch (er) { imp.msg = /ocr_timeout/.test(er.message) ? "Reading took too long. Try a clearer, smaller photo (one menu page at a time) or paste the menu as text." : /ocr_load/.test(er.message) ? "Could not load the photo reader. Check your internet, or paste the menu as text." : /pdfjs_load/.test(er.message) ? "Could not load the PDF reader. Check your internet or paste the menu as text." : "Could not read this file. Paste the menu as text instead."; }
+      if (aiNote) imp.msg = aiNote + " " + (imp.msg || "");
       render();
     }
     else if (a === "bulkph") {
@@ -1954,18 +2028,25 @@ function mountEditor(el, items, opts) {
       }
       bulkMsg = ok + " photo" + (ok === 1 ? "" : "s") + " matched to items." + (miss.length ? " Not matched (rename the file like the dish): " + miss.slice(0, 6).join(", ") + (miss.length > 6 ? " and " + (miss.length - 6) + " more" : "") + "." : "") + " Tap Save to keep them."; render();
     }
-    else if (a === "impparse") { imp.rows = parseMenuText(imp.text); imp.msg = imp.rows.length ? "" : "No items with prices found. Use one item per line, e.g. Paneer Tikka 180."; render(); }
+    else if (a === "impparse") { imp.skipped = []; imp.rows = parseMenuText(imp.text); imp.msg = imp.rows.length ? "" : "No items with prices found. Use one item per line, e.g. Paneer Tikka 180."; render(); }
     else if (a === "impadd") {
-      const have = new Set(items.map(x => x.name.trim().toLowerCase())); const add0 = imp.rows.filter(r => !have.has(r.name.toLowerCase()));
+      const have = new Set(items.map(x => x.name.trim().toLowerCase())), seenN = new Set(), add0 = [], dups = [];
+      imp.rows.forEach(r => { const k = r.name.toLowerCase() + "|" + String(r.cat || "").toLowerCase(); if (have.has(r.name.toLowerCase()) || seenN.has(k)) dups.push(r.name); else { seenN.add(k); add0.push(r); } });
       const hits = autoPh ? await bankMatchMany(add0.map(r => r.name)) : {}; const news = [];
       add0.forEach(r => { const cm = CATALOG.find(c => c[0].toLowerCase() === r.name.toLowerCase());
         const cat = r.cat && r.cat !== "Menu" ? r.cat : (cm ? cm[1] : (guessCat(r.name) || "Menu"));
-        const it = { id: "", name: r.name, price: String(r.price), mrp: "", cat, d: CAT_DESC[cat] || (cm && CAT_DESC[cm[1]]) || "", v: NONVEG.test(r.name) ? "n" : "v", prep: "", st: "", free: "", por: r.por ? { Half: String(r.por.Half), Full: String(r.por.Full) } : {}, fl: "", fc: "", addons: [],
+        const por = r.sizes ? Object.fromEntries(Object.keys(r.sizes).map(k => [k, String(r.sizes[k])])) : (r.por ? { Half: String(r.por.Half), Full: String(r.por.Full) } : {});
+        const it = { id: "", name: r.name, price: String(r.price), mrp: "", cat, d: r.d || CAT_DESC[cat] || (cm && CAT_DESC[cm[1]]) || "", v: r.v || (NONVEG.test(r.name) ? "n" : "v"), prep: "", st: "", free: "", por, fl: "", fc: "", addons: [],
           optsText: (cm ? (TPL_SETS[cm[2]] || []).map(k => TPL[k]).join("; ") : "") || modsFor(r.name, cat), off: false, photo: "", pchg: false };
         items.push(it); news.push(it); });
-      imp.busy = "Adding photos..."; render(); let ok = 0;
-      for (let n = 0; n < news.length; n++) { const h = hits[news[n].name]; if (!h) continue; imp.busy = "Photo " + (ok + 1) + "..."; try { const r = await bankPick({ bank: true, fpb: !!h.fpb, id: h.id, data: h.data || "", full: h.url || "" }); if (h.fpb && !news[n].cat && h.cat) news[n].cat = h.cat; news[n].photo = r.photo; news[n].pc = r.pc; news[n].pu = ""; news[n].pchg = true; ok++; } catch (er) {} }
-      const cnt = news.length; imp = null; impOk = "Menu imported successfully! " + cnt + " items added. Saving to your live menu..."; render(); if (opts && opts.save) setTimeout(() => opts.save(), 150); toast(cnt + " items added" + (ok ? ", " + ok + " with photos" : "") + ". Tap Find Photo or Auto-add photos for the rest, then Save.");
+      const say = t => { imp.busy = t; const bt = el.querySelector('[data-e="impadd"]'); if (bt) { bt.textContent = t; bt.disabled = true; } };
+      say("Adding photos..."); render(); let ok = 0;
+      /* photo order: 1) CafeSathi Verified bank, 2) shared photo bank, 3) outside sources. Nothing is written until Save menu succeeds. */
+      for (let n = 0; n < news.length; n++) { const h = hits[news[n].name]; if (!h) continue; say("Photo " + (ok + 1) + "..."); try { const r = await bankPick({ bank: true, defer: true, fpb: !!h.fpb, id: h.id, data: h.data || "", full: h.url || "" }); if (h.fpb && !news[n].cat && h.cat) news[n].cat = h.cat; news[n].photo = r.photo; news[n].pc = r.pc; news[n].pu = ""; news[n].pchg = true; news[n]._eff = r.eff; ok++; } catch (er) {} }
+      if (autoPh) { const rest = news.filter(x => !x.photo).slice(0, 15); for (let n = 0; n < rest.length; n++) { say("Finding photo " + (n + 1) + " of " + rest.length + "..."); try { const r = await photoAutoDeferred(rest[n].name, rest[n].cat); if (r) { rest[n].photo = r.photo; rest[n].pc = r.pc; rest[n].pu = r.pu; rest[n].pchg = true; rest[n]._eff = r.eff; ok++; } } catch (er) {} } }
+      const cnt = news.length; imp = null;
+      impOk = cnt + " item" + (cnt === 1 ? "" : "s") + " added to your draft" + (ok ? ", " + ok + " with photos" : "") + ". NOTHING IS SAVED YET: check the items below, then tap Save menu." + (dups.length ? " Not added (already in your menu or repeated): " + dups.slice(0, 5).join(", ") + (dups.length > 5 ? " and " + (dups.length - 5) + " more" : "") + "." : "");
+      render(); toast(cnt + " items added to the draft. Tap Save menu to keep them.");
     }
     else if (a === "pflink") {
       const it = items[i], inp = b.closest(".pf").querySelector("[data-pl]"); const u = (inp.value || "").trim();
@@ -2213,6 +2294,13 @@ async function pdfToText(file) {
 const UNSPLASH_RE = /^https:\/\/images\.unsplash\.com\/[A-Za-z0-9_./?=&%:+~-]{5,250}$/;
 const bankHit = r => ({ bank: true, id: r.id, src: "CafeSathi photo bank", by: r.attr ? String(r.attr).split(" · ")[0] : (r.url ? "Photo bank" : "Other cafes"), lic: r.attr ? (String(r.attr).split(" · ")[1] || "Shared") : (r.url ? "Unsplash" : "Shared"), attr: r.attr || "", thumb: r.data || r.url, full: r.data || r.url, data: r.data || "", srcUrl: r.srcurl || "", dl: r.dl || "" });
 /* Unsplash asks apps to ping the download endpoint whenever a photo is used */
+/* write effects of a photo picked while importing a menu run only AFTER the menu is saved (Preview = zero writes) */
+function runDeferredEffects(items) {
+  for (const it of items || []) {
+    const e = it && it._eff; if (!e) continue; it._eff = null; if (!it.photo || it.photo !== e.ph) continue;
+    try { if (e.used != null) rpc("bank_used", { p_id: e.used }).catch(() => {}); if (e.dl) unsplashDl(e.dl); if (e.share) photoUsed(e.share.h, e.share.name, e.share.cat || it.cat || ""); } catch (x) {}
+  }
+}
 function unsplashDl(dl) { if (dl && /^https:\/\/api\.unsplash\.com\/photos\//.test(dl)) fetch(dl + (dl.includes("?") ? "&" : "?") + "client_id=" + encodeURIComponent(UNSPLASH_ACCESS_KEY)).catch(() => {}); }
 /* a photo that was fetched from an outside source is saved once in our own shared bank, so later searches cost no quota */
 function photoUsed(h, name, cat) {
@@ -2242,8 +2330,8 @@ async function bankPick(h) {
   if (h.data) blob = await (await fetch(h.data)).blob();
   else { const r = await fetch(h.full, { cache: "force-cache" }); if (!r.ok) throw new Error("photo_net:http" + r.status); blob = await r.blob(); }
   let data; try { data = await shrink(blob, 720, 540, 95000, false); } catch (e) { throw new Error("photo_img"); }
-  if (!h.fpb) rpc("bank_used", { p_id: h.id }).catch(() => {}); unsplashDl(h.dl);
-  return { photo: data, pc: ("Photo: " + (h.attr || h.by || "CafeSathi photo bank")).slice(0, 160), pu: /^https:\/\//.test(h.srcUrl || "") ? h.srcUrl.slice(0, 300) : "" };
+  if (!h.defer) { if (!h.fpb) rpc("bank_used", { p_id: h.id }).catch(() => {}); unsplashDl(h.dl); }
+  return { photo: data, pc: ("Photo: " + (h.attr || h.by || "CafeSathi photo bank")).slice(0, 160), pu: /^https:\/\//.test(h.srcUrl || "") ? h.srcUrl.slice(0, 300) : "", eff: h.defer ? { ph: data, used: h.fpb ? null : h.id, dl: h.dl || "" } : null };
 }
 async function bankAddLink(name, cat, url) { const r = await rpc("bank_add", { p_name: name, p_cat: cat || "", p_url: url }); if (r && r.error) throw new Error(r.error); return r; }
 /* a cafe's own uploaded photo helps every future cafe (name, category, small image only) */
@@ -5581,7 +5669,7 @@ async function staffView(slug, kitLogin) {
     if (tab === "pay" && !hs) loadHs();
     if (tab === "home" && role === "owner" && !hs) loadHs();
     if (tab === "floor" && role === "owner" && !wtrs) loadWtrs();
-    if (tab === "menu" && edit) { const el = app.querySelector("#ed"); if (el) mountEditor(el, edit.items, { off: (id, v) => rpc("owner_item_off", { p_slug: slug, p_pin: pin, p_item: id, p_off: v }), save: () => { const sb = app.querySelector('[data-act="edsave"]'); if (sb && !sb.disabled) sb.click(); } }); }
+    if (tab === "menu" && edit) { const el = app.querySelector("#ed"); if (el) mountEditor(el, edit.items, { aiAuth: () => ({ slug, pin }), off: (id, v) => rpc("owner_item_off", { p_slug: slug, p_pin: pin, p_item: id, p_off: v }), save: () => { const sb = app.querySelector('[data-act="edsave"]'); if (sb && !sb.disabled) sb.click(); } }); }
     else if (tab === "menu" && !edit && isStaffOwner() && can("menu_edit") && !edLoading && !edFail) {
       edLoading = true;
       (async () => { try { await ensureMedia(); if (tab === "menu" && !edit && d) edit = { items: menuToModel((d.menu || []).filter(m => !m.combo), media.photos), err: "" }; } catch (e) { edFail = true; } edLoading = false; if (tab === "menu") drawBody(); })();
@@ -5752,7 +5840,7 @@ async function staffView(slug, kitLogin) {
       editBusy = true; edit.err = ""; const eb = app.querySelector('[data-act="edsave"]'); if (eb) eb.disabled = true;
       const mine = edit.items.filter(x => x.pchg && x.photo && !x.pc).map(x => [x.name, x.cat, x.photo]);
       try { await saveMenuAndPhotos(edit.items, (d.menu || []).filter(m => !m.combo), m => rpc("owner_menu_save", { p_slug: slug, p_pin: pin, p_menu: m.concat((d.menu || []).filter(x => x.combo)) }), (id, img) => rpc("owner_photo_save", { p_slug: slug, p_pin: pin, p_item: id, p_img: img }));
-        mine.forEach(m => bankContribute(m[0], m[1], m[2]));
+        mine.forEach(m => bankContribute(m[0], m[1], m[2])); runDeferredEffects(edit.items);
         media = null; edit = null; toast("Menu saved"); editBusy = false; await load(); drawBody(); window.scrollTo(0, 0); }
       catch (e) { editBusy = false; edit.err = msg(e); const el = app.querySelector("#sbody"); const er = el.querySelector(".err"); drawBodyKeepEditor(); }
     },
@@ -7123,25 +7211,27 @@ async function adminView() {
     ${notes.length ? `<div class="card"><h3>Sent earlier</h3>${notes.map(n => `<div class="row" style="padding:8px 0;border-top:1px solid var(--bd)"><div class="sp"><b>${esc(n.title)}</b><div class="sm mut">${esc(n.body || "")}</div><div class="xs mut">${n.slugs ? esc(n.slugs.join(", ")) : "All Cafes"} · ${new Date(n.created_at).toLocaleDateString("en-IN")}</div></div><button class="s bad" data-act="ntdel" data-id="${n.id}">Remove</button></div>`).join("")}</div>` : ""}`;
   }
   /* ===== Settings (12 screens) ===== */
-  const FP_CATS = ["Beverages", "Desserts / Ice Cream", "Main Course", "Snacks", "Fast Food"];
+  const FP_CATS = ["Beverages", "Desserts / Ice Cream", "Main Course", "Snacks", "Fast Food", "Breads", "South Indian", "Chinese", "Thali"];
   const FP_RX = [["Beverages", /\b(tea|chai|coffee|latte|shake|juice|lassi|soda|mojito|cooler|smoothie|drink|cola|lemonade|mocktail|espresso|cappuccino|mocha|water|milk|badam)\b/], ["Desserts / Ice Cream", /\b(ice ?cream|cake|brownie|pastry|kulfi|gulab|jamun|jalebi|dessert|sundae|waffle|donut|pudding|rasmalai|halwa|falooda|kheer|rabri|cookie|mousse|choco)/], ["Fast Food", /\b(burger|pizza|fries|sandwich|wrap|roll|momo|momos|nugget|hot ?dog|pasta|noodle|noodles|maggi|chowmein|manchurian)\b/], ["Snacks", /\b(samosa|pakora|pakoda|bhaji|chaat|puri|kachori|vada|tikki|nachos|popcorn|chips|sev|bhel|snack|spring|cutlet|dhokla|pav)\b/], ["Main Course", /\b(paneer|biryani|curry|dal|rice|roti|naan|paratha|thali|masala|korma|tikka|butter|chicken|mutton|fish|kofta|pulao|sabzi|egg|rajma|chole)\b/]];
   const fpCat = n => { const s = n.toLowerCase(); for (const [k, r] of FP_RX) if (r.test(s)) return k; return "Snacks"; };
   const fpName = fn => fn.replace(/\.[a-z0-9]+$/i, "").replace(/\(\d+\)/g, " ").replace(/[-_.]+/g, " ").replace(/\b(img|image|photo|copy|final|edited|new|pic|dsc|jpeg|jpg|png|webp)\b/gi, " ").replace(/\b\d{1,8}\b/g, " ").replace(/\s+/g, " ").trim().toLowerCase().replace(/\b\w/g, ch => ch.toUpperCase());
   const fpKey = n => n.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
-  const fp = { bc: "", q: "", cat: "", pg: 0, total: 0, rows: [], loaded: false, err: "", run: false, st: null };
-  async function fpLoad(keep) { try { const r = await rpc("fpb_list", { p_q: fp.q, p_cat: fp.cat, p_off: fp.pg * 40, p_lim: 40 }); if (r && r.error) throw new Error(r.error); fp.rows = r.rows || []; fp.total = r.total || 0; fp.err = ""; } catch (e) { fp.rows = []; fp.err = /does not exist|fpb_list|PGRST/i.test(String(e && (e.message || e))) || true ? "The Food Photo Bank is not set up yet. Run the SQL file v30_food_photo_bank.sql in Supabase once, then reload." : ""; } fp.loaded = true; draw(); }
+  const fp = { bc: "", q: "", cat: "", pg: 0, total: 0, rows: [], loaded: false, err: "", run: false, st: null, mode: "auto", retry: [] };
+  const fpr = { rows: [], total: 0, err: "", loaded: false };
+  async function fpLoad(keep) { try { const r = await rpc("fpb_list", { p_q: fp.q, p_cat: fp.cat, p_off: fp.pg * 40, p_lim: 40 }); if (r && r.error) throw new Error(r.error); fp.rows = r.rows || []; fp.total = r.total || 0; fp.err = ""; } catch (e) { fp.rows = []; fp.err = /does not exist|could not find the function|PGRST20|schema cache/i.test(String(e && (e.message || e))) ? "The Food Photo Bank is not set up yet. Run the SQL file v30_food_photo_bank.sql in Supabase once, then reload." : "Could not load the gallery: " + String(e && (e.message || e)).slice(0, 120); } fp.loaded = true; draw(); if (!fpr.loaded) fpReviewLoad(); }
   function fpHtml() {
     const s = fp.st, pgs = Math.max(1, Math.ceil(fp.total / 40));
-    return `<div class="sa-card"><div class="ch"><b>Food Photo Bank (10,000+ Gallery)</b></div><p class="mut sm">Every cafe sees these photos first when it adds a dish. Pick as many photos as you like (100, 500, 1,000...). Each is shrunk to about 80 KB, the dish name is taken from the file name, and the category is guessed. Duplicates are skipped.</p>
-      <label>Category for this batch</label><select id="fp-bc" style="margin:0 0 8px"><option value="">Auto-detect from the file name</option>${FP_CATS.map(k => `<option ${fp.bc === k ? "selected" : ""}>${k}</option>`).join("")}</select><div class="xs mut" style="margin-bottom:8px">Name the files after the dish, like <b>chicken-biryani.jpg</b> or <b>rose_ice_cream.jpg</b>. Phone gallery names like 1000369733.jpg have no dish name, so they are skipped.</div>
-      <button class="blk" data-act="fpup" ${fp.run ? "disabled" : ""}>${fp.run ? "Uploading... keep this page open" : "Select photos to upload"}</button><div id="fp-prog" class="sm" style="margin-top:8px">${s ? fpProgTxt() : ""}</div></div>
+    return `<div class="sa-card"><div class="ch"><b>Food Photo Bank (10,000+ Gallery)</b></div><p class="mut sm">Every cafe sees these photos first when it adds a dish. Pick as many photos as you like (100, 500, 1,000...). Each is shrunk to about 80 KB. AI looks at the picture and fills the dish name, category, veg type and tags, so phone gallery names like 1000369733.jpg work. Sure photos are saved; unsure or non-food photos wait in the Review queue below. Duplicate photos are skipped.</p>
+      <label>Category for this batch</label><select id="fp-bc" style="margin:0 0 8px"><option value="">Auto-detect with AI</option>${FP_CATS.map(k => `<option ${fp.bc === k ? "selected" : ""}>${k}</option>`).join("")}</select><label>Upload mode</label><select id="fp-mode" style="margin:0 0 8px"><option value="auto" ${fp.mode === "auto" ? "selected" : ""}>AI: save sure photos, send unsure ones to review</option><option value="review" ${fp.mode === "review" ? "selected" : ""}>AI: send every photo to review first</option><option value="old" ${fp.mode === "old" ? "selected" : ""}>Old way: name from the file name (no AI)</option></select><div class="xs mut" style="margin-bottom:8px">AI results are a suggestion. Try about 20 photos first and check the names in the gallery before a big batch.</div>
+      <button class="blk" data-act="fpup" ${fp.run ? "disabled" : ""}>${fp.run ? "Uploading... keep this page open" : "Select photos to upload"}</button><div id="fp-prog" class="sm" style="margin-top:8px">${s ? fpProgTxt() : ""}</div>${fp.retry && fp.retry.length && !fp.run ? `<button class="s" style="margin-top:8px" data-act="fpretry">Retry failed (${fp.retry.length})</button>` : ""}</div>
+      ${fpReviewHtml()}
       <div class="sa-card"><div class="ch"><b>Gallery</b> <span class="xs mut">${fp.total} photos</span></div>
       ${fp.err ? `<div class="err">${esc(fp.err)}</div>` : ""}
       <div class="row nw" style="gap:6px"><input id="fp-q" placeholder="Search dish name" value="${esc(fp.q)}" onkeydown="if(event.key==='Enter')this.nextElementSibling.nextElementSibling.click()" style="margin:0"><select id="fp-cat" style="margin:0;width:auto"><option value="">All categories</option>${FP_CATS.map(k => `<option ${fp.cat === k ? "selected" : ""}>${k}</option>`).join("")}</select><button class="s" data-act="fpgo">Search</button></div>
       <div class="fpg">${fp.rows.map(r => `<div class="fpc"><img loading="lazy" src="${esc(r.url)}" alt="${esc(r.name)}"><input id="fn-${r.id}" value="${esc(r.name)}" maxlength="80"><select id="fc-${r.id}">${FP_CATS.concat(FP_CATS.includes(r.cat) || !r.cat ? [] : [r.cat]).map(k => `<option ${r.cat === k ? "selected" : ""}>${k}</option>`).join("")}</select><div class="row nw"><button class="s ok sp" data-act="fpsave" data-id="${r.id}">Save</button><button class="s sec" data-act="fpdel" data-id="${r.id}" aria-label="Delete">Delete</button></div></div>`).join("") || (fp.loaded && !fp.err ? '<div class="mut sm" style="padding:12px 0">No photos found.</div>' : "")}</div>
       <div class="row nw" style="margin-top:10px;justify-content:center;gap:10px"><button class="s sec" data-act="fppg" data-d="-1" ${fp.pg <= 0 ? "disabled" : ""}>Previous</button><span class="sm">Page ${fp.pg + 1} of ${pgs}</span><button class="s sec" data-act="fppg" data-d="1" ${fp.pg + 1 >= pgs ? "disabled" : ""}>Next</button></div></div>`;
   }
-  const fpProgTxt = () => { const s = fp.st; return `<b>Uploaded ${s.ok} / ${s.total} \u2713</b>${s.skip ? " \u00b7 " + s.skip + " duplicates skipped" : ""}${s.bad.length ? " \u00b7 " + s.bad.length + " failed" : ""}${!fp.run ? " \u00b7 Done" : ""}${s.bad.length && !fp.run ? `<div class="xs mut" style="margin-top:4px">Failed: ${esc(s.bad.slice(0, 12).join(", "))}${s.bad.length > 12 ? "..." : ""}</div>` : ""}`; };
+  const fpProgTxt = () => { const s = fp.st; return `<b>Saved ${s.ok} / ${s.total} \u2713</b>${s.alt ? " \u00b7 " + s.alt + " extra photos of existing dishes" : ""}${s.rev ? " \u00b7 " + s.rev + " waiting in Review" : ""}${s.skip ? " \u00b7 " + s.skip + " duplicates skipped" : ""}${s.bad.length ? " \u00b7 " + s.bad.length + " failed" : ""}${!fp.run ? " \u00b7 Done" : ""}${s.bad.length && !fp.run ? `<div class="xs mut" style="margin-top:4px">Failed: ${esc(s.bad.slice(0, 12).join(", "))}${s.bad.length > 12 ? "..." : ""}</div>` : ""}`; };
   const fpShot = f => new Promise((res, rej) => { const u = URL.createObjectURL(f), im = new Image(); im.onload = async () => { try { let sc = Math.min(1, 800 / Math.max(im.width, im.height)), blob = null; for (let t = 0; t < 6; t++) { const cv = document.createElement("canvas"); cv.width = Math.max(1, Math.round(im.width * sc)); cv.height = Math.max(1, Math.round(im.height * sc)); cv.getContext("2d").drawImage(im, 0, 0, cv.width, cv.height); let q = 0.82; for (; ;) { blob = await new Promise(r => cv.toBlob(r, "image/webp", q)); if (!blob) break; if (blob.size <= 85000 || q <= 0.4) break; q -= 0.1; } if (blob && blob.size <= 110000) break; sc *= 0.85; } URL.revokeObjectURL(u); blob ? res(blob) : rej(new Error("enc")); } catch (e) { rej(e); } }; im.onerror = () => rej(new Error("img")); im.src = u; });
   async function fpDel(id) { const r = await rpc("fpb_delete", { p_id: id }); if (r && r.error) throw new Error(r.error); if (r && r.url) { const m = /cafe-photo-bank\/(.+)$/.exec(r.url); if (m) { try { await sb.storage.from("cafe-photo-bank").remove([decodeURIComponent(m[1])]); } catch (e) {} } } await fpLoad(true); }
   async function fpQueue(files) {
@@ -7152,6 +7242,49 @@ async function adminView() {
     const worker = async () => { while (idx < todo.length) { const j = todo[idx++]; try { const blob = await fpShot(j.f), path = j.k.replace(/ /g, "-") + "-" + Date.now().toString(36) + Math.random().toString(36).slice(2, 5) + ".webp"; const up = await sb.storage.from("cafe-photo-bank").upload(path, blob, { contentType: "image/webp", upsert: false }); if (up.error) throw up.error; const url = sb.storage.from("cafe-photo-bank").getPublicUrl(path).data.publicUrl; const r = await rpc("fpb_add", { p_name: j.nm, p_cat: fp.bc || fpCat(j.nm), p_url: url }); if (!r || r.error) { try { await sb.storage.from("cafe-photo-bank").remove([path]); } catch (e2) {} throw new Error("add"); } if (r.ok) fp.st.ok++; else { fp.st.skip++; try { await sb.storage.from("cafe-photo-bank").remove([path]); } catch (e2) {} } } catch (e) { fp.st.bad.push(j.nm); } if (Date.now() - lastP > 250) { lastP = Date.now(); upd(); } } };
     await Promise.all([worker(), worker(), worker(), worker()]); fp.run = false; fp.pg = 0; await fpLoad(true);
   }
+  /* ===== v31: AI upload + review queue. Needs the ai-vision-proxy function and v31 SQL; the old upload (fpQueue) is untouched and stays available. ===== */
+  const FP_AI_MAP = { "Desserts": "Desserts / Ice Cream" }, FP_AUTO_MIN = 0.85;
+  const blobB64 = b => new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(String(r.result).split(",")[1] || ""); r.onerror = () => rej(new Error("read")); r.readAsDataURL(b); });
+  const sha256 = async b => { const d = await crypto.subtle.digest("SHA-256", await b.arrayBuffer()); return [...new Uint8Array(d)].map(x => x.toString(16).padStart(2, "0")).join(""); };
+  const toJpegBlob = (blob, max) => new Promise((res, rej) => { const u = URL.createObjectURL(blob), im = new Image(); im.onload = () => { try { const k = Math.min(1, max / Math.max(im.width, im.height)), cv = document.createElement("canvas"); cv.width = Math.max(1, Math.round(im.width * k)); cv.height = Math.max(1, Math.round(im.height * k)); const cx = cv.getContext("2d"); cx.fillStyle = "#fff"; cx.fillRect(0, 0, cv.width, cv.height); cx.drawImage(im, 0, 0, cv.width, cv.height); cv.toBlob(b => { URL.revokeObjectURL(u); b ? res(b) : rej(new Error("enc")); }, "image/jpeg", 0.8); } catch (e) { rej(e); } }; im.onerror = () => rej(new Error("img")); im.src = u; });
+  const fpWhy = e => { const m = String((e && e.message) || ""); return /no_session|unauthorized/.test(m) ? "sign in again" : /rate_limited/.test(m) ? "AI limit, try later" : /ai_failed/.test(m) ? "AI could not read it" : /^(enc|img|read)$/.test(m) ? "photo could not be read" : m.slice(0, 40) || "error"; };
+  async function fpQueueAI(files) {
+    fp.run = true; fp.retry = []; fp.err = ""; fp.st = { total: files.length, ok: 0, alt: 0, skip: 0, rev: 0, bad: [] }; draw();
+    try { const pg = await aiPost({ action: "ping" }); if (!pg.gemini && !pg.groq) throw new Error("no_keys"); }
+    catch (e) { fp.run = false; fp.st = null; fp.err = "AI is not ready (" + (e.message === "no_keys" ? "no AI key is set on the server" : aiWhy(e)) + "). Nothing was uploaded. Deploy the ai-vision-proxy function and set its keys, or choose 'Old way' in Upload mode."; draw(); return; }
+    let idx = 0, lastP = 0, stop = false; const upd = () => { const el = app.querySelector("#fp-prog"); if (el) el.innerHTML = fpProgTxt(); };
+    const sleep = ms => new Promise(r => setTimeout(r, ms));
+    const one = async f => {
+      const blob = await fpShot(f), hash = await sha256(blob);
+      const ex = await rpc("fpb_hashes_exist", { p_hashes: [hash] }); if (Array.isArray(ex) && ex.includes(hash)) { fp.st.skip++; return; }
+      const b64 = await blobB64(await toJpegBlob(blob, 640)); let ai = null, lastE = null;
+      for (let t = 0; t < 3 && !ai; t++) { try { ai = await aiPost({ action: "identify_food", images: [{ mime: "image/jpeg", b64 }] }); } catch (e) { lastE = e; if (e.status === 401 || e.status === 403) { stop = true; throw e; } await sleep(4000 * (t + 1)); } }
+      if (!ai) throw lastE || new Error("ai_failed");
+      const r = ai.result || {}, cat = fp.bc || FP_AI_MAP[r.category] || r.category || "", conf = +r.confidence || 0; let reason = "";
+      if (!r.is_food) reason = "not food"; else if (!r.dish_name || r.dish_name.length < 3) reason = "no clear name"; else if (!cat) reason = "category unclear"; else if (fp.mode === "review") reason = "review mode"; else if (conf < FP_AUTO_MIN) reason = "AI " + Math.round(conf * 100) + "% sure";
+      const path = ((r.is_food ? fpKey(r.dish_name || "") : "").replace(/ /g, "-") || "photo") + "-" + Date.now().toString(36) + Math.random().toString(36).slice(2, 5) + ".webp";
+      const up = await sb.storage.from("cafe-photo-bank").upload(path, blob, { contentType: "image/webp", upsert: false }); if (up.error) throw up.error;
+      const url = sb.storage.from("cafe-photo-bank").getPublicUrl(path).data.publicUrl; let keep = false, res = null;
+      try {
+        res = reason ? await rpc("fpb_review_add", { p_name: r.dish_name || "", p_cat: cat, p_url: url, p_tags: r.tags || [], p_veg: r.veg_type || "", p_conf: conf, p_hash: hash, p_reason: reason })
+                     : await rpc("fpb_add2", { p_name: r.dish_name, p_cat: cat, p_url: url, p_tags: r.tags || [], p_veg: r.veg_type || "", p_conf: conf, p_hash: hash });
+        keep = !!(res && res.ok);
+      } finally { if (!keep) { try { await sb.storage.from("cafe-photo-bank").remove([path]); } catch (e2) {} } }
+      if (keep) { if (reason) fp.st.rev++; else if (res.alt) fp.st.alt++; else fp.st.ok++; } else fp.st.skip++;
+    };
+    const worker = async () => { while (!stop && idx < files.length) { const f = files[idx++]; try { await one(f); } catch (e) { fp.st.bad.push(f.name + " (" + fpWhy(e) + ")"); fp.retry.push(f); } if (Date.now() - lastP > 250) { lastP = Date.now(); upd(); } } };
+    await Promise.all([worker(), worker()]);
+    if (stop) while (idx < files.length) { const f = files[idx++]; fp.st.bad.push(f.name + " (stopped: sign in again)"); fp.retry.push(f); }
+    fp.run = false; fp.pg = 0; await fpLoad(true); await fpReviewLoad();
+  }
+  async function fpReviewLoad() {
+    try { const r = await rpc("fpb_review_list", { p_off: 0, p_lim: 20 }); fpr.rows = r.rows || []; fpr.total = r.total || 0; fpr.err = ""; }
+    catch (e) { fpr.rows = []; fpr.total = 0; fpr.err = /does not exist|could not find the function|PGRST20|schema cache/i.test(String(e && (e.message || e))) ? "The v31 SQL (photo_and_security_patch.sql) has not been run yet, so AI upload cannot save." : "Could not load the review queue: " + String(e && (e.message || e)).slice(0, 100); }
+    fpr.loaded = true; draw();
+  }
+  const fpReviewHtml = () => (fpr.total || fpr.err) ? `<div class="sa-card"><div class="ch"><b>Review queue</b> <span class="xs mut">${fpr.total} photos</span></div>
+      <p class="mut sm">AI was not sure about these, or they are not food. Check the name, then Approve or Delete. Cafes do not see them until you approve.</p>${fpr.err ? `<div class="err">${esc(fpr.err)}</div>` : ""}
+      <div class="fpg">${fpr.rows.map(r => `<div class="fpc"><img loading="lazy" src="${esc(r.url)}" alt=""><div class="xs mut">${esc(r.reason || "")}${r.conf != null ? " \u00b7 AI " + Math.round(r.conf * 100) + "%" : ""}</div><input id="rn-${r.id}" value="${esc(r.name)}" maxlength="80" placeholder="Dish name"><select id="rc-${r.id}"><option value="">Category?</option>${FP_CATS.concat(FP_CATS.includes(r.cat) || !r.cat ? [] : [r.cat]).map(k => `<option ${r.cat === k ? "selected" : ""}>${esc(k)}</option>`).join("")}</select><select id="rv-${r.id}">${["", "Veg", "Non-Veg", "Beverage"].map(k => `<option value="${k}" ${r.veg === k ? "selected" : ""}>${k || "Veg / Non-Veg?"}</option>`).join("")}</select><input id="rt-${r.id}" value="${esc((r.tags || []).join(", "))}" maxlength="120" placeholder="tags, comma separated"><div class="row nw"><button class="s ok sp" data-act="fprvok" data-id="${r.id}">Approve</button><button class="s sec" data-act="fprvdel" data-id="${r.id}">Delete</button></div></div>`).join("")}</div></div>` : "";
   let bkProg = "", bkInfo = null, sPg = "", sTab = "", sSet = null, sAud = null, sMsg = "", sAsk = "";
   const sOn = k => !!(sSet && sSet[k] === true || (sSet && sSet[k] === "true"));
   const sCo = () => Object.assign({ name: "CafeSathi", tagline: "Manage. Serve. Grow", email: "", phone: "9813231752", website: "", about: "" }, (sSet && sSet.company) || {});
@@ -7582,8 +7715,8 @@ async function adminView() {
   }
   function wireWa() { const wm = app.querySelector("#w-m"); if (wm) { const upd = () => app.querySelectorAll("[data-wa]").forEach(a => a.href = waLink(a.dataset.wa, wm.value)); wm.oninput = upd; upd(); } }
   async function mount() {
-    const en = app.querySelector("#ed-n"); if (en) mountEditor(en, newItems);
-    const ee = app.querySelector("#ed-e"); if (ee && sec) mountEditor(ee, editItems);
+    const en = app.querySelector("#ed-n"); if (en) mountEditor(en, newItems, { aiAuth: () => ({}) });
+    const ee = app.querySelector("#ed-e"); if (ee && sec) mountEditor(ee, editItems, { aiAuth: () => ({}) });
     const be = app.querySelector("#br-e");
     if (be && sec && sec.k === "brand") {
       const c = cafes.find(x => x.slug === sec.slug); const m = await media(sec.slug); if (!app.querySelector("#br-e")) return;
@@ -7665,7 +7798,10 @@ async function adminView() {
     fppg: b => { fp.pg = Math.max(0, fp.pg + (+b.dataset.d)); fpLoad(); },
     fpsave: act(async b => { const id = +b.dataset.id, r = await rpc("fpb_update", { p_id: id, p_name: app.querySelector("#fn-" + id).value, p_cat: app.querySelector("#fc-" + id).value }); if (r && r.error) throw uerr(r.error === "duplicate" ? "Another photo already has this name." : "Could not save: " + r.error); msgTxt = "Saved."; await fpLoad(true); }),
     fpdel: async b => { if (b.dataset.ask !== "1") { b.dataset.ask = "1"; b.textContent = "Tap again to delete"; setTimeout(() => { b.dataset.ask = ""; b.textContent = "Delete"; }, 3000); return; } b.disabled = true; try { await fpDel(+b.dataset.id); } catch (e) { toast("Could not delete", "err"); b.disabled = false; } },
-    fpup: async () => { if (fp.run) return; fp.bc = (app.querySelector("#fp-bc") || {}).value || ""; const fl = (await pickFiles("image/*")).filter(x => /^image\//.test(x.type)); if (!fl.length) return; fpQueue(fl); },
+    fpup: async () => { if (fp.run) return; fp.bc = (app.querySelector("#fp-bc") || {}).value || ""; fp.mode = (app.querySelector("#fp-mode") || {}).value || "auto"; const fl = (await pickFiles("image/*")).filter(x => /^image\//.test(x.type)); if (!fl.length) return; if (fp.mode === "old") fpQueue(fl); else fpQueueAI(fl); },
+    fpretry: () => { if (fp.run || !(fp.retry || []).length) return; fpQueueAI(fp.retry.slice()); },
+    fprvok: async b => { const id = +b.dataset.id, g = x => (app.querySelector("#" + x + "-" + id) || {}).value || "", nm = g("rn").trim(); if (nm.length < 2) { toast("Write the dish name first."); return; } b.disabled = true; try { const r = await rpc("fpb_review_approve", { p_id: id, p_name: nm, p_cat: g("rc"), p_tags: g("rt").split(",").map(x => x.trim()).filter(Boolean), p_veg: g("rv") }); if (!r || !r.ok) { toast("This photo is already in the bank. Delete it from the queue.", "err"); b.disabled = false; return; } toast(r.alt ? "Added as an extra photo of this dish" : "Approved"); await fpReviewLoad(); await fpLoad(true); } catch (e) { toast("Could not approve: " + String(e && e.message || "error").slice(0, 60), "err"); b.disabled = false; } },
+    fprvdel: async b => { if (b.dataset.ask !== "1") { b.dataset.ask = "1"; b.textContent = "Tap again to delete"; setTimeout(() => { b.dataset.ask = ""; b.textContent = "Delete"; }, 3000); return; } b.disabled = true; try { const r = await rpc("fpb_review_delete", { p_id: +b.dataset.id }); if (r && r.url) { const m = /cafe-photo-bank\/(.+)$/.exec(r.url); if (m) { try { await sb.storage.from("cafe-photo-bank").remove([decodeURIComponent(m[1])]); } catch (e) {} } } await fpReviewLoad(); } catch (e) { toast("Could not delete", "err"); b.disabled = false; } },
     stask: b => { sAsk = b.dataset.v; draw(); },
     stsetb: act(async b => { const k = b.dataset.k; const nv = !sOn(k); await stSaveKey(k, nv); msgTxt = "Saved"; }),
     reqtab: b => { reqTab = b.dataset.t; draw(); },
