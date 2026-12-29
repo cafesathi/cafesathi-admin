@@ -7245,9 +7245,28 @@ async function adminView() {
   /* ===== v31: AI upload + review queue. Needs the ai-vision-proxy function and v31 SQL; the old upload (fpQueue) is untouched and stays available. ===== */
   const FP_AI_MAP = { "Desserts": "Desserts / Ice Cream" }, FP_AUTO_MIN = 0.85;
   const blobB64 = b => new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(String(r.result).split(",")[1] || ""); r.onerror = () => rej(new Error("read")); r.readAsDataURL(b); });
+  const fpDecodeAI = async f => {
+    try { if (window.createImageBitmap) { const bm = await createImageBitmap(f); return { src: bm, w: bm.width, h: bm.height, done: () => { try { bm.close(); } catch (e) {} } }; } } catch (e) {}
+    return new Promise((res, rej) => { const u = URL.createObjectURL(f), im = new Image(); im.onload = () => res({ src: im, w: im.naturalWidth || im.width, h: im.naturalHeight || im.height, done: () => URL.revokeObjectURL(u) }); im.onerror = () => { URL.revokeObjectURL(u); rej(new Error("img")); }; im.src = u; });
+  };
+  const fpShotAI = async f => {
+    let d; try { d = await fpDecodeAI(f); } catch (e) { const er = new Error("img"); er.info = (f.type || "?") + ", " + Math.round((f.size || 0) / 1024) + " KB"; throw er; }
+    try {
+      if (!d.w || !d.h) { const er = new Error("img"); er.info = "empty picture"; throw er; }
+      let sc = Math.min(1, 800 / Math.max(d.w, d.h)), blob = null;
+      for (let t = 0; t < 6; t++) {
+        const cv = document.createElement("canvas"); cv.width = Math.max(1, Math.round(d.w * sc)); cv.height = Math.max(1, Math.round(d.h * sc)); cv.getContext("2d").drawImage(d.src, 0, 0, cv.width, cv.height);
+        let q = 0.82; for (; ;) { blob = await new Promise(r => cv.toBlob(r, "image/webp", q)); if (!blob) break; if (blob.size <= 85000 || q <= 0.4) break; q -= 0.1; }
+        cv.width = 0; cv.height = 0;
+        if (blob && blob.size <= 110000) break; sc *= 0.85;
+      }
+      if (!blob) { const er = new Error("enc"); er.info = "cannot compress"; throw er; }
+      return blob;
+    } finally { d.done(); }
+  };
   const sha256 = async b => { const d = await crypto.subtle.digest("SHA-256", await b.arrayBuffer()); return [...new Uint8Array(d)].map(x => x.toString(16).padStart(2, "0")).join(""); };
   const toJpegBlob = (blob, max) => new Promise((res, rej) => { const u = URL.createObjectURL(blob), im = new Image(); im.onload = () => { try { const k = Math.min(1, max / Math.max(im.width, im.height)), cv = document.createElement("canvas"); cv.width = Math.max(1, Math.round(im.width * k)); cv.height = Math.max(1, Math.round(im.height * k)); const cx = cv.getContext("2d"); cx.fillStyle = "#fff"; cx.fillRect(0, 0, cv.width, cv.height); cx.drawImage(im, 0, 0, cv.width, cv.height); cv.toBlob(b => { URL.revokeObjectURL(u); b ? res(b) : rej(new Error("enc")); }, "image/jpeg", 0.8); } catch (e) { rej(e); } }; im.onerror = () => rej(new Error("img")); im.src = u; });
-  const fpWhy = e => { const m = String((e && e.message) || ""); return /no_session|unauthorized/.test(m) ? "sign in again" : /rate_limited/.test(m) ? "AI limit, try later" : /ai_failed/.test(m) ? "AI could not read it" : /^(enc|img|read)$/.test(m) ? "photo could not be read" : m.slice(0, 40) || "error"; };
+  const fpWhy = e => { const m = String((e && e.message) || ""); return /no_session|unauthorized/.test(m) ? "sign in again" : /rate_limited/.test(m) ? "AI limit, try later" : /ai_failed/.test(m) ? "AI could not read it" + (e.detail ? ": " + String(e.detail).replace(/all_providers_failed/, "").trim().slice(0, 90) : "") : /^(enc|img|read)$/.test(m) ? "photo could not be read" + (e.info ? " [" + e.info + "]" : "") : m.slice(0, 40) || "error"; };
   async function fpQueueAI(files) {
     fp.run = true; fp.retry = []; fp.err = ""; fp.st = { total: files.length, ok: 0, alt: 0, skip: 0, rev: 0, bad: [] }; draw();
     try { const pg = await aiPost({ action: "ping" }); if (!pg.gemini && !pg.groq) throw new Error("no_keys"); }
@@ -7255,7 +7274,7 @@ async function adminView() {
     let idx = 0, lastP = 0, stop = false; const upd = () => { const el = app.querySelector("#fp-prog"); if (el) el.innerHTML = fpProgTxt(); };
     const sleep = ms => new Promise(r => setTimeout(r, ms));
     const one = async f => {
-      const blob = await fpShot(f), hash = await sha256(blob);
+      const blob = await fpShotAI(f), hash = await sha256(blob);
       const ex = await rpc("fpb_hashes_exist", { p_hashes: [hash] }); if (Array.isArray(ex) && ex.includes(hash)) { fp.st.skip++; return; }
       const b64 = await blobB64(await toJpegBlob(blob, 640)); let ai = null, lastE = null;
       for (let t = 0; t < 3 && !ai; t++) { try { ai = await aiPost({ action: "identify_food", images: [{ mime: "image/jpeg", b64 }] }); } catch (e) { lastE = e; if (e.status === 401 || e.status === 403) { stop = true; throw e; } await sleep(4000 * (t + 1)); } }
