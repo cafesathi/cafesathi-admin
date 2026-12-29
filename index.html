@@ -7231,7 +7231,7 @@ async function adminView() {
       <div class="fpg">${fp.rows.map(r => `<div class="fpc"><img loading="lazy" src="${esc(r.url)}" alt="${esc(r.name)}"><input id="fn-${r.id}" value="${esc(r.name)}" maxlength="80"><select id="fc-${r.id}">${FP_CATS.concat(FP_CATS.includes(r.cat) || !r.cat ? [] : [r.cat]).map(k => `<option ${r.cat === k ? "selected" : ""}>${k}</option>`).join("")}</select><div class="row nw"><button class="s ok sp" data-act="fpsave" data-id="${r.id}">Save</button><button class="s sec" data-act="fpdel" data-id="${r.id}" aria-label="Delete">Delete</button></div></div>`).join("") || (fp.loaded && !fp.err ? '<div class="mut sm" style="padding:12px 0">No photos found.</div>' : "")}</div>
       <div class="row nw" style="margin-top:10px;justify-content:center;gap:10px"><button class="s sec" data-act="fppg" data-d="-1" ${fp.pg <= 0 ? "disabled" : ""}>Previous</button><span class="sm">Page ${fp.pg + 1} of ${pgs}</span><button class="s sec" data-act="fppg" data-d="1" ${fp.pg + 1 >= pgs ? "disabled" : ""}>Next</button></div></div>`;
   }
-  const fpProgTxt = () => { const s = fp.st; return `<b>Saved ${s.ok} / ${s.total} \u2713</b>${s.alt ? " \u00b7 " + s.alt + " extra photos of existing dishes" : ""}${s.rev ? " \u00b7 " + s.rev + " waiting in Review" : ""}${s.skip ? " \u00b7 " + s.skip + " duplicates skipped" : ""}${s.bad.length ? " \u00b7 " + s.bad.length + " failed" : ""}${!fp.run ? " \u00b7 Done" : ""}${s.bad.length && !fp.run ? `<div class="xs mut" style="margin-top:4px">Failed: ${esc(s.bad.slice(0, 12).join(", "))}${s.bad.length > 12 ? "..." : ""}</div>` : ""}`; };
+  const fpProgTxt = () => { const s = fp.st; return `${s.note && fp.run ? "<div class=\"xs mut\" style=\"margin-bottom:4px\">" + esc(s.note) + "</div>" : ""}<b>Saved ${s.ok} / ${s.total} \u2713</b>${s.alt ? " \u00b7 " + s.alt + " extra photos of existing dishes" : ""}${s.rev ? " \u00b7 " + s.rev + " waiting in Review" : ""}${s.skip ? " \u00b7 " + s.skip + " duplicates skipped" : ""}${s.bad.length ? " \u00b7 " + s.bad.length + " failed" : ""}${!fp.run ? " \u00b7 Done" : ""}${s.bad.length && !fp.run ? `<div class="xs mut" style="margin-top:4px">Failed: ${esc(s.bad.slice(0, 12).join(", "))}${s.bad.length > 12 ? "..." : ""}</div>` : ""}`; };
   const fpShot = f => new Promise((res, rej) => { const u = URL.createObjectURL(f), im = new Image(); im.onload = async () => { try { let sc = Math.min(1, 800 / Math.max(im.width, im.height)), blob = null; for (let t = 0; t < 6; t++) { const cv = document.createElement("canvas"); cv.width = Math.max(1, Math.round(im.width * sc)); cv.height = Math.max(1, Math.round(im.height * sc)); cv.getContext("2d").drawImage(im, 0, 0, cv.width, cv.height); let q = 0.82; for (; ;) { blob = await new Promise(r => cv.toBlob(r, "image/webp", q)); if (!blob) break; if (blob.size <= 85000 || q <= 0.4) break; q -= 0.1; } if (blob && blob.size <= 110000) break; sc *= 0.85; } URL.revokeObjectURL(u); blob ? res(blob) : rej(new Error("enc")); } catch (e) { rej(e); } }; im.onerror = () => rej(new Error("img")); im.src = u; });
   async function fpDel(id) { const r = await rpc("fpb_delete", { p_id: id }); if (r && r.error) throw new Error(r.error); if (r && r.url) { const m = /cafe-photo-bank\/(.+)$/.exec(r.url); if (m) { try { await sb.storage.from("cafe-photo-bank").remove([decodeURIComponent(m[1])]); } catch (e) {} } } await fpLoad(true); }
   async function fpQueue(files) {
@@ -7273,11 +7273,20 @@ async function adminView() {
     catch (e) { fp.run = false; fp.st = null; fp.err = "AI is not ready (" + (e.message === "no_keys" ? "no AI key is set on the server" : aiWhy(e)) + "). Nothing was uploaded. Deploy the ai-vision-proxy function and set its keys, or choose 'Old way' in Upload mode."; draw(); return; }
     let idx = 0, lastP = 0, stop = false; const upd = () => { const el = app.querySelector("#fp-prog"); if (el) el.innerHTML = fpProgTxt(); };
     const sleep = ms => new Promise(r => setTimeout(r, ms));
-    const one = async f => {
-      const blob = await fpShotAI(f), hash = await sha256(blob);
-      const ex = await rpc("fpb_hashes_exist", { p_hashes: [hash] }); if (Array.isArray(ex) && ex.includes(hash)) { fp.st.skip++; return; }
+    /* Step 1: read every picked photo into memory right away (phone file handles can go stale if we wait), then drop duplicates before spending any AI quota. */
+    const items = []; { let pi = 0, done = 0;
+      const prep = async () => { while (pi < files.length) { const f = files[pi++]; try { if (f && f.blob) items.push(f); else { const blob = await fpShotAI(f); items.push({ name: f.name, blob, hash: await sha256(blob) }); } } catch (e) { fp.st.bad.push(f.name + " (" + fpWhy(e) + ")"); fp.retry.push(f); } done++; if (done % 3 === 0 || done === files.length) { fp.st.note = "Preparing photos " + done + " / " + files.length + "..."; upd(); } } };
+      await Promise.all([prep(), prep(), prep()]);
+      fp.st.note = "Checking duplicates..."; upd();
+      const dup = new Set(); try { for (let i = 0; i < items.length; i += 100) { const hs = items.slice(i, i + 100).map(x => x.hash), ex = await rpc("fpb_hashes_exist", { p_hashes: hs }); if (Array.isArray(ex)) ex.forEach(h => dup.add(h)); } } catch (e) {}
+      { const seen = new Set(); for (let i = 0; i < items.length; i++) { const h = items[i].hash; if (dup.has(h) || seen.has(h)) { items.splice(i, 1); i--; fp.st.skip++; } else seen.add(h); } }
+      fp.st.note = "Reading photos with AI (about 1 photo every 4 seconds, keep this page open)..."; upd();
+    }
+    let nextAt = 0; const pace = async gap => { const now = Date.now(), at = Math.max(now, nextAt); nextAt = at + gap; if (at > now) await sleep(at - now); };
+    const one = async it => {
+      const blob = it.blob, hash = it.hash;
       const b64 = await blobB64(await toJpegBlob(blob, 640)); let ai = null, lastE = null;
-      for (let t = 0; t < 3 && !ai; t++) { try { ai = await aiPost({ action: "identify_food", images: [{ mime: "image/jpeg", b64 }] }); } catch (e) { lastE = e; if (e.status === 401 || e.status === 403) { stop = true; throw e; } await sleep(4000 * (t + 1)); } }
+      for (let t = 0; t < 4 && !ai; t++) { await pace(3500); try { ai = await aiPost({ action: "identify_food", images: [{ mime: "image/jpeg", b64 }] }); } catch (e) { lastE = e; if (e.status === 401 || e.status === 403) { stop = true; throw e; } const w = 8000 * (t + 1); nextAt = Math.max(nextAt, Date.now() + w); await sleep(w); } }
       if (!ai) throw lastE || new Error("ai_failed");
       const r = ai.result || {}, cat = fp.bc || FP_AI_MAP[r.category] || r.category || "", conf = +r.confidence || 0; let reason = "";
       if (!r.is_food) reason = "not food"; else if (!r.dish_name || r.dish_name.length < 3) reason = "no clear name"; else if (!cat) reason = "category unclear"; else if (fp.mode === "review") reason = "review mode"; else if (conf < FP_AUTO_MIN) reason = "AI " + Math.round(conf * 100) + "% sure";
@@ -7291,10 +7300,10 @@ async function adminView() {
       } finally { if (!keep) { try { await sb.storage.from("cafe-photo-bank").remove([path]); } catch (e2) {} } }
       if (keep) { if (reason) fp.st.rev++; else if (res.alt) fp.st.alt++; else fp.st.ok++; } else fp.st.skip++;
     };
-    const worker = async () => { while (!stop && idx < files.length) { const f = files[idx++]; try { await one(f); } catch (e) { fp.st.bad.push(f.name + " (" + fpWhy(e) + ")"); fp.retry.push(f); } if (Date.now() - lastP > 250) { lastP = Date.now(); upd(); } } };
+    const worker = async () => { while (!stop && idx < items.length) { const f = items[idx++]; try { await one(f); } catch (e) { fp.st.bad.push(f.name + " (" + fpWhy(e) + ")"); fp.retry.push(f); } if (Date.now() - lastP > 250) { lastP = Date.now(); upd(); } } };
     await Promise.all([worker(), worker()]);
-    if (stop) while (idx < files.length) { const f = files[idx++]; fp.st.bad.push(f.name + " (stopped: sign in again)"); fp.retry.push(f); }
-    fp.run = false; fp.pg = 0; await fpLoad(true); await fpReviewLoad();
+    if (stop) while (idx < items.length) { const f = items[idx++]; fp.st.bad.push(f.name + " (stopped: sign in again)"); fp.retry.push(f); }
+    fp.st.note = ""; fp.run = false; fp.pg = 0; await fpLoad(true); await fpReviewLoad();
   }
   async function fpReviewLoad() {
     try { const r = await rpc("fpb_review_list", { p_off: 0, p_lim: 20 }); fpr.rows = r.rows || []; fpr.total = r.total || 0; fpr.err = ""; }
