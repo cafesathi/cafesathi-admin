@@ -1437,7 +1437,7 @@ document.addEventListener("pointerdown", e => { const b = e.target && e.target.c
   const r = b.getBoundingClientRect(), d = Math.max(r.width, r.height) * 1.6, x = document.createElement("span"); x.className = "rpl"; x.style.cssText = "width:" + d + "px;height:" + d + "px;left:" + (e.clientX - r.left - d / 2) + "px;top:" + (e.clientY - r.top - d / 2) + "px"; b.appendChild(x); setTimeout(() => x.remove(), 620); }, true);
 /* global mute button */
 (function () { const mk = () => { if (document.getElementById("gsnd")) return; const b = document.createElement("button"); b.id = "gsnd"; b.type = "button"; b.setAttribute("aria-label", "Sound on or off");
-  const paint = () => { b.textContent = csSnd.muted() ? "🔇" : "🔊"; }; paint(); b.onclick = () => { csSnd.toggle(); paint(); }; b.hidden = true; document.body.appendChild(b); const vis = () => { const r = document.documentElement.dataset.role; b.hidden = !(r === "staff" || r === "admin" || document.querySelector(".cx")); }; vis(); setInterval(vis, 700); };
+  const paint = () => { b.textContent = csSnd.muted() ? "🔇" : "🔊"; }; paint(); b.onclick = () => { csSnd.toggle(); paint(); }; b.hidden = true; document.body.appendChild(b); const vis = () => { const r = document.documentElement.dataset.role; b.hidden = true; }; vis(); setInterval(vis, 700); };
   if (document.body) mk(); else document.addEventListener("DOMContentLoaded", mk); })();
 
 /* b18: universal bottom-sheet dismiss: tap the grey handle, swipe down, tap the dark backdrop. Non-destructive: it only asks the sheet's own overlay to close. */
@@ -7227,7 +7227,7 @@ async function adminView() {
     const s = fp.st, pgs = Math.max(1, Math.ceil(fp.total / 40));
     return `<div class="sa-card"><div class="ch"><b>Food Photo Bank (10,000+ Gallery)</b></div><p class="mut sm">Every cafe sees these photos first when it adds a dish. Pick as many photos as you like (100, 500, 1,000...). Each is shrunk to about 80 KB. AI looks at the picture and fills the dish name, category, veg type and tags, so phone gallery names like 1000369733.jpg work. Sure photos are saved; unsure or non-food photos wait in the Review queue below. Duplicate photos are skipped.</p>
       <label>Category for this batch</label><select id="fp-bc" style="margin:0 0 8px"><option value="">Auto-detect with AI</option>${FP_CATS.map(k => `<option ${fp.bc === k ? "selected" : ""}>${k}</option>`).join("")}</select><label>Upload mode</label><select id="fp-mode" style="margin:0 0 8px"><option value="auto" ${fp.mode === "auto" ? "selected" : ""}>AI: save sure photos, send unsure ones to review</option><option value="review" ${fp.mode === "review" ? "selected" : ""}>AI: send every photo to review first</option><option value="old" ${fp.mode === "old" ? "selected" : ""}>Old way: name from the file name (no AI)</option></select><div class="xs mut" style="margin-bottom:8px">AI results are a suggestion. Try about 20 photos first and check the names in the gallery before a big batch.</div>
-      <button class="blk" data-act="fpup" ${fp.run ? "disabled" : ""}>${fp.run ? "Uploading... keep this page open" : "Select photos to upload"}</button><div id="fp-prog" class="sm" style="margin-top:8px">${s ? fpProgTxt() : ""}</div>${fp.retry && fp.retry.length && !fp.run ? `<button class="s" style="margin-top:8px" data-act="fpretry">Retry failed (${fp.retry.length})</button>` : ""}</div>
+      <button class="blk" data-act="fpup" ${fp.run ? "disabled" : ""}>${fp.run ? "Uploading... keep this page open" : "Select photos to upload"}</button>${fp.run ? "" : '<button class="s sec" style="margin-top:8px" data-act="fpreload">\u21bb Refresh page</button>'}<div id="fp-prog" class="sm" style="margin-top:8px">${s ? fpProgTxt() : ""}</div>${fp.retry && fp.retry.length && !fp.run ? `<button class="s" style="margin-top:8px" data-act="fpretry">Retry failed (${fp.retry.length})</button>` : ""}</div>
       ${fpReviewHtml()}
       <div class="sa-card"><div class="ch"><b>Gallery</b> <span class="xs mut" id="fp-tot">${fp.total} photos</span></div>
       ${fp.err ? `<div class="err">${esc(fp.err)}</div>` : ""}
@@ -7250,12 +7250,25 @@ async function adminView() {
   /* ===== v31: AI upload + review queue. Needs the ai-vision-proxy function and v31 SQL; the old upload (fpQueue) is untouched and stays available. ===== */
   const FP_AI_MAP = { "Desserts": "Desserts / Ice Cream" }, FP_AUTO_MIN = 0.85;
   const blobB64 = b => new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(String(r.result).split(",")[1] || ""); r.onerror = () => rej(new Error("read")); r.readAsDataURL(b); });
+  /* what is really inside the file: first bytes tell the true format; reading all bytes into memory avoids stale phone file handles */
+  const fpSniff = u8 => { const h = [...u8.slice(0, 12)], t = String.fromCharCode(...h.slice(4, 12)); return h[0] === 0xFF && h[1] === 0xD8 ? "jpeg" : h[0] === 0x89 && h[1] === 0x50 ? "png" : String.fromCharCode(...h.slice(0, 4)) === "RIFF" && String.fromCharCode(...h.slice(8, 12)) === "WEBP" ? "webp" : /ftyp(heic|heix|mif1|msf1|hevc)/.test(t) ? "heic" : /ftypavi/.test(t) ? "avif" : h.length ? "unknown:" + h.slice(0, 4).map(x => x.toString(16)).join("") : "empty"; };
   const fpDecodeAI = async f => {
-    try { if (window.createImageBitmap) { const bm = await createImageBitmap(f); return { src: bm, w: bm.width, h: bm.height, done: () => { try { bm.close(); } catch (e) {} } }; } } catch (e) {}
-    return new Promise((res, rej) => { const u = URL.createObjectURL(f), im = new Image(); im.onload = () => res({ src: im, w: im.naturalWidth || im.width, h: im.naturalHeight || im.height, done: () => URL.revokeObjectURL(u) }); im.onerror = () => { URL.revokeObjectURL(u); rej(new Error("img")); }; im.src = u; });
+    const why = [];
+    const asBitmap = async src => { const bm = await createImageBitmap(src); return { src: bm, w: bm.width, h: bm.height, done: () => { try { bm.close(); } catch (e) {} } }; };
+    const asImage = src => new Promise((res, rej) => { const u = URL.createObjectURL(src), im = new Image(); im.onload = () => res({ src: im, w: im.naturalWidth || im.width, h: im.naturalHeight || im.height, done: () => URL.revokeObjectURL(u) }); im.onerror = () => { URL.revokeObjectURL(u); rej(new Error("image-element")); }; im.src = u; });
+    try { if (window.createImageBitmap) return await asBitmap(f); } catch (e) { why.push("bitmap:" + (e && e.name || "err")); }
+    try { return await asImage(f); } catch (e) { why.push("img"); }
+    let bytes = null; try { bytes = new Uint8Array(await f.arrayBuffer()); } catch (e) { why.push("read:" + (e && e.name || "err")); }
+    if (bytes && bytes.length) {
+      const kind = fpSniff(bytes), mime = { jpeg: "image/jpeg", png: "image/png", webp: "image/webp", avif: "image/avif", heic: "image/heic" }[kind] || "image/jpeg", copy = new Blob([bytes], { type: mime });
+      try { if (window.createImageBitmap) return await asBitmap(copy); } catch (e) { why.push("copy-bitmap:" + (e && e.name || "err")); }
+      try { return await asImage(copy); } catch (e) { why.push("copy-img"); }
+      why.push("format:" + kind);
+    } else if (bytes) why.push("empty-file");
+    const er = new Error("img"); er.info = (f.type || "?") + ", " + Math.round((f.size || 0) / 1024) + " KB, " + why.join(" "); throw er;
   };
   const fpShotAI = async f => {
-    let d; try { d = await fpDecodeAI(f); } catch (e) { const er = new Error("img"); er.info = (f.type || "?") + ", " + Math.round((f.size || 0) / 1024) + " KB"; throw er; }
+    let d; try { d = await fpDecodeAI(f); } catch (e) { if (e && e.info) throw e; const er = new Error("img"); er.info = (f.type || "?") + ", " + Math.round((f.size || 0) / 1024) + " KB"; throw er; }
     try {
       if (!d.w || !d.h) { const er = new Error("img"); er.info = "empty picture"; throw er; }
       let sc = Math.min(1, 800 / Math.max(d.w, d.h)), blob = null;
@@ -7840,6 +7853,7 @@ async function adminView() {
         if (fp.showAll) { b.disabled = false; b.textContent = old; fpLeftUpd(); } else { card.style.transition = "opacity .3s"; card.style.opacity = ".4"; setTimeout(() => { card.remove(); fpLeftUpd(); }, 500); }
       } catch (e) { b.disabled = false; b.textContent = old; const m = String((e && e.message) || e); note(/duplicate/i.test(m) ? "Another photo already has this name. Change the name." : "Not saved: " + m.slice(0, 90), true); }
     },
+    fpreload: () => { if (fp.run) return; location.reload(); },
     fpchk: () => { fp.showAll = !fp.showAll; draw(); },
     fpchkall: async b => {
       if (b.dataset.ask !== "1") { b.dataset.ask = "1"; b.textContent = "Tap again: hide all " + fp.total; setTimeout(() => { b.dataset.ask = ""; b.textContent = "Mark all as checked"; }, 4000); return; }
