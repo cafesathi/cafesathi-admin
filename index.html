@@ -4,6 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#5a1522">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="CafeSathi">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<script>/* Installed app: open straight on the last owner / staff screen instead of the public website */
+try{if((matchMedia("(display-mode: standalone)").matches||navigator.standalone===true)&&!location.hash&&!/^mereallah\./i.test(location.hostname)){var __l=localStorage.getItem("cs_pwa_last");if(/^#(o|k|h)-[a-z0-9]+$/i.test(__l||""))history.replaceState(null,"",location.pathname+location.search+__l)}}catch(e){}</script>
 <title>CafeSathi</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Manrope:wght@600;700;800&family=Playfair+Display:wght@600;700;800&display=swap">
@@ -923,6 +932,38 @@ button:not(:disabled):active{transform:scale(.97)}
 .od-sh .grab,.al-sh .grab,.lbsh .grab{width:44px;height:5px;border-radius:5px;background:#CBD5E1;margin:8px auto 8px}@media(min-width:900px){.od-sh .grab,.al-sh .grab,.lbsh .grab{display:none}}
 .cbk{width:26px;height:26px;min-width:26px;padding:0!important;border-radius:8px;border:2px solid #94A3B8;background:#fff;display:grid;place-items:center;color:#fff;margin:0!important}.cbk.on{background:#16A34A;border-color:#16A34A}.cbk svg{width:16px;height:16px}.cbr.on{background:#F0FDF4}
 </style>
+<style id="dsk-shell">
+/* ===== Desktop / laptop shell (>=1024px). Mobile (<768px) is not touched. ===== */
+@media(min-width:1024px){
+  /* Super Admin: pages fill the area beside the sidebar instead of shrinking to a phone-width column */
+  html[data-role=admin] .sa>.sa-b{width:100%;max-width:1180px;box-sizing:border-box;padding-left:28px;padding-right:28px}
+  /* Owner / manager / kitchen: keep content centred in the area beside the sidebar on wide screens */
+  html[data-role=staff] .sw{margin-left:auto!important;margin-right:auto!important}
+  /* Staff PIN screen: a normal-sized login card, not a full-width bar */
+  html[data-role=staff] #app>.pad{max-width:460px;margin-left:auto;margin-right:auto}
+  /* Calm, thin scrollbars for the panels (they scroll inside the page frame) */
+  html[data-role=admin] .sa-b,html[data-role=staff] body{scrollbar-width:thin;scrollbar-color:#b8c4dd transparent}
+}
+</style>
+<style id="pwa-css">
+.pwa-i{display:none!important}
+html.pwa-can:not(.pwa-app) .pwa-i{display:inline-flex!important}
+.pwa-pill{width:auto!important;height:36px;padding:0 12px!important;gap:6px;align-items:center;justify-content:center;border-radius:999px!important;border:1px solid rgba(255,255,255,.35)!important;background:rgba(255,255,255,.12)!important;color:#fff!important;font:700 12.5px/1 Inter,system-ui,sans-serif;cursor:pointer;white-space:nowrap;flex:none}
+.pwa-pill:hover{background:rgba(255,255,255,.22)!important}
+.pwa-pill svg{width:16px;height:16px;flex:none}
+@media(max-width:560px){.pwa-pill{width:36px!important;padding:0!important}.pwa-pill span{display:none}}
+.pwa-upd{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(86px + env(safe-area-inset-bottom,0px));z-index:99999;background:#0A1F5C;color:#fff;border:0;border-radius:999px;padding:11px 18px;font:700 13.5px/1 Inter,system-ui,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.35);cursor:pointer}
+@media(min-width:900px){.pwa-upd{bottom:24px}}
+.pwa-tip{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(90px + env(safe-area-inset-bottom,0px));z-index:99999;max-width:88vw;background:#111827;color:#fff;border-radius:14px;padding:12px 16px;font:600 13.5px/1.4 Inter,system-ui,sans-serif;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+</style>
+<style id="ptr-css">
+.ptr{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 8px);z-index:99998;display:flex;align-items:center;gap:8px;padding:9px 16px 9px 12px;border-radius:999px;background:#fff;color:#0A1F5C;box-shadow:0 8px 24px rgba(10,31,92,.28);font:700 13px/1 Inter,system-ui,sans-serif;pointer-events:none;opacity:0;transform:translate(-50%,-70px);will-change:transform,opacity}
+.ptr.go{transition:transform .22s ease,opacity .22s ease}
+.ptr svg{width:18px;height:18px;flex:none;color:#2563EB}
+.ptr.spin svg{animation:ptrspin .8s linear infinite}
+@keyframes ptrspin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.ptr.spin svg{animation-duration:2s}}
+</style>
 </head>
 <body>
 <div id="app"><div class="pad" style="padding-top:60px"><div class="skel" style="height:150px"></div><div class="skel" style="height:90px;margin-top:14px"></div><div class="skel" style="height:90px;margin-top:14px"></div></div></div>
@@ -1289,12 +1330,12 @@ button.fx-tap:after{content:"";position:absolute;inset:0;border-radius:inherit;b
 .tg2:active i{width:28px}.tg2.on:active i{left:19px}.tg2.on{box-shadow:0 0 0 3px rgba(29,91,255,.16)}
 .tabs button,.chp button,.cat-strip button{transition:background .22s ease,color .22s ease,border-color .22s ease,transform .15s ease,box-shadow .22s ease}
 .tabs button:active,.chp button:active{transform:scale(.95)}
-.stab{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;margin:6px 0 12px;padding:6px;background:#fff;border:1px solid #e3eaf7;border-radius:20px;box-shadow:0 10px 24px -16px rgba(20,40,100,.45);scroll-snap-type:x proximity;padding-right:14px}.stab::-webkit-scrollbar{display:none}
-html .stab button{flex:none;min-width:64px;display:flex;flex-direction:column;align-items:center;gap:5px;padding:10px 6px 8px;border-radius:14px;background:transparent!important;color:#5b6783!important;border:0!important;box-shadow:none;font:700 11px/1.15 Inter,sans-serif;text-align:center;scroll-snap-align:center}.stab button svg{width:22px;height:22px}.stab button span{display:block;max-width:64px}
+.stab{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;margin:6px 0 12px;padding:6px;background:#fff;border:1px solid #e3eaf7;border-radius:20px;box-shadow:0 10px 24px -16px rgba(20,40,100,.45);scroll-snap-type:x mandatory;scroll-padding:0 6px;padding-right:14px}.stab::-webkit-scrollbar{display:none}
+html .stab button{flex:none;min-width:64px;display:flex;flex-direction:column;align-items:center;gap:5px;padding:10px 6px 8px;border-radius:14px;background:transparent!important;color:#5b6783!important;border:0!important;box-shadow:none;font:700 11px/1.15 Inter,sans-serif;text-align:center;scroll-snap-align:start}.stab button svg{width:22px;height:22px}.stab button span{display:block;max-width:64px}
 html .stab button.on{background:linear-gradient(180deg,#2d6dff,#1b4fd6)!important;color:#fff!important;box-shadow:0 10px 18px -10px rgba(29,91,255,.8)}
 .sth{display:flex;align-items:center;gap:12px;padding:14px;margin-bottom:12px;border-radius:20px;background:linear-gradient(135deg,#f5f8ff,#e2ecff);border:1px solid #d9e5fb}.sth .sti{width:48px;height:48px;border-radius:50%;background:#fff;color:#1d5bff;display:flex;align-items:center;justify-content:center;flex:none;box-shadow:0 8px 16px -10px rgba(29,91,255,.7)}.sth .sti svg{width:25px;height:25px}.sth b{display:block;font:800 17px Inter,sans-serif;color:#0b1b4d}.sth small{display:block;color:#5b6783;font-size:12.5px;margin-top:2px;line-height:1.35}
 .stl-sw{gap:12px}.stl-sw .pkb{width:116px!important;max-width:116px!important;min-width:0!important;flex:none!important;margin:0!important;padding-left:12px!important;padding-right:10px!important;min-height:42px!important;font-size:14px!important}.stl-sw select{width:104px!important;max-width:104px!important;flex:none;margin:0!important}.stl-sw .sti{width:40px;height:40px;border-radius:12px;background:#eef3ff;color:#1d5bff;display:flex;align-items:center;justify-content:center;flex:none}.stl-sw .sti svg{width:21px;height:21px}.stl-sw .stx{flex:1;min-width:0}.stl-sw{padding:13px 0}
-.stc{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}.stc>div{background:#fff;border:1px solid #e3eaf7;border-radius:18px;padding:12px 14px;box-shadow:0 8px 20px -16px rgba(20,40,100,.45)}.stc b{display:block;font:800 24px Inter,sans-serif;color:#0b1b4d}.stc small{color:#5b6783;font-size:12px}
+.sa-card>p.mut:first-child{margin-top:2px}.stc{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}.stc>div{background:#fff;border:1px solid #e3eaf7;border-radius:18px;padding:12px 14px;box-shadow:0 8px 20px -16px rgba(20,40,100,.45)}.stc b{display:block;font:800 24px Inter,sans-serif;color:#0b1b4d}.stc small{color:#5b6783;font-size:12px}
 [role="dialog"]:not(.pk8o):not(.fxd){animation:fxdlg .26s cubic-bezier(.2,.9,.3,1.08) both}
 @keyframes fxdlg{from{opacity:0;transform:translateY(14px) scale(.97)}to{opacity:1;transform:none}}
 /* confirm sheet */
@@ -2717,7 +2758,7 @@ function mountQrStudio(el, cafe, o) {
 
 /* ---------- router ---------- */
 function route() {
-  clearTimers(); document.documentElement.classList.remove('cx'); document.documentElement.removeAttribute("data-th"); document.documentElement.removeAttribute("data-role"); delete document.documentElement.dataset.kit;
+  window.__csRefresh = null; clearTimers(); document.documentElement.classList.remove('cx'); document.documentElement.removeAttribute("data-th"); document.documentElement.removeAttribute("data-role"); delete document.documentElement.dataset.kit;
   ["--acc", "--onacc", "--acc2"].forEach(p => document.documentElement.style.removeProperty(p));
   let h = decodeURIComponent(location.hash.replace(/^#/, ""));
   if (h === "/admin" || h === "/superadmin" || h === "superadmin") h = "admin";
@@ -4854,7 +4895,7 @@ async function staffView(slug, kitLogin) {
   const isStaffOwner = () => role === "owner", canBill = () => (role === "owner" || role === "manager") && can("billing_collect");
 
   const gate = () => {
-    clearTimers(); applyTheme(null); document.documentElement.dataset.role = "staff";
+    window.__csRefresh = null; clearTimers(); applyTheme(null); document.documentElement.dataset.role = "staff";
     app.innerHTML = `<div class="pad" style="padding-top:60px"><div class="bigi tn-b" style="margin-bottom:12px">${li("coffee")}</div>
       <h1 class="ctr">${kitLogin ? "Kitchen Login" : "Staff Login"}</h1><p class="mut ctr" style="margin:6px 0 16px">${kitLogin ? "Enter your personal PIN to open the kitchen display. Five wrong attempts lock sign-in for a few minutes." : "Owner, manager or kitchen: enter your PIN. The right screen opens automatically."}</p>
       <div class="card"><label>Your PIN</label><input id="pn" type="password" inputmode="numeric" maxlength="6" placeholder="4 to 6 digits" autocomplete="off"><div class="err">${esc(err)}</div>
@@ -4922,6 +4963,7 @@ async function staffView(slug, kitLogin) {
   function shell() {
     if (typeof ownCss === "function") ownCss(); app.innerHTML = '<div id="shdr"></div><div id="sbody"></div><nav id="snav"></nav>';
     delegate(app, H, I); drawHdr(); drawBody();
+    window.__csRefresh = () => (busy || !d ? Promise.resolve(false) : load());
   }
   /* ---------- header + bottom navigation ---------- */
   const NAV = [["home", "home", "Home"], ["orders", "orders", "Orders"], ["floor", "tables", "Tables"], ["bill", "receipt", "Billing"], ["more", "more", "More"]];
@@ -4938,6 +4980,7 @@ async function staffView(slug, kitLogin) {
     const badge = k => k === "orders" ? (role === "kitchen" ? kitN : newN) : k === "bill" ? billN : 0;
     const canOpen = role === "owner" || role === "manager";
     el.innerHTML = `<div class="oh"><div class="oh-top"><div class="oh-logo">${esc((c.name || "C").trim().charAt(0).toUpperCase())}</div><div class="sp" style="min-width:0"><div class="oh-wl">Welcome back,</div><div class="oh-n">${esc(c.name)}${(c.branch || c.branch_name || c.area || c.city || c.location) ? ` <span class="oh-br">\u00b7 ${esc(c.branch || c.branch_name || c.area || c.city || c.location)}</span>` : ""}</div><div class="oh-hi">Let's make your ${c.biz === "restaurant" ? "restaurant" : "cafe"} even better today!</div><div class="oh-s">${c.biz === "restaurant" ? "Restaurant" : "Cafe"} · ${isStf() ? PRESET_L[d.me.preset] + " · " + esc(d.me.name) : ROLE_L[role]}${myStn ? " · " + STN_L[myStn] : ""}</div></div>
+      <button class="oh-ic pwa-i pwa-pill" data-pwa-install type="button" aria-label="Install CafeSathi App" title="Install CafeSathi App"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19h14"/></svg><span>Install App</span></button>
       <button class="oh-ic" data-act="bell" aria-label="Alerts">${li("bell")}${alertN ? `<i class="oh-b">${alertN}</i>` : ""}</button>
       <button class="oh-ic ${sound ? "on" : ""}" data-act="snd" aria-label="Sound alerts ${sound ? "on" : "off"}">${li(sound ? "sound" : "mute")}</button></div>
       ${role === "owner" ? '<button class="oh-cd" id="ohcd" data-act="rnopen" hidden></button>' : ""}
@@ -7102,7 +7145,7 @@ async function adminView() {
   const SUBS = { cafes: [["cafes", "Cafes"], ["new", "+ Add Cafe"], ["req", "Requests"], ["fee", "Monthly fee"], ["promo", "Promo"], ["cust", "Customers"]], settings: [["set", "Settings"], ["notify", "Notification"]] };
   const subBar = () => { if ((panel === "cafes" && cview) || panel === "ads" || panel === "set") return ""; const g = grpOf(panel); const s = SUBS[g]; if (!s) return ""; return `<div class="sa-sub">${s.map(([k, l]) => `<button class="${panel === k || (g === "cafes" && ["due", "exp", "rem"].includes(panel) && k === "cafes") ? "on" : ""}" data-act="panel" data-p="${k}">${l}${k === "req" && newReqs() ? `<b class="bdg2">${newReqs()}</b>` : ""}</button>`).join("")}</div>`; };
   const admNav = () => { const g = grpOf(panel); return `<div class="nav adn"><div>${[["dash", "home", "Dashboard"], ["cafes", "store", "Cafes"], ["ads", "ads", "Ads"], ["set", "gear", "Settings"]].map(([k, i, l]) => `<button class="${(k === "set" ? "settings" : k) === g ? "on" : ""}" data-act="panel" data-p="${k}">${svg(i)}${l}</button>`).join("")}</div></div>`; };
-  const sahdr = () => `<div class="sa-h"><div class="sa-hr"><div class="sa-br"><img class="sa-lg" src="${IMG8.mark}" alt="CafeSathiQR logo"><div><b>CafeSathi</b><span>Super Admin</span></div></div><div class="sa-ic"><button class="sa-bell" data-act="bell" aria-label="Alerts">${svg("bell")}${pendingN() ? `<i>${pendingN()}</i>` : ""}</button><button class="sa-out" data-act="salo" aria-label="Log out" title="Log out"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4H6.5A2.5 2.5 0 0 0 4 6.5v11A2.5 2.5 0 0 0 6.5 20H10"/><path d="M15 8l4 4-4 4M19 12H9.5"/></svg></button></div></div></div>`;
+  const sahdr = () => `<div class="sa-h"><div class="sa-hr"><div class="sa-br"><img class="sa-lg" src="${IMG8.mark}" alt="CafeSathiQR logo"><div><b>CafeSathi</b><span>Super Admin</span></div></div><div class="sa-ic"><button class="sa-bell pwa-i pwa-pill" data-pwa-install type="button" aria-label="Install CafeSathi App" title="Install CafeSathi App"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19h14"/></svg><span>Install App</span></button><button class="sa-bell" data-act="bell" aria-label="Alerts">${svg("bell")}${pendingN() ? `<i>${pendingN()}</i>` : ""}</button><button class="sa-out" data-act="salo" aria-label="Log out" title="Log out"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4H6.5A2.5 2.5 0 0 0 4 6.5v11A2.5 2.5 0 0 0 6.5 20H10"/><path d="M15 8l4 4-4 4M19 12H9.5"/></svg></button></div></div></div>`;
   let coAsk = null, alertsOpen = false, adLoc = { c: "", s: "", ci: "", a: "" }, cuq = "", cuf = { c: "", s: "", ci: "", a: "", cafe: "", consent: "" }, cuOpen = null;
   let ccat = "all", libDir = null, cview = null, cq = "", cfl = "all", csort = "new", cfm = false, cedit = false, cdet = null, cmenu = false;
   const bizLbl = c => c.biz === "restaurant" ? "Restaurant" : c.biz === "library" ? "Reading Library" : "Cafe";
@@ -7379,7 +7422,7 @@ async function adminView() {
     if (tab === "fp") return tabs + hdr("camera", "Food Photo Bank", "Upload and manage food photos with AI.") + fpHtml();
     if (tab === "p") return tabs + hdr("card", "Payment Configuration", "Manual UPI payment details. Online gateway is not connected yet.") + payCard();
     if (tab === "v") return tabs + hdr("receipt", "Billing & Tools", "Plan prices, special prices, invoices, recovery codes and security audits.") + '<div id="v24a"></div>';
-    if (tab === "b") return tabs + hdr("image", "Dish Photo Bank", "Shared photo catalog for every cafe.") + `<div class="sa-card"><p class="mut sm">Shared photo catalog for every cafe. Add one line per photo: <b>Dish name | Category | https://images.unsplash.com/...</b>. Only images.unsplash.com links are accepted. Cafes also add their own photos here automatically.</p>${bkInfo ? `<div class="sm"><b>${bkInfo.total}</b> photos · <b>${bkInfo.dishes}</b> dishes</div>` : ""}<textarea id="bk-t" rows="8" placeholder="Masala Chai | Chai | https://images.unsplash.com/photo-...?w=600"></textarea><button class="blk" data-act="bkbulk" style="margin-top:8px">Add to photo bank</button></div>
+    if (tab === "b") return tabs + hdr("image", "Dish Photo Bank", "Shared photo catalog for every cafe.") + `<div class="sa-card"><p class="mut sm">Add one line per photo: <b>Dish name | Category | https://images.unsplash.com/...</b>. Only images.unsplash.com links are accepted. Cafes also add their own photos here automatically.</p>${bkInfo ? `<div class="sm"><b>${bkInfo.total}</b> photos · <b>${bkInfo.dishes}</b> dishes</div>` : ""}<textarea id="bk-t" rows="8" placeholder="Masala Chai | Chai | https://images.unsplash.com/photo-...?w=600"></textarea><button class="blk" data-act="bkbulk" style="margin-top:8px">Add to photo bank</button></div>
       <div class="sa-card"><div class="ch"><b>Bulk photo and PDF catalog importer</b></div><p class="mut sm">Photos are resized to 600x600 WebP (about 60 KB) and saved by dish name, taken from the file name (for example <b>paneer-tikka.jpg</b>). A PDF, CSV or TXT catalog is read for dish names and a matching food photo is found and saved for each (up to 40 dishes per run).</p>
       <label>Category (optional)</label><input id="bk-c" maxlength="40" placeholder="e.g. Snacks"><div class="row" style="margin-top:8px"><button class="s ok sp" data-act="bkimg">Upload photos</button><button class="s sp" data-act="bkcat">Import PDF / CSV catalog</button></div>${bkProg ? `<div class="sm" style="margin-top:8px">${esc(bkProg)}</div>` : ""}</div>`;
     if (tab === "f") return tabs + hdr("rocket", "Feature Management", "Turn the advertisement module on or off.") + `<div class="sa-card">${row("Advertisement module", "When off, no ads are shown on the customer menu", "ads_enabled", "flame")}</div>`;
@@ -7969,6 +8012,7 @@ async function adminView() {
     }),
   };
   delegate(app, HND);
+  window.__csRefresh = () => ((typeof fp === "object" && fp && fp.run) ? Promise.resolve(false) : reload());
   await reload();
 }
 function adminPinGate(dev, msg0) {
@@ -8101,6 +8145,137 @@ function legalView(k) {
 </style><div class="lg"><div class="lg-top"><a href="#">← CafeSathiQR</a><span class="upd">Updated ${LG_UPD}</span></div><nav class="lg-nav">${nav}</nav><h1>${P[0]}</h1>${P[1]}</div>`;
 }
 
+</script>
+<script id="pwa-js">
+/* CafeSathi app mode: service worker + auto-update, Install button, remembered start screen, pull-to-refresh. Does not touch app data. */
+(function () {
+  "use strict";
+  var root = document.documentElement, dp = null;
+  function standalone() { try { return matchMedia("(display-mode: standalone)").matches || matchMedia("(display-mode: minimal-ui)").matches || navigator.standalone === true; } catch (e) { return false; } }
+  var isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  function sync() {
+    if (standalone()) { root.classList.add("pwa-app"); root.classList.remove("pwa-can"); return; }
+    root.classList.remove("pwa-app");
+    if (dp || isIOS) root.classList.add("pwa-can"); else root.classList.remove("pwa-can");
+  }
+  function tip(t) {
+    var o = document.querySelector(".pwa-tip"); if (o) o.remove();
+    var d = document.createElement("div"); d.className = "pwa-tip"; d.textContent = t; document.body.appendChild(d);
+    setTimeout(function () { try { d.remove(); } catch (e) {} }, 5000);
+  }
+  window.addEventListener("beforeinstallprompt", function (e) { e.preventDefault(); dp = e; sync(); });
+  window.addEventListener("appinstalled", function () { dp = null; sync(); });
+  try { matchMedia("(display-mode: standalone)").addEventListener("change", sync); } catch (e) {}
+  sync();
+  document.addEventListener("click", function (e) {
+    var b = e.target && e.target.closest && e.target.closest("[data-pwa-install]"); if (!b) return;
+    e.preventDefault(); e.stopPropagation();
+    if (dp) { var p = dp; dp = null; sync(); try { p.prompt(); var u = p.userChoice; if (u && u.then) u.then(sync, sync); } catch (er) {} }
+    else tip(isIOS ? "On iPhone / iPad: tap the Share button, then \u201cAdd to Home Screen\u201d." : "Open the browser menu and choose \u201cInstall app\u201d.");
+  }, true);
+
+  /* remember the last owner / staff screen, so the installed app opens on it */
+  function rec() { try { var h = location.hash; if (/^#(o|k|h)-[a-z0-9]+$/i.test(h)) localStorage.setItem("cs_pwa_last", h); } catch (e) {} }
+  rec(); window.addEventListener("hashchange", rec);
+
+  /* service worker + silent auto-update */
+  if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
+    var hadCtl = !!navigator.serviceWorker.controller, pending = false, hiddenAt = 0;
+    var chip = function () {
+      if (document.querySelector(".pwa-upd")) return;
+      var b = document.createElement("button"); b.type = "button"; b.className = "pwa-upd"; b.textContent = "New version ready \u00b7 Tap to refresh";
+      b.onclick = function () { location.reload(); }; document.body.appendChild(b);
+    };
+    navigator.serviceWorker.addEventListener("controllerchange", function () {
+      if (!hadCtl) { hadCtl = true; return; }   /* first install: nothing to update */
+      pending = true; if (document.hidden) hiddenAt = hiddenAt || Date.now(); else chip();
+    });
+    document.addEventListener("visibilitychange", function () {
+      if (document.hidden) { hiddenAt = Date.now(); return; }
+      if (pending && hiddenAt && Date.now() - hiddenAt > 10 * 60 * 1000) { location.reload(); return; }   /* away 10+ min: refresh before they start */
+      hiddenAt = 0; if (pending) chip(); try { navigator.serviceWorker.getRegistration().then(function (r) { r && r.update(); }); } catch (e) {}
+    });
+    window.addEventListener("load", function () {
+      navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }).then(function (reg) {
+        setInterval(function () { try { reg.update(); } catch (e) {} }, 30 * 60 * 1000);
+      }).catch(function () {});
+    });
+  }
+
+  /* pull-to-refresh (phones/tablets, owner + staff + Super Admin screens only) */
+  var ind = null, st = null, busy = false, TRIG = 56, MAXP = 96;
+  var OVER = ".al-ov,.od-ov,.ov,.esh-ov,.w6mo,.w7mo,.pk8o,.w7ls,.od-sh,.al-sh,.lbsh,.w7md,[role=dialog],[aria-modal=true]";
+  function overlayOpen() {
+    var n = document.querySelectorAll(OVER), vw = innerWidth, vh = innerHeight;
+    for (var i = 0; i < n.length; i++) {
+      var e = n[i]; if (!e.getClientRects().length) continue;
+      var cs = getComputedStyle(e); if (cs.visibility === "hidden" || cs.display === "none") continue;
+      var r = e.getBoundingClientRect(); if (r.bottom > 0 && r.top < vh && r.right > 0 && r.left < vw && r.width > 0 && r.height > 0) return true;
+    }
+    return false;
+  }
+  function atTop(t) {
+    if ((window.scrollY || 0) > 0 || root.scrollTop > 0 || document.body.scrollTop > 0) return false;
+    for (var e = t; e && e !== document.body && e !== root; e = e.parentElement) {
+      var cs = getComputedStyle(e);
+      if ((cs.overflowY === "auto" || cs.overflowY === "scroll") && e.scrollHeight > e.clientHeight + 1 && e.scrollTop > 0) return false;
+    }
+    return true;
+  }
+  function allowed(t) {
+    if (busy || typeof window.__csRefresh !== "function") return false;
+    var role = root.dataset.role; if (role !== "staff" && role !== "admin") return false;
+    if (!matchMedia("(max-width: 899px)").matches) return false;
+    if (t && t.closest && t.closest("input,textarea,select,[contenteditable=true],.od-sh,.al-sh,.lbsh,.w7md")) return false;
+    var a = document.activeElement; if (a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)) return false;
+    if (overlayOpen()) return false;
+    return atTop(t);
+  }
+  function mk() {
+    if (ind) return ind;
+    ind = document.createElement("div"); ind.className = "ptr"; ind.setAttribute("aria-hidden", "true");
+    ind.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 4v5h-5"/></svg><span>\u2193 Pull to Refresh</span>';
+    document.body.appendChild(ind); return ind;
+  }
+  function paint(pull) {
+    var el = mk(), k = Math.min(1, pull / TRIG);
+    el.classList.remove("go"); el.style.opacity = String(Math.min(1, k * 1.3));
+    el.style.transform = "translate(-50%," + (-70 + Math.min(pull, MAXP) * 1.15) + "px)";
+    el.firstChild.style.transform = "rotate(" + Math.round(pull * 4) + "deg)";
+    el.lastChild.textContent = pull >= TRIG ? "Release to Refresh" : "\u2193 Pull to Refresh";
+  }
+  function hide() {
+    if (!ind) return; ind.classList.add("go"); ind.classList.remove("spin"); ind.style.opacity = "0"; ind.style.transform = "translate(-50%,-70px)"; ind.firstChild.style.transform = "";
+  }
+  function run() {
+    busy = true; var el = mk(); el.classList.add("go", "spin"); el.style.opacity = "1"; el.style.transform = "translate(-50%,14px)"; el.firstChild.style.transform = ""; el.lastChild.textContent = "Refreshing\u2026";
+    var done = function (ok) { el.lastChild.textContent = ok === false ? "Busy \u2014 try again in a moment" : "Updated"; setTimeout(function () { busy = false; hide(); }, ok === false ? 1400 : 450); };
+    var t = setTimeout(function () { done(true); }, 12000), fin = false;
+    var end = function (ok) { if (fin) return; fin = true; clearTimeout(t); done(ok); };
+    try { Promise.resolve(window.__csRefresh()).then(function (r) { end(r === false ? false : true); }, function () { end(true); }); } catch (e) { end(true); }
+  }
+  document.addEventListener("touchstart", function (e) {
+    st = null; if (e.touches.length !== 1) return;
+    if (!allowed(e.target)) return;
+    st = { x: e.touches[0].clientX, y: e.touches[0].clientY, on: false, pull: 0, t: e.target };
+  }, { passive: true });
+  document.addEventListener("touchmove", function (e) {
+    if (!st) return;
+    if (e.touches.length !== 1) { st = null; hide(); return; }
+    var dy = e.touches[0].clientY - st.y, dx = e.touches[0].clientX - st.x;
+    if (!st.on) {
+      if (dy < -6 || (Math.abs(dx) > 10 && Math.abs(dx) > Math.abs(dy))) { st = null; return; }
+      if (dy < 10) return;
+      if (!atTop(st.t) || overlayOpen()) { st = null; return; }
+      st.on = true;
+    }
+    if (overlayOpen()) { st = null; hide(); return; }
+    st.pull = Math.max(0, dy * 0.55); paint(st.pull);
+  }, { passive: true });
+  function end() { if (!st) return; var s = st; st = null; if (!s.on) return; if (s.pull >= TRIG) run(); else hide(); }
+  document.addEventListener("touchend", end, { passive: true });
+  document.addEventListener("touchcancel", function () { st = null; hide(); }, { passive: true });
+})();
 </script>
 </body>
 </html>
