@@ -964,6 +964,163 @@ html.pwa-can:not(.pwa-app) .pwa-i{display:inline-flex!important}
 @keyframes ptrspin{to{transform:rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){.ptr.spin svg{animation-duration:2s}}
 </style>
+<style id="p3-css">
+/* Phase 3: owner panel polish (additive) */
+.vdot{display:inline-block;width:11px;height:11px;border-radius:3px;border:2px solid #94A3B8;margin-right:7px;vertical-align:-1px;position:relative;background:#fff}
+.vdot::after{content:"";position:absolute;inset:2px;border-radius:50%;background:#94A3B8}
+.vdot.v{border-color:#16A34A}.vdot.v::after{background:#16A34A}.vdot.n{border-color:#DC2626}.vdot.n::after{background:#DC2626}
+.mm-ab{display:flex;gap:6px;align-items:center;justify-content:flex-end}
+.mm-dl{width:36px;height:36px;padding:0;border-radius:10px;border:1px solid #FECACA;background:#FEF2F2;color:#DC2626;display:inline-flex;align-items:center;justify-content:center;box-shadow:none;font-size:11px;font-weight:800;flex:none}
+.mm-dl .li{width:17px;height:17px}.mm-dl.arm{background:#DC2626;color:#fff;width:auto;padding:0 10px}
+.mm-cbb{background:linear-gradient(135deg,#F5D27A,#D9A441)!important;color:#3A2A05!important;border:0!important;font-weight:800}
+@media(min-width:900px){.mm-ar{grid-template-columns:repeat(3,auto);justify-content:start}.mm-r{grid-template-columns:64px 1.5fr 1fr .8fr 56px 94px 130px!important}.mm-th{grid-template-columns:64px 1.5fr 1fr .8fr 162px 130px!important}}
+.mm-sv{position:fixed!important;left:50%;bottom:calc(84px + env(safe-area-inset-bottom,0px));transform:translate(-50%,160%);opacity:0;pointer-events:none!important;padding:0!important;margin:0!important;background:none!important;z-index:40;transition:transform .3s,opacity .3s}
+.mm-sv.show{transform:translate(-50%,0);opacity:1}.mm-sv.show .blk{pointer-events:auto}
+.mm-sv .blk{width:auto!important;border-radius:999px!important;padding:14px 30px!important;font-size:15px;white-space:nowrap;box-shadow:0 10px 28px rgba(22,101,52,.45)!important}
+@media(min-width:900px){.mm-sv{left:calc(50% + 110px);bottom:26px}}
+.cbtot{margin-top:8px;padding:9px 12px;border-radius:12px;background:#EFF6FF;color:#1E3A8A;font-size:13px}.cbsv{display:inline-block;margin-top:6px;padding:6px 12px;border-radius:999px;background:#DCFCE7;color:#14532D!important;font-size:13px}
+.rmb{gap:10px;align-items:flex-end}.rmb select{min-width:180px}
+.rcit{font-size:13px;color:#0F172A;margin:3px 0 4px;font-weight:600}
+.vrr{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.vrr input{margin:0;flex:1;min-width:110px}.vrr input:nth-of-type(2){flex:0 0 100px;min-width:80px}.vrr button{margin:0;width:auto;padding:11px 20px}.vrt{font-size:15px;margin-right:4px}
+.crmg{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}.crmg>.card{margin:0;background:#fff}
+.crmt{overflow-x:auto}.crmt table{width:100%;border-collapse:collapse;font-size:13.5px}.crmt th{text-align:left;font-size:11.5px;text-transform:uppercase;letter-spacing:.04em;color:#64748B;padding:8px 10px;border-bottom:2px solid #E2E8F0}.crmt td{padding:9px 10px;border-bottom:1px solid #EEF2F7;color:#0F172A}
+/* reports: high-contrast cards */
+.kp4 .kc{background:#fff!important;color:#0F172A!important;border:1px solid #E2E8F0;border-left:6px solid var(--kcc,#2563EB);box-shadow:0 4px 14px rgba(15,23,42,.06);padding:14px 16px;display:block!important}
+.kp4 .kc.c1{--kcc:#DC2626}.kp4 .kc.c2{--kcc:#2563EB}.kp4 .kc.c3{--kcc:#16A34A}.kp4 .kc.c4{--kcc:#7C3AED}
+.kp4 .kc .l{color:#475569!important;opacity:1;font-size:12.5px}.kp4 .kc b{color:#0F172A!important;font-size:26px;display:block}.kp4 .kc small{color:#334155!important;opacity:1;font-size:12px}
+.kp4 .kc svg{display:none}
+@media(min-width:1024px){.kp4{grid-template-columns:repeat(4,1fr)}.bk{display:none!important}
+ .crmg{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+ .hs{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}.hs .hc{padding:8px 12px}.hs .hc b{font-size:19px}.hs .hc.net b{font-size:21px!important}.hs .hc.net{grid-column:auto}
+ .rcl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.rcl .card{margin:0}
+ .oh-top{gap:14px}.oh>.oh-ic,.oh-top>.oh-ic{margin-left:6px}.oh-ic+.oh-ic{margin-left:10px}}
+.oh-ic+.oh-ic{margin-left:6px}
+/* P3 part 2 */
+.ot4{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:6px 0 10px}
+.ot4 button{display:flex;align-items:center;gap:8px;justify-content:center;padding:12px 10px;border-radius:14px;border:2px solid transparent;background:#fff;color:#0F172A;font-weight:800;font-size:14px;box-shadow:0 2px 8px rgba(15,23,42,.06)}
+.ot4 .otd{width:11px;height:11px;border-radius:50%;flex:none}.ot4 i{font-style:normal;min-width:24px;padding:2px 8px;border-radius:999px;background:#E2E8F0;color:#0F172A;font-size:12px}
+.ot-new .otd{background:#F59E0B}.ot-kit .otd{background:#2563EB}.ot-done .otd{background:#16A34A}.ot-rejected .otd{background:#DC2626}
+.ot-new.on{background:#FEF3C7;border-color:#F59E0B}.ot-kit.on{background:#DBEAFE;border-color:#2563EB}.ot-done.on{background:#DCFCE7;border-color:#16A34A}.ot-rejected.on{background:#FEE2E2;border-color:#DC2626}
+.ot-new i{background:#F59E0B;color:#fff}.ot-kit i{background:#2563EB;color:#fff}.ot-done i{background:#16A34A;color:#fff}.ot-rejected i{background:#DC2626;color:#fff}
+#olist .oc.new{border-left:6px solid #F59E0B}#olist .oc.rejected{border-left:6px solid #DC2626;background:#FFF5F5}
+#olist .oc.new .row>button.ok{padding:14px 12px;font-size:15px}
+.cc,.bigt .flt .ptb,.bigt .flt .pgn,.bigt .flt .ptt,.bigt .flt .ptm{display:none}
+.posw{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+.pt{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;padding:10px;border-radius:14px;border:1.5px solid #E2E8F0;background:#fff;color:#0F172A;box-shadow:none;min-height:64px}
+.pt b{font-size:13.5px;line-height:1.2}.pt span{font-size:12.5px;color:#475569;font-weight:700}.pt.on{border-color:#2563EB;background:#EFF6FF}.pt u{position:absolute;right:8px;top:8px;text-decoration:none;background:#2563EB;color:#fff;border-radius:999px;min-width:22px;text-align:center;font-size:12px;font-weight:800;padding:1px 6px}
+.ptg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;max-height:340px;overflow:auto;padding:2px}
+.posr{background:#F8FAFC;border-radius:16px;padding:12px}.pcl{display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid #E2E8F0}.pcl small{display:block;color:#64748B;font-size:11.5px}.pam{min-width:60px;text-align:right}
+.ptot{display:flex;justify-content:space-between;align-items:center;padding-top:10px;font-size:15px}.ptot b{font:800 24px var(--serif)}
+@media(min-width:1024px){
+ .ot4{grid-template-columns:repeat(4,1fr)}
+ #olist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}#olist>.card{margin:0}#olist>.xs{grid-column:1/-1}
+ .posw{grid-template-columns:minmax(0,1.5fr) minmax(300px,1fr)}.ptg{grid-template-columns:repeat(3,minmax(0,1fr));max-height:360px}
+ .bigt{grid-template-columns:repeat(auto-fill,minmax(210px,1fr))!important;gap:14px}
+ .bigt .flt{align-items:flex-start;text-align:left;padding:16px;min-height:150px;gap:5px;background:#fff!important;color:#0F172A!important;border:2px solid #E2E8F0!important;border-radius:18px;box-shadow:0 6px 16px -10px rgba(15,23,42,.4)}
+ .bigt .flt>b{font:800 26px var(--serif);color:#0A1F5C}.bigt .flt>span{display:none}
+ .bigt .flt .ptb,.bigt .flt .pgn,.bigt .flt .ptt,.bigt .flt .ptm{display:block;font-style:normal}
+ .bigt .flt .ptb{padding:3px 11px;border-radius:999px;font-size:12px;font-weight:800}.ptb.pa{background:#DCFCE7;color:#14532D}.ptb.po{background:#FEF3C7;color:#78350F}.ptb.pb{background:#FEE2E2;color:#7F1D1D}
+ .bigt .flt .pgn{font-size:14px;font-weight:700;color:#334155}.bigt .flt .ptt{font:800 22px var(--serif);color:#0F172A}.bigt .flt .ptm{font-size:12.5px;color:#64748B;font-weight:600}
+ .bigt .flt.free{border-color:#86EFAC!important}.bigt .flt.occ{border-color:#FCD34D!important}.bigt .flt.s-bill{border-color:#F87171!important}.bigt .flt.sel{outline:3px solid #2563EB}
+ .cc~.dashold{display:none}
+ .cc{display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:12px;height:calc(100vh - 150px);min-height:520px}
+ .ccs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}.ccs .kpi{padding:9px 12px;gap:9px;border-radius:14px;min-height:0;flex-direction:row;align-items:center}.ccs .kpi .ki{width:34px;height:34px;flex:none}.ccs .kpi b{font-size:19px}.ccs .kpi small{font-size:11.5px;line-height:1.15}
+ .ccm{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:12px;min-height:0}
+ .ccl,.ccrr{background:#fff;border:1px solid #DCE6F7;border-radius:18px;padding:12px;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:8px}
+ .ccrr{background:transparent;border:0;padding:0;overflow:visible;display:grid;grid-template-columns:1fr 1fr;gap:12px;align-content:start}.ccrr .card{margin:0;min-height:0;overflow:auto;max-height:100%}
+ .ccrg .kst{flex-direction:column;align-items:flex-start}
+ .cch{display:flex;align-items:center;gap:8px;margin:2px 0}.cch b{flex:1;font-size:14.5px;display:flex;align-items:center;gap:6px}.cch .li{width:17px;height:17px}.cch button{background:none;color:#2563EB;box-shadow:none;padding:2px 4px;font-size:12.5px;width:auto}
+ .cct{grid-template-columns:repeat(auto-fill,minmax(70px,1fr))!important}.cct .flt{min-height:52px;padding:6px 2px;font-size:12px}
+ .cco{display:flex;flex-direction:column;gap:6px;min-height:0}
+ .ccr1{display:flex;align-items:center;gap:10px;padding:7px 8px;border-radius:12px;background:#F8FAFC;font-size:13px}.ccr1 .it{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#475569}.ccr1 .it{background:none!important;border:0!important;padding:0!important;box-shadow:none!important;border-radius:0!important;height:auto!important;display:block}.cch .lvp{color:#15803D!important;font-size:12px;background:#DCFCE7;padding:2px 8px;border-radius:999px}.ccr1 .tb{background:none!important;color:#334155!important;padding:0!important}.ccr1 .s{padding:6px 12px;margin:0;width:auto}.ccr1 .am{font-weight:800}
+ .cca{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}.cca button{padding:13px 8px;border-radius:14px;font-size:14px;font-weight:800;background:#fff;color:#0A1F5C;border:2px solid #C7D7F5;box-shadow:none}.cca button.pri{background:linear-gradient(135deg,#2563EB,#0A1F5C);color:#fff;border-color:transparent}
+}
+@media(min-width:1024px) and (max-height:700px){.cc{height:auto}}
+@media(min-width:1024px) and (max-width:1199px){.cc{height:auto}.ccs{grid-template-columns:repeat(3,minmax(0,1fr))}.ccm{grid-template-columns:1fr}.ccrr{grid-template-columns:1fr 1fr}.ccl{overflow:visible}.cca{grid-template-columns:repeat(3,1fr)}}
+/* P4: Warm-Light (#FAF8F5) + Deep Navy-Slate (#16213E) */
+html[data-role=staff]{--bg:#FAF8F5;--bd:#EBE5DB;--acc2:#F4EFE7;--fg:#1A2238;--mut:#667085}
+html[data-role=staff] body,html[data-role=staff] #app{background:#FAF8F5!important}
+html[data-role=staff] #shdr,html[data-kit] #shdr{background:#16213E!important;box-shadow:0 10px 26px -16px rgba(22,33,62,.8)!important}
+html[data-role=staff] .card{border-color:#EBE5DB}
+@media(min-width:900px){html[data-role=staff] body #snav,html body #snav{background:#16213E!important}}
+html[data-role=staff] #snav .dsb .dnv.on{background:linear-gradient(90deg,#3566E8,#4A7BF0)}
+.ccs .kpi,.kg .kpi{border:1px solid #EBE5DB!important}
+.cq0{background:#16213E!important;color:#fff!important;border-color:#16213E!important}.cq1{background:#E8EFFE!important;border-color:#C9D9FB!important}.cq2{background:#E3F6EA!important;border-color:#BDE8CD!important;color:#14532D!important}.cq3{background:#EEE8FB!important;border-color:#D9CCF5!important;color:#3B1F7A!important}.cq4{background:#FDF1D6!important;border-color:#F3DCA3!important;color:#6B4A06!important}
+.cnm{display:block;font-size:11px;color:#667085;font-weight:600;line-height:1.1}
+.ccs{grid-template-columns:repeat(5,minmax(0,1fr))!important}
+.cct{max-height:230px;overflow:auto}
+/* staff & roles */
+.srk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:12px}
+.src{background:#fff;border:1px solid #EBE5DB;border-radius:16px;padding:12px;display:flex;align-items:center;gap:10px;min-width:0}
+.src small{display:block;color:#667085;font-size:12px}.src b{font:800 22px var(--serif)}
+.src .ci{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;flex:none}.src .ci .li{width:22px;height:22px}.ci.b{background:#E0EAFF;color:#2147B8}.ci.g{background:#DCFCE7;color:#166534}.ci.a{background:#FEF0C7;color:#92400E}
+.srq,.srm{grid-column:1/-1}.srq .qrb{width:86px;height:86px;flex:none;border:1px solid #EBE5DB;border-radius:10px;overflow:hidden}.srq .qrb svg{width:100%;height:100%;display:block}.srq .sp{display:flex;flex-direction:column;gap:4px;align-items:flex-start}.srq .s{padding:6px 12px;width:auto;margin:0}
+.srm{flex-direction:column;align-items:flex-start;gap:8px}.srm>b{font:800 14px Inter,sans-serif}
+.srsoon{color:#92400E!important;font-size:11px!important}
+.srpil{display:flex;gap:4px;flex-wrap:wrap}.srpil button{padding:7px 12px;border-radius:999px;border:1.5px solid #D5DCEB;background:#F5F7FC;color:#1A2238;font:700 12.5px Inter,sans-serif;box-shadow:none;width:auto}.srpil button.on{background:#2F5BEA;border-color:#2F5BEA;color:#fff}
+.srswx{display:inline-flex;align-items:center;gap:6px;border:0;background:#CBD5E1;border-radius:999px;padding:3px 9px 3px 3px;box-shadow:none;width:auto;flex:none;color:#fff}
+.srswx i{width:24px;height:24px;border-radius:50%;background:#fff;display:block;transition:transform .2s}.srswx b{font-size:11.5px;min-width:24px}.srswx.on{background:#16A34A;flex-direction:row-reverse;padding:3px 3px 3px 9px}.srswx:disabled{opacity:.55}
+.srh{margin:0 0 8px;display:flex;align-items:center;gap:8px}.srh .li{width:20px;height:20px}
+.srfg{display:grid;grid-template-columns:1fr;gap:6px}
+.srsb{margin:0;width:auto;white-space:nowrap;background:#fff;border:1.5px solid #2F5BEA;color:#2F5BEA;padding:10px 12px}
+.srpop{position:absolute;right:0;top:calc(100% + 6px);z-index:30;background:#fff;border:1px solid #D5DCEB;border-radius:16px;padding:14px;box-shadow:0 18px 40px -12px rgba(22,33,62,.45);width:min(340px,92vw)}
+.srtabs{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0 4px}.srtabs button{flex:1;padding:11px 8px;border-radius:12px;border:2px solid #E2E8F0;background:#fff;color:#1A2238;font-weight:800;box-shadow:none;width:auto;min-width:90px}.srtabs button.on{background:#2F5BEA;border-color:#2F5BEA;color:#fff}
+.srrad{display:flex;gap:8px;flex-wrap:wrap}.srrad button{flex:1;min-width:150px;display:flex;align-items:center;gap:8px;padding:11px;border-radius:12px;border:1.5px solid #E2E8F0;background:#fff;color:#1A2238;font-weight:700;box-shadow:none;width:auto;text-align:left}.srrad i{width:18px;height:18px;border-radius:50%;border:2px solid #94A3B8;flex:none}.srrad .on i{border-color:#2F5BEA;box-shadow:inset 0 0 0 4px #fff;background:#2F5BEA}.srrad button:disabled{opacity:.5}
+.srprr{display:flex;align-items:center;gap:10px;padding:9px 4px;border-bottom:1px solid #EEF2F7}.srpri{width:30px;height:30px;display:grid;place-items:center;color:#2F5BEA}.srpri .li{width:20px;height:20px}
+.srd{display:grid;grid-template-columns:1fr;gap:10px}.srd .card{margin:0}.srdc .av{width:46px;height:46px;border-radius:50%;background:#E0EAFF;color:#2147B8;display:grid;place-items:center;font:800 18px Inter,sans-serif;flex:none}
+.srsnb{display:inline-flex;align-items:center;gap:4px;background:#E6F0FF;color:#1D4ED8;border-radius:8px;padding:2px 8px;font-weight:700}.srsnb .li{width:13px;height:13px}
+@media(min-width:1024px){.srk{grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,2.2fr) minmax(0,1.1fr) minmax(0,1.5fr)}.srk{grid-template-columns:repeat(6,auto)}.srq,.srm{grid-column:auto}.srk .src:nth-child(-n+3){min-width:150px}.srfg{grid-template-columns:1fr 1fr}.srd{grid-template-columns:repeat(2,minmax(0,1fr))}}
+html[data-role=staff] body #shdr,html[data-kit] body #shdr{background:#16213E!important;box-shadow:0 10px 26px -16px rgba(22,33,62,.8)!important}
+.srq .qrb{width:86px!important;height:86px!important;min-width:86px}.srq .qrb svg{width:86px!important;height:86px!important;display:block}
+.srk{align-items:start!important}.srq{min-width:260px}.srq .sp b{font-size:14px;font:800 14px Inter,sans-serif}
+@media(min-width:1024px){.srk{grid-template-columns:repeat(3,minmax(130px,1fr)) minmax(280px,1.6fr) minmax(170px,1fr) minmax(200px,1.2fr)!important}}
+.flt.s-ready,.flt.s-ready *{color:#fff!important}.flt.s-ready small,.flt.s-ready span{opacity:.95}
+
+/* ===== Part 2: Chef KDS + Waiter app ===== */
+.kdtop{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:4px 0 10px}.kdtop b{font-size:17px}
+.kdb{border:0;border-radius:12px;padding:11px 14px;font:700 14px Inter,sans-serif;cursor:pointer;background:#2563EB;color:#fff;min-height:44px}.kdb.sm{padding:8px 12px;min-height:38px;font-size:13px}
+.kdb.ok{background:#16A34A}.kdb.bad{background:#FEE2E2;color:#B91C1C;border:1px solid #FCA5A5}.kdb.amb{background:#F59E0B;color:#1F2937}.kdb.sec{background:#fff;color:#1F2937;border:1px solid var(--bd)}.kdb.pri{background:#2563EB}
+.kdcnt{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;background:#fff;border:1px solid var(--bd);border-radius:16px;padding:10px 4px;margin-bottom:8px}
+.kdcnt>div{display:flex;flex-direction:column;align-items:center;gap:1px;text-align:center}.kdcnt b{font-size:22px;line-height:1.1}.kdcnt small{font-size:11px;color:#64748B}
+.kdi{width:30px;height:30px;border-radius:99px;display:grid;place-items:center;color:#fff}.kdi .li{width:16px;height:16px}.kdi.g{background:#16A34A}.kdi.a{background:#F59E0B}.kdi.b{background:#2563EB}.kdi.x{background:#DC2626}
+.kdmk{background:#E0E7FF;color:#1E3A8A;border-radius:12px;padding:9px 12px;font-size:13px;margin-bottom:8px}.kdmk .li{width:16px;height:16px;vertical-align:-3px}
+.kdtabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:10px}.kdtb{border:2px solid transparent;border-radius:12px;padding:10px 4px;font:700 12.5px Inter,sans-serif;cursor:pointer}
+html body .kdtb.kdta{background:#FEF3C7;color:#92400E}html body .kdtb.kdtb2{background:#DBEAFE;color:#1E40AF}html body .kdtb.kdtg{background:#DCFCE7;color:#166534}html body .kdtb.kdtx{background:#FEE2E2;color:#991B1B}.kdtb.on{border-color:currentColor;box-shadow:0 2px 8px -3px rgba(0,0,0,.35)}
+.kdg{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:12px;margin-bottom:12px}
+.kdc{background:#fff;border:1.5px solid var(--bd);border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:2px}.kdc.kd-a{background:#FFFBEB;border-color:#FCD34D}.kdc.kd-b{background:#EFF6FF;border-color:#93C5FD}.kdc.kd-g{background:#F0FDF4;border-color:#86EFAC}.kdc.kd-r{background:#FEF2F2;border-color:#FCA5A5}.kdc.kd-x{background:#FEF2F2;border-color:#FCA5A5}
+.kdt{font-size:16px}.kdbd{font:700 11px Inter,sans-serif;padding:3px 9px;border-radius:99px;background:#DCFCE7;color:#166534}.kdbd.t{background:#EDE9FE;color:#5B21B6}.kdbd.a{background:#FEF3C7;color:#92400E}
+.kdtm{font:700 12px Inter,sans-serif;background:#FED7AA;color:#9A3412;border-radius:99px;padding:3px 10px}.kdtm.r{background:#FEE2E2;color:#B91C1C}.kdtm .li{width:13px;height:13px;vertical-align:-2px}
+.kdc .kll{border-bottom:1px solid #0000000d;padding:6px 0}.kdoos{border:1px solid #FCA5A5;background:#FEF2F2;color:#B91C1C;border-radius:8px;font:700 11px Inter,sans-serif;padding:5px 8px;cursor:pointer;margin-left:6px}
+.kdoosp{background:#FEF2F2;border:1px solid #FCA5A5;border-radius:12px;padding:10px;margin:6px 0}.kdwhy{background:#FEE2E2;border-radius:10px;padding:10px;margin-top:6px;color:#991B1B}
+.kdbr{display:flex;flex-direction:column;gap:7px;margin-top:8px}
+.kdwt{position:sticky;bottom:calc(66px + env(safe-area-inset-bottom));z-index:30;background:#fff;border:1.5px solid #2563EB;border-radius:16px;padding:12px;display:flex;gap:10px;align-items:flex-end;box-shadow:0 8px 26px -10px rgba(15,23,42,.4);margin-top:10px;flex-wrap:wrap}
+.kdft{display:flex;gap:14px;align-items:center;flex-wrap:wrap;background:#16213E;color:#fff;border-radius:14px;padding:10px 14px;font-size:13px}.kdft .kdb{margin-left:auto}
+@media(min-width:900px){.kdwt{bottom:12px}}
+.wtcnt{display:grid;grid-template-columns:repeat(4,1fr);background:#fff;border:1px solid var(--bd);border-radius:16px;padding:10px 4px;margin-bottom:8px}.wtcnt>div{text-align:center;border-left:1px solid var(--bd)}.wtcnt>div:first-child{border:0}.wtcnt b{display:block;font-size:22px}.wtcnt small{font-size:11px;color:#64748B}
+.wtbn{display:flex;align-items:center;gap:8px;border-radius:12px;padding:9px 11px;margin-bottom:6px;font-size:13px}.wtbn .li{width:16px;height:16px;vertical-align:-3px}.wtbn.a{background:#FEF3C7;color:#78350F}.wtbn.b{background:#DBEAFE;color:#1E3A8A}.wtbn.r{background:#FEE2E2;color:#991B1B}
+.wtbn button{border:0;background:#16A34A;color:#fff;border-radius:9px;padding:8px 11px;font:700 12px Inter,sans-serif;cursor:pointer;white-space:nowrap}
+.wtpl{display:flex;gap:6px;overflow-x:auto;margin:8px 0;padding-bottom:2px}.wtpl button{flex:none;border:1px solid var(--bd);background:#fff;border-radius:99px;padding:8px 13px;font:700 12.5px Inter,sans-serif;cursor:pointer;color:#334155}.wtpl button.on{background:#16213E;color:#fff;border-color:#16213E}
+.wtg{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}@media(min-width:700px){.wtg{grid-template-columns:repeat(4,1fr)}}
+.wtc{background:#fff;border:1px solid var(--bd);border-radius:14px;padding:10px}.wtc.wide{margin-top:9px}.wtn{font-size:17px}.wtn .li{width:18px;height:18px;vertical-align:-3px}
+.wtbd{font:700 10.5px Inter,sans-serif;padding:3px 8px;border-radius:99px;margin-left:auto;white-space:nowrap}.wtbd.o{background:#DCFCE7;color:#166534}.wtbd.f{background:#DBEAFE;color:#1E40AF}.wtbd.c{background:#FED7AA;color:#9A3412}.wtbd.r{background:#E0E7FF;color:#3730A3}.wtbd.p{background:#FEE2E2;color:#991B1B}
+.wtb{flex:1;border:1px solid #BFDBFE;background:#fff;color:#1D4ED8;border-radius:10px;padding:9px 4px;font:700 12px Inter,sans-serif;cursor:pointer;min-height:40px}.wtb.dk{background:#16213E;color:#fff;border-color:#16213E}
+.wttb{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--bd);border-radius:14px;padding:10px 12px;margin-bottom:8px}.wttb .wtb{flex:none;padding:8px 12px}.wttb .li{width:18px;height:18px;vertical-align:-3px}
+.wtmg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0 150px}@media(min-width:700px){.wtmg{grid-template-columns:repeat(5,1fr)}}
+.wtm{background:#fff;border:1px solid var(--bd);border-radius:14px;padding:8px 6px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:12.5px}
+.wtph{width:54px;height:54px;border-radius:14px;background:#FEF3C7;display:grid;place-items:center;font:800 22px Inter,sans-serif;color:#B45309;overflow:hidden}.wtph img{width:100%;height:100%;object-fit:cover}
+.wtm .stp{display:flex;align-items:center;gap:8px}.wtm .stp button{width:30px;height:30px;border-radius:9px;border:1px solid var(--bd);background:#fff;font:700 16px Inter,sans-serif;cursor:pointer}
+.wtsum{position:fixed;left:0;right:0;bottom:calc(64px + env(safe-area-inset-bottom));z-index:35;background:#EFF6FF;border-top:1px solid #BFDBFE;padding:10px 14px;box-shadow:0 -8px 20px -12px rgba(15,23,42,.4)}.wtsum .blk{margin-top:8px}
+@media(min-width:900px){.wtsum{left:248px;bottom:0}}
+html body .kdtb{background:#F1F5F9!important;border:2px solid transparent;display:block;width:auto;height:auto;min-height:0;margin:0;color:#334155!important}
+html body .kdtb.kdta{background:#FEF3C7!important;color:#92400E!important}html body .kdtb.kdtb2{background:#DBEAFE!important;color:#1E40AF!important}html body .kdtb.kdtg{background:#DCFCE7!important;color:#166534!important}html body .kdtb.kdtx{background:#FEE2E2!important;color:#991B1B!important}html body .kdtb.on{border-color:currentColor!important}
+html body .kdb{background:#2563EB!important;color:#fff!important;border:0;width:auto;height:auto;margin:0;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+html body .kdbr .kdb,html body .kdwt .kdb{width:100%}
+html body .kdb.ok{background:#16A34A!important;color:#fff!important}html body .kdb.bad{background:#FEE2E2!important;color:#B91C1C!important;border:1px solid #FCA5A5!important}html body .kdb.amb{background:#F59E0B!important;color:#1F2937!important}html body .kdb.sec{background:#fff!important;color:#1F2937!important;border:1px solid var(--bd)!important}
+html body .kdoos{background:#FEF2F2!important;color:#B91C1C!important;border:1px solid #FCA5A5!important;width:auto;height:auto;min-height:0;display:inline-block}
+html body .kdwt .chp button.on,html body .kdoosp .chp button.on{background:#2563EB!important;color:#fff!important}
+html body .wtm .stp button{background:#fff!important;color:#1F2937!important;border:1px solid #CBD5E1!important;width:32px;height:32px;padding:0;display:grid;place-items:center;box-shadow:none}
+html body .wtm .stp b{background:none!important;color:#111827!important;min-width:22px;padding:0;box-shadow:none;border:0}
+</style>
 </head>
 <body>
 <div id="app"><div class="pad" style="padding-top:60px"><div class="skel" style="height:150px"></div><div class="skel" style="height:90px;margin-top:14px"></div><div class="skel" style="height:90px;margin-top:14px"></div></div></div>
@@ -1945,11 +2102,12 @@ function mountEditor(el, items, opts) {
         <div class="row nw" style="margin-top:10px"><button class="blk ok sp" style="margin:0" data-e="impadd" ${imp.busy ? "disabled" : ""}>${imp.busy || "✓ Add to menu draft"}</button><button class="s bad" data-e="impclose">✕ Reject / Cancel</button></div><div class="xs mut" style="margin-top:6px">Nothing is saved yet. After adding, check the items in the list, then tap <b>Save menu</b>.</div>` : ""}${sk.length ? `<div class="xs" style="margin-top:10px;color:var(--bad)"><b>${sk.length} line${sk.length === 1 ? "" : "s"} not added</b> — add these by hand if you need them:<div class="mut" style="margin-top:4px;max-height:110px;overflow:auto">${sk.slice(0, 30).map(x => esc(x)).join("<br>")}${sk.length > 30 ? "<br>..." : ""}</div></div>` : ""}</div>`;
   };
   let autoBusy = "";
+  let delArm = -1, delT = 0;
   const vlist = () => { const s = vq.trim().toLowerCase();
     const rows = items.map((it, i) => [it, i]).filter(([it]) => (it.name || "").trim() && (!s || (it.name + " " + it.cat).toLowerCase().includes(s)) && (!vc || (it.cat || "Menu") === vc));
-    return rows.map(([it, i]) => `<div class="mm-r"><div class="ph mm-ph">${tile(it)}</div><div class="mm-i"><b>${esc(it.name)}</b><div><span class="mm-bd ${portKind(it)}">${esc(catBadge(it))}</span></div>
+    return rows.map(([it, i]) => `<div class="mm-r"><div class="ph mm-ph">${tile(it)}</div><div class="mm-i"><b><i class="vdot ${it.v === "v" ? "v" : it.v === "n" ? "n" : ""}" title="${it.v === "v" ? "Veg" : it.v === "n" ? "Non-Veg" : "Type not set"}"></i>${esc(it.name)}</b><div><span class="mm-bd ${portKind(it)}">${esc(catBadge(it))}</span></div>
       <div class="mm-p">₹${esc(portionMin(it) != null ? portionMin(it) : (it.price || "—"))}${it.mrp && +it.mrp > +(it.price || 0) ? ` <s>₹${esc(it.mrp)}</s>` : ""}</div></div>
-      <div class="mm-a">${sw2(!it.off, `data-e="tg" data-i="${i}" aria-label="In stock"`, "stk")}<span class="mm-st ${it.off ? "out" : ""}">${it.off ? "Out of Stock" : "In Stock"}</span><button class="s sec mm-eb" data-e="edit" data-i="${i}">${li("edit")} Edit</button></div></div>`).join("") || '<p class="mut sm" style="padding:14px 4px">No items found.</p>'; };
+      <div class="mm-a">${sw2(!it.off, `data-e="tg" data-i="${i}" aria-label="In stock"`, "stk")}<span class="mm-st ${it.off ? "out" : ""}">${it.off ? "Out of Stock" : "In Stock"}</span><span class="mm-ab"><button class="s sec mm-eb" data-e="edit" data-i="${i}">${li("edit")} Edit</button><button class="mm-dl ${delArm === i ? "arm" : ""}" data-e="rdel" data-i="${i}" aria-label="Delete ${esc(it.name)}" title="Delete">${delArm === i ? "Sure?" : li("trash")}</button></span></div></div>`).join("") || '<p class="mut sm" style="padding:14px 4px">No items found.</p>'; };
   const sheetHtml = () => { if (editI == null || !items[editI]) return ""; const it = items[editI], i = editI;
     return `<div class="esh-ov"><div class="esh" role="dialog" aria-label="Item setup"><div class="grab"></div>
       <div class="esh-h"><b>${it._new ? "Add New Item" : "Edit Item"}</b><button class="s ghost" data-e="sx" aria-label="Close">${li("x")}</button></div>
@@ -1963,7 +2121,7 @@ function mountEditor(el, items, opts) {
       <div class="mm-uc"><div class="mm-ic">${li("download")}</div><b>Upload Menu PDF / List</b><label class="mm-tg"><span>Auto-add photos to all items</span>${sw2(autoPh, 'data-e="autoph"')}</label><button class="mm-btn" data-e="imppdf">Upload PDF / CSV</button><button class="mm-btn2" data-e="impopen">Paste List</button></div></div>
       <div class="xs mut" style="margin:-2px 2px 8px">A line without a price becomes a category heading, e.g. <b>Hot Drinks</b> then <b>Masala Chai 20</b>.</div>
       ${bulkMsg ? `${/^Matching/.test(bulkMsg) ? '<div class="mm-pg"><i></i></div>' : ""}<div class="sm" style="margin:0 2px 8px">${esc(bulkMsg)}</div>` : ""}${impHtml()}
-      <div class="mm-ar"><button class="mm-prim" data-e="addnew">+ Add / Manage Item Manually</button><button class="mm-sec" data-e="preview">${li("eye")} Preview as Customer</button></div>
+      <div class="mm-ar"><button class="mm-prim" data-e="addnew">+ Add / Manage Item Manually</button><button class="mm-sec" data-e="preview">${li("eye")} Preview as Customer</button>${opts && opts.combo ? `<button class="mm-sec mm-cbb" data-act="cbnew">${li("gift")} + Create Combo Offer</button>` : ""}</div>
       <div class="mm-vh"><h3>View Menu</h3><span class="xs mut">${items.filter(x => (x.name || "").trim()).length} items</span></div>
       <div class="mm-f"><div class="mm-s">${li("search")}<input id="vq" placeholder="Search menu items..." value="${esc(vq)}"></div><select id="vc"><option value="">All Categories</option>${[...new Set(items.map(x => x.cat || "Menu"))].map(c => `<option ${c === vc ? "selected" : ""}>${esc(c)}</option>`).join("")}</select></div>
       <div class="mm-th"><span>Photo</span><span>Item Name</span><span>Category</span><span>Price</span><span>Status</span><span>Action</span></div><div id="vlist" class="mm-l">${vlist()}</div>
@@ -2103,6 +2261,7 @@ function mountEditor(el, items, opts) {
     else if (a === "add") add(el.querySelector(".ed-res")._hits[+b.dataset.n]);
     else if (a === "new") { const nm = q.trim().replace(/\b\w/g, c => c.toUpperCase()); add([nm, "Menu", "none"], modsFor(nm, "")); }
     else if (a === "del") { items.splice(i, 1); editI = null; render(); }
+    else if (a === "rdel") { if (delArm === i) { delArm = -1; clearTimeout(delT); items.splice(i, 1); render(); toast("Item removed. Tap Save Changes to keep this."); } else { delArm = i; clearTimeout(delT); delT = setTimeout(() => { delArm = -1; const vl = el.querySelector("#vlist"); if (vl) vl.innerHTML = vlist(); }, 3500); const vl = el.querySelector("#vlist"); if (vl) vl.innerHTML = vlist(); } }
     else if (a === "tpl") {
       const it = items[i], line = TPL[b.dataset.k]; const gname = line.split(":")[0].replace("*", "");
       const have = it.optsText.split(";").some(x => x.trim().replace("*", "").startsWith(gname + ":"));
@@ -2457,7 +2616,7 @@ async function qrPdf(cafe, cards, t) {
 /* ---------- thermal printing (58 / 80 mm) ---------- */
 function printThermal(html, mm) {
   mm = mm === 58 ? 58 : 80; let st = document.getElementById("pgsz"); if (!st) { st = document.createElement("style"); st.id = "pgsz"; document.head.appendChild(st); }
-  st.textContent = `@media print{@page{size:${mm}mm auto;margin:2mm}.th{width:${mm - 6}mm;font:${mm === 58 ? 10.5 : 12}px/1.35 monospace;color:#000}.th hr{border:0;border-top:1px dashed #000}.th .r{display:flex;justify-content:space-between;gap:6px}.th .c{text-align:center}.th .b{font-weight:800}}`;
+  st.textContent = `@media print{@page{size:${mm}mm auto;margin:0}html,body{margin:0!important;padding:0!important;width:${mm}mm!important;min-height:0!important;height:auto!important;background:#fff!important}.th{width:${mm}mm;padding:2mm ${mm === 58 ? 2 : 3}mm;box-sizing:border-box;font:${mm === 58 ? 10.5 : 12}px/1.35 monospace;color:#000;break-inside:avoid}.th hr{border:0;border-top:1px dashed #000}.th .r{display:flex;justify-content:space-between;gap:6px}.th .c{text-align:center}.th .b{font-weight:800}}`;
   printHtml(`<div class="th">${html}</div>`);
   setTimeout(() => { st.textContent = ""; }, 5000);
 }
@@ -3179,11 +3338,12 @@ async function customerView(slug, tbl, qk) {
     const T = cafe.stamp_target || 5, st = g ? g.stamps || 0 : 0, left = Math.max(0, T - st);
     return `<div class="rwc"><div class="sp"><b>Your Rewards</b><h3>${st} Stamp${st === 1 ? "" : "s"}</h3><small>${left ? "Collect " + left + " more to get a Free " + esc(cafe.offer_item || "Reward") + "!" : "Your free " + esc(cafe.offer_item || "reward") + " is ready!"}</small></div><div class="cns">${Array.from({ length: T }, (_, i) => `<i class="${i < st ? "on" : ""}">${ci("crown")}</i>`).join("")}</div></div>`;
   }
+  const waitConf = t => { const n = (String(tblTxt(t)).match(/\d+/) || [t])[0]; return /^en/i.test(voiceLang) ? "At your service. Our staff is on the way to Table " + n + "." : "Ji huzoor, Table number " + n + " par aapki khidmat ke liye waiter tashreef la rahe hain."; };
   function callTab() {
     const t = myTbl(); if (!t) return `${pgHead("Call Waiter", "home")}<div class="pad"><div class="card ctr"><b>Waiter calls are available for table orders only.</b><p class="mut sm">Please scan the QR code on your table.</p></div></div>`;
     const open = callState && callState.open && !(callState.at && callState.at === callCx); const mins = open && callState.at ? Math.max(0, Math.round((Date.now() - callState.at) / 60000)) : 0; const cd = !open ? cdLeft() : 0;
     return `${pgHead("Call Waiter", "home")}<div class="pad ctr cwp"><div class="rngw ${open ? "sent" : ""}"><button class="bigbell ${open ? "sent" : ""}" data-act="callw" ${open || cd > 0 ? "disabled" : ""}>${ci("bell")}</button></div>
-      <h2>${open ? "Waiter Request Sent!" : "Need a hand?"}</h2><p class="mut">${open ? "Our staff will reach you shortly." : "Tap the bell or choose a reason"}</p>${open && callState.at ? `<div class="cwt">Waiting <b id="cwt">${fmtEl(Date.now() - callState.at)}</b></div>` : ""}${cd > 0 ? `<div class="cwc" id="cwc">You can call again in <b>${cd}s</b></div>` : ""}
+      <h2>${open ? "Waiter Request Sent!" : "Need a hand?"}</h2><p class="mut">${open ? waitConf(t) : "Tap the bell or choose a reason"}</p>${open && callState.at ? `<div class="cwt">Waiting <b id="cwt">${fmtEl(Date.now() - callState.at)}</b></div>` : ""}${cd > 0 ? `<div class="cwc" id="cwc">You can call again in <b>${cd}s</b></div>` : ""}
       <div class="tchip"><span>${ci("table")}</span><b>${esc(tblTxt(t))}</b>${open ? `<i class="tck">${ci("check")}</i>` : ""}</div>
       ${open ? `<button class="dkb" data-act="tab" data-t="order">Track Request ${ci("arrow")}</button>${callR ? `<div class="xs mut" style="margin-top:6px">${esc(callR)} \u2022 requested ${mins} min ago</div>` : ""}${mins >= 3 ? `<button class="sec" data-act="escal" style="margin-top:10px">Escalate to Owner</button>` : ""}<button class="sec cwx" data-act="callcx" style="margin-top:10px">Cancel Request</button>` : ""}
       <div class="rsn">${REASONS.map(r => `<button class="${callR === r ? "on" : ""}" data-act="reason" data-r="${r}" ${open || cd > 0 ? "disabled" : ""}>${r}</button>`).join("")}</div>
@@ -4883,12 +5043,12 @@ async function mountAdminV24(el) {
 /* =====================================================
    STAFF: owner / manager / kitchen (one link, PIN decides)
    ===================================================== */
-const ROLE_L = { owner: "Owner", manager: "Manager / Counter", kitchen: "Kitchen" };
+const ROLE_L = { owner: "Owner", manager: "Manager / Counter", kitchen: "Kitchen", waiter: "Waiter", staff: "Staff" };
 const STATION = l => l.st || (/chai|tea|coffee|cappuccino|latte|espresso|mocha|drink|juice|shake|lassi|soda|mojito|water|coke|pepsi|sprite|thums|chaas|lemon|frappe|nimbu|jaljeera/i.test(l.name) ? "drinks" : /cake|pastry|brownie|ice ?cream|kulfi|falooda|sundae|waffle|pancake|gulab|jalebi|donut|muffin|cookie|dessert/i.test(l.name) ? "dessert" : "food");
 async function staffView(slug, kitLogin) {
   let pin = store.sget("cs_pin_" + slug) || "", d = null, role = "", err = "", tab = "home", busy = false, q = "", armed = null, rejectFor = null;
   let station = "all", sound = store.get("cs_snd") === "1", lastAlert = null, addFor = null, upiFor = null, rep = null, repMonth = null, mq = "";
-  let kview = "queue", kq = "", etaPick = {}, lastReady = null, myStn = null, payFor = null, led = null, dl = null, dlMsg = "", vr = null, stMsg = "";
+  let kst = "new", kSel = null, kOos = null, kCus = false, wf = "all", wt = { t: null, q: "", cat: "", cart: {}, pick: false }, kview = "queue", kq = "", etaPick = {}, lastReady = null, myStn = null, payFor = null, led = null, dl = null, dlMsg = "", vr = null, stMsg = "";
   let ex = null, rl = null, exMsg = "";
   let osq = "", olistFn = () => "", stDelTxt = "", stOffPend = null, tabsFail = false, cb = { open: false, id: "", name: "", price: "", cart: {}, q: "", err: "" }, tabsd = null, tabUi = { open: null, mode: "cash", spin: "", err: "", add: false, ph: "", nm: "", tb: "", cart: {}, q: "", np: "", msg: "" }, otabInit = false, otab = "new", cancelFor = null, cx = { reason: "", line: -1, off: false }, moveOpen = false, moveTo = null, skew = 0, alertsOpen = false;
   let lastCalls = null, billSel = null, hs = null, hsDays = 1, edit = null, media = null, editBusy = false, edLoading = false, edFail = false, pinMsg = "", renewShown = false;
@@ -4921,44 +5081,86 @@ async function staffView(slug, kitLogin) {
       console.error("staff screen", e); err = msg(e); if (!d) gate();
     }
   }
+  const wui = () => !!(d && d.me && d.me.staff) && role !== "kitchen" && !(d.me.perms || []).includes("reports_view") && !(d.me.perms || []).includes("billing_view");
   const isStf = () => !!(d && d.me && d.me.staff), can = p => !isStf() || d.me.perms.includes(p);
   const dm = () => !!(d && d.cafe && d.cafe.mode === "menu");
   function allowedTabs() { const a = allowedTabs0(); return dm() ? a.filter(t => !["orders", "floor", "pay"].includes(t)) : a; }
   function allowedTabs0() {
+    if (wui()) { const w = []; if (can("tables_view")) w.push("floor"); if (can("orders_view")) w.push("orders"); if (can("orders_manage")) w.push("take"); w.push("calls", "more"); return w; }
     if (isStf()) { const t = []; if (can("reports_view")) t.push("home"); if (can("orders_view")) t.push("orders"); if (can("tables_view")) t.push("floor"); if (can("billing_view")) t.push("bill", "pay"); if (can("menu_view")) t.push("menu"); if (can("reports_view")) t.push("stats"); if (can("customers_view")) t.push("guests"); t.push("more"); return t; }
     return role === "owner" ? ["home", "orders", "floor", "bill", "pay", "menu", "stats", "guests", "settings", "more"] : role === "manager" ? ["home", "orders", "floor", "bill", "pay", "menu", "more"] : ["orders", "menu", "more"];
   }
   /* ---------- Phase 5A: alert modes (chime / ring / voice) ---------- */
   const isEsc = k => !!(k.reason && /^ESCALATED/.test(k.reason));
   const nf = () => (d && d.notif) || {};
-  const myMode = () => role === "owner" ? (nf().owner_mode || "chime") : role === "kitchen" ? (nf().owner_mode === "silent" ? "silent" : "chime") : (store.get("cs_wmode_" + slug) || nf().waiter_mode || "ring");
-  const vLang = () => nf().voice_lang === "english" ? "english" : "urdu";
+  const myMode = () => role === "owner" ? (nf().owner_mode || "chime") : role === "kitchen" ? (nf().owner_mode === "silent" ? "silent" : "chime") : (store.get("cs_wmode_" + slug) || staffSnd().mode || nf().waiter_mode || "ring");
+  const vLang = () => { const o = staffSnd(); const v = o.lang || nf().voice_lang; return v === "english" || v === "hinglish" ? v : "urdu"; };
+  const staffSnd = () => { try { const m = d && d.me; if (!m || !m.staff) return {}; const id = String(m.id != null ? m.id : m.name); return ((nf().staff_snd || {})[id]) || JSON.parse(store.get("cs_ssnd_" + slug + "_" + id) || "{}") || {}; } catch (e) { return {}; } };
   const VOICE = { urdu: { call: n => "Table number " + n + " par khidmat ke liye aapko bulaya ja raha hai", ready: n => "Table number " + n + " ka order tayyar hai, barah-e-karam serve kar dein.", callU: n => "\u0679\u06cc\u0628\u0644 \u0646\u0645\u0628\u0631 " + n + " \u067e\u0631 \u062e\u062f\u0645\u062a \u06a9\u06d2 \u0644\u06cc\u06d2 \u0622\u067e \u06a9\u0648 \u0628\u0644\u0627\u06cc\u0627 \u062c\u0627 \u0631\u06c1\u0627 \u06c1\u06d2\u06d4", readyU: n => "\u0679\u06cc\u0628\u0644 \u0646\u0645\u0628\u0631 " + n + " \u06a9\u0627 \u0622\u0631\u0688\u0631 \u062a\u06cc\u0627\u0631 \u06c1\u06d2\u060c \u0628\u0631\u0627\u06c1 \u06a9\u0631\u0645 \u0633\u0631\u0648 \u06a9\u0631 \u062f\u06cc\u06ba\u06d4" }, english: { call: n => "Attention please, guests at Table number " + n + " require assistance.", ready: n => "Order for Table number " + n + " is ready to serve." } };
   function ringTone() {
     try { audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)(); for (let i = 0; i < 6; i++) { const o = audioCtx.createOscillator(), g = audioCtx.createGain(); o.type = "square"; o.frequency.value = i % 2 ? 1040 : 780; o.connect(g); g.connect(audioCtx.destination); const t = audioCtx.currentTime + i * .18; g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.25, t + .02); g.gain.exponentialRampToValueAtTime(.0001, t + .16); o.start(t); o.stop(t + .17); } } catch (e) {}
     try { navigator.vibrate && navigator.vibrate([300, 150, 300, 150, 300]); } catch (e) {}
   }
-  function speak(kind, n, forceL) {
-    const ss2 = window.speechSynthesis; if (!ss2 || !window.SpeechSynthesisUtterance) return ringTone();
-    const L = forceL || vLang(); let text, lang = "en-IN";
-    if (L === "english") text = VOICE.english[kind](n);
-    else { const vs = ss2.getVoices ? ss2.getVoices() : []; const ur = vs.find(v => /^ur/i.test(v.lang)); if (ur) { text = VOICE.urdu[kind + "U"](n); lang = ur.lang; } else { text = VOICE.urdu[kind](n); lang = (vs.find(v => /^hi/i.test(v.lang)) || {}).lang || "en-IN"; } }
-    try { ss2.cancel(); const u = new SpeechSynthesisUtterance(text); u.lang = lang; u.rate = .92; const v = (ss2.getVoices ? ss2.getVoices() : []).find(x => x.lang === lang); if (v) u.voice = v; ss2.speak(u); } catch (e) { ringTone(); }
+  /* P4: three distinct chimes - New Order "Tin-Ting", Waiter Call "Ding-Dong", Order Ready "Ping" */
+  function kindChime(kind) {
+    try { audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)(); if (audioCtx.state === "suspended") audioCtx.resume();
+      const nt = (f, dt, dur, vol) => { const o = audioCtx.createOscillator(), g = audioCtx.createGain(); o.type = "sine"; o.frequency.value = f; o.connect(g); g.connect(audioCtx.destination); const t = audioCtx.currentTime + dt; g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + .02); g.gain.exponentialRampToValueAtTime(.0001, t + dur); o.start(t); o.stop(t + dur + .05); };
+      if (kind === "order") { nt(1568, 0, .35, .38); nt(2093, .16, .5, .34); nt(1568, .55, .35, .3); nt(2093, .71, .5, .28); }
+      else if (kind === "call") { nt(880, 0, .6, .4); nt(659, .5, .9, .4); }
+      else { nt(1760, 0, .55, .36); }
+    } catch (e) {}
+    try { navigator.vibrate && navigator.vibrate(kind === "ready" ? [150] : [250, 120, 250]); } catch (e) {}
   }
-  function alertNow(kind, n, mode) {
+  /* P4: royal hospitality voice lines. {table} {items} {staff} are filled in; lines rotate. */
+  const VROY = {
+    urdu: {
+      call: ["Mohtaram Mehmaan, Table number {table} par aapki khidmat darkaar hai.", "Janab-e-Aali, Table number {table} se aapko yaad farmaya gaya hai.", "Muazzaz Mehmaan, Table number {table} par tawajjoh farmaiye.", "Qabil-e-Ehtram Mehmaan, Table number {table} par khidmat ki darkhwast hai.", "Janab, Table number {table} par aapki maujoodgi ki guzarish hai."],
+      order: ["Janab, Table number {table} ka naya order wasool hua hai: {items}.", "Mohtaram Chef, Table number {table} ke liye {items} ka order haazir hai.", "Janab-e-Aali, Table number {table} se {items} ki farmaish mili hai.", "Muazzaz Team, Table number {table} ka khaas order: {items}.", "Qabil-e-Ehtram Staff, Table number {table} ke liye {items} tayyar farmaiye."],
+      ready: ["Janab, Table number {table} ke liye {items} nihayat ehtiram se haazir hai.", "Mohtaram Waiter, Table number {table} ka {items} tayyar hai.", "Janab-e-Aali, Table number {table} ka {items} pesh karne ke liye tayyar hai.", "Muazzaz Staff, Table number {table} ka order {items} dastiyab hai.", "Qabil-e-Ehtram Waiter, Table number {table} ka {items} le jaiye."] },
+    hinglish: {
+      call: ["{staff} ji, Table number {table} par guest aapko bula rahe hain.", "Sir, Table number {table} par aapki assistance chahiye.", "Dear Team, Table number {table} par guest service request kar rahe hain.", "{staff} ji, please Table number {table} par tashreef le jaiye.", "Sir, Table number {table} par guest aapka intezar kar rahe hain."],
+      order: ["Team, Table number {table} se naya order aaya hai: {items}.", "Chef Sir, Table number {table} ke liye {items} ka order mila hai.", "Kitchen Team, please Table number {table} ke liye {items} prepare karein.", "Sir, Table number {table} ne {items} order kiya hai.", "Chef ji, Table number {table} ka fresh order receive hua hai: {items}."],
+      ready: ["{staff} ji, Table number {table} ka {items} ready hai.", "Dear Waiter, please Table number {table} ka {items} serve karein.", "Sir, Table number {table} ka order pickup ke liye ready hai.", "Team, Table number {table} ka {items} serve karne ke liye ready hai.", "{staff} ji, please Table number {table} ka freshly prepared {items} le jaiye."] },
+    english: {
+      call: ["Esteemed guest at Table {table} kindly requests your assistance.", "Dear Team, our distinguished guest at Table {table} needs attention.", "Your gracious presence is requested at Table {table}.", "Kindly attend to our valued guest at Table {table}.", "A distinguished guest at Table {table} awaits your assistance."],
+      order: ["A gracious new order from Table {table}: {items}.", "Dear Chef, kindly prepare {items} for Table {table}.", "A valued guest at Table {table} has requested {items}.", "Kitchen Team, a fresh order awaits: {items} for Table {table}.", "Kindly begin preparing {items} for our guest at Table {table}."],
+      ready: ["The order {items} for Table {table} is ready to be served.", "Dear Waiter, kindly collect {items} for Table {table}.", "Freshly prepared {items} awaits our guest at Table {table}.", "Your service is requested; {items} for Table {table} is ready.", "Kindly deliver {items} to our esteemed guest at Table {table}."] } };
+  const VRI = {};
+  function royLine(kind, L, ctx) {
+    L = VROY[L] ? L : "urdu"; const arr = VROY[L][kind] || VROY[L].call, key = L + kind; VRI[key] = VRI[key] == null ? Math.floor(Math.random() * arr.length) : (VRI[key] + 1) % arr.length;
+    ctx = ctx || {}; return arr[VRI[key]].replace(/\{table\}/g, ctx.table == null || ctx.table === 0 ? "takeaway" : ctx.table).replace(/\{items\}/g, ctx.items || "naya order").replace(/\{staff\}/g, ctx.staff || "Team");
+  }
+  function speak(kind, n, forceL, ctx) {
+    const ss2 = window.speechSynthesis; if (!ss2 || !window.SpeechSynthesisUtterance) return kindChime(kind);
+    const L = forceL || vLang(); const text = royLine(kind, L, Object.assign({ table: n, staff: (d && d.me && d.me.name) || "" }, ctx || {}));
+    const vs = ss2.getVoices ? ss2.getVoices() : []; const lang = L === "english" ? ((vs.find(v => /^en-(IN|GB)/i.test(v.lang)) || {}).lang || "en-IN") : ((vs.find(v => /^hi/i.test(v.lang)) || vs.find(v => /^ur/i.test(v.lang)) || {}).lang || "en-IN");
+    try { ss2.cancel(); const u = new SpeechSynthesisUtterance(text); u.lang = lang; u.rate = .92; const v = vs.find(x => x.lang === lang); if (v) u.voice = v; ss2.speak(u); } catch (e) { kindChime(kind); }
+    return text;
+  }
+  function alertNow(kind, n, mode, ctx) {
     mode = mode || myMode(); if (mode === "silent") return; if (!sound && !mode.test) { if (mode !== "forced") return; }
-    if (mode === "chime") return beep(); if (mode === "ring") return ringTone(); if (mode === "voice") return speak(kind, n || 5);
+    if (mode === "chime" || mode === "ring") return kindChime(kind); if (mode === "voice") return speak(kind, n || 5, null, ctx);
+    if (mode === "both") { kindChime(kind); setTimeout(() => speak(kind, n || 5, null, ctx), 1100); }
+  }
+  /* P3: pleasant chime that repeats until every new order is accepted or rejected */
+  let nwTimer = null, unl = false;
+  function newChime() { kindChime("order"); }
+  function syncNewLoop() {
+    if (!unl) { unl = true; document.addEventListener("pointerdown", () => { try { if (audioCtx && audioCtx.state === "suspended") audioCtx.resume(); } catch (e) {} }, { passive: true }); }
+    const live = () => sound && d && d.cafe && d.cafe.open && app.querySelector("#snav") && role !== "kitchen" && can("orders_manage") && myMode() !== "silent" && (d.notif || {}).new_order_alert !== false && d.orders.some(o => o.status === "new");
+    if (live() && !nwTimer) nwTimer = setInterval(() => { if (!live()) { clearInterval(nwTimer); nwTimer = null; return; } newChime(); }, 6000);
+    else if (!live() && nwTimer) { clearInterval(nwTimer); nwTimer = null; }
   }
   const callBtn = k => !can("tables_manage") && isStf() ? "" : k.acc ? `<button class="s ok" data-act="calldone" data-id="${k.id}">Mark Completed</button>` : `<button class="s" data-act="callacc" data-id="${k.id}">Accept Call</button>`;
   const callTag = k => (isEsc(k) ? '<span class="ob ob-r">Priority: escalated</span> ' : "") + (k.acc ? `<span class="ob ob-g">Accepted${k.acc_by ? " by " + esc(k.acc_by) : ""}</span>` : "");
   function checkAlert() {
     if (!d || !d.cafe.open) return;
     const nO = role === "kitchen" ? d.orders.filter(o => o.status === "accepted").length : d.orders.filter(o => o.status === "new").length, nC = d.calls.length, pf = d.notif || {};
-    if (lastAlert !== null && nO > lastAlert && sound && pf.new_order_alert !== false) alertNow("call", (d.orders.filter(o => o.status === (role === "kitchen" ? "accepted" : "new")).slice(-1)[0] || {}).tbl);
+    if (lastAlert !== null && nO > lastAlert && sound && pf.new_order_alert !== false) alertNow("order", (d.orders.filter(o => o.status === (role === "kitchen" ? "accepted" : "new")).slice(-1)[0] || {}).tbl, undefined, { items: (o => (o && o.lines ? o.lines.slice(0, 3).map(l => (l.q > 1 ? l.q + " " : "") + l.name).join(", ") : ""))(d.orders.filter(o => o.status === (role === "kitchen" ? "accepted" : "new")).slice(-1)[0]) });
     if (lastCalls !== null && nC > lastCalls && sound && pf.waiter_call_alert !== false) alertNow("call", (d.calls.slice(-1)[0] || {}).tbl);
     const nR = role === "kitchen" ? 0 : (can("orders_view") ? d.orders.filter(o => o.status === "ready").length : 0);
-    if (lastReady !== null && nR > lastReady && sound && pf.new_order_alert !== false) alertNow("ready", (d.orders.filter(o => o.status === "ready").slice(-1)[0] || {}).tbl);
-    lastReady = nR; lastAlert = nO; lastCalls = nC;
+    if (lastReady !== null && nR > lastReady && sound && pf.new_order_alert !== false) alertNow("ready", (d.orders.filter(o => o.status === "ready").slice(-1)[0] || {}).tbl, undefined, { items: (o => (o && o.lines ? o.lines.slice(0, 3).map(l => (l.q > 1 ? l.q + " " : "") + l.name).join(", ") : ""))(d.orders.filter(o => o.status === "ready").slice(-1)[0]) });
+    lastReady = nR; lastAlert = nO; lastCalls = nC; syncNewLoop();
   }
   function shell() {
     if (typeof ownCss === "function") ownCss(); app.innerHTML = '<div id="shdr"></div><div id="sbody"></div><nav id="snav"></nav>';
@@ -4967,9 +5169,10 @@ async function staffView(slug, kitLogin) {
   }
   /* ---------- header + bottom navigation ---------- */
   const NAV = [["home", "home", "Home"], ["orders", "orders", "Orders"], ["floor", "tables", "Tables"], ["bill", "receipt", "Billing"], ["more", "more", "More"]];
-  const navKey = t => ["home", "orders", "floor", "bill"].includes(t) ? t : t === "pay" ? "bill" : "more";
+  const navKey = t => wui() && ["floor", "orders", "take", "calls"].includes(t) ? t : ["home", "orders", "floor", "bill"].includes(t) ? t : t === "pay" ? "bill" : "more";
   const nowMs = () => Date.now() + skew;
   const SOON = ["new", "accepted", "prep", "ready"];
+  const newWO = () => d.orders.filter(o => SOON.includes(o.status)).length;
   function drawHdr() {
     const c = d.cafe; const el = app.querySelector("#shdr"), nv = app.querySelector("#snav"); if (!el) return;
     if (role === "kitchen") document.documentElement.dataset.kit = "1"; else delete document.documentElement.dataset.kit;
@@ -4986,12 +5189,21 @@ async function staffView(slug, kitLogin) {
       ${role === "owner" ? '<button class="oh-cd" id="ohcd" data-act="rnopen" hidden></button>' : ""}
       ${canOpen ? `<button class="oh-sw ${c.paused ? "off" : "on"}" data-act="ordsw"><span class="oh-pw">${li("power")}</span><span class="sp"><b>${c.paused ? "Cafe Closed" : "Cafe Open"}</b><small>${c.paused ? "Customer ordering is paused. Tap to reopen." : "Customers can order. Tap to pause ordering."}</small></span><span class="sw2"><i></i></span></button>` : ""}</div>`;
     if (nv) {
-      const ph = NAV.filter(([k]) => allowedTabs().includes(k)).map(([k, ic, l]) => `<button class="pnv ${navKey(tab) === k ? "on" : ""}" data-act="tab" data-t="${k}">${li(ic)}<span>${l}</span>${badge(k) ? `<i class="nb">${badge(k)}</i>` : ""}</button>`).join("");
+      const kst4 = () => { const L = kLists(); return [["new", "New", L.new.length, "home"], ["prep", "Preparing", L.prep.length, "flame"], ["ready", "Ready", L.ready.length, "check"], ["cx", "Cancelled", L.cx.length, "x"]]; };
+      const NAVW = [["floor", "tables", "My Tables"], ["orders", "orders", "Orders"], ["take", "plus", "Take Order"], ["calls", "bell", "Calls"]];
+      const ph = role === "kitchen" && tab === "orders" && kview !== "stock" ? kst4().map(([k, l, n, ic]) => `<button class="pnv ${kst === k ? "on" : ""}" data-act="kst" data-k="${k}">${li(ic)}<span>${l} (${n})</span></button>`).join("") : wui() ? NAVW.filter(([k]) => allowedTabs().includes(k)).map(([k, ic, l]) => `<button class="pnv ${tab === k ? "on" : ""}" data-act="tab" data-t="${k}">${li(ic)}<span>${l}${k === "orders" && newWO() ? " (" + newWO() + ")" : k === "calls" && d.calls.length ? " (" + d.calls.length + ")" : ""}</span></button>`).join("") : NAV.filter(([k]) => allowedTabs().includes(k)).map(([k, ic, l]) => `<button class="pnv ${navKey(tab) === k ? "on" : ""}" data-act="tab" data-t="${k}">${li(ic)}<span>${l}</span>${badge(k) ? `<i class="nb">${badge(k)}</i>` : ""}</button>`).join("");
       const at = allowedTabs(), isO = role === "owner";
-      const DN = [["home", "home", "Dashboard"], ["orders", "orders", "Live Orders"], ["floor", "tables", "Table Management"], ["bill", "receipt", "Billing & POS"], ["pay", "receipt", "Receipts"], ["menu", "utensils", "Menu Management"], ["guests", "users", "Customers & CRM"], ["stats", "chart", "Reports & Analytics"], ["settings", "gear", "Settings"]].filter(([k]) => at.includes(k));
-      const dn = DN.map(([k, ic, l]) => `<button class="dnv ${tab === k ? "on" : ""}" data-act="tab" data-t="${k}">${li(ic)}<span>${l}</span>${badge(k) ? `<i class="nb">${badge(k)}</i>` : ""}</button>`).join("");
+      const DN = [["home", "home", "Dashboard"], ["orders", "orders", "Live Orders"], ["floor", "tables", "Table Management"], ["bill", "receipt", "POS &amp; Billing"], ["menu", "utensils", "Menu Management"]].filter(([k]) => at.includes(k));
+      const DN2 = [["guests", "users", "Customers &amp; CRM"], ["stats", "chart", "Reports &amp; Analytics"]].filter(([k]) => at.includes(k));
+      const onK = k => k === "bill" ? (tab === "bill" || tab === "pay") : tab === k;
+      const SX = at.includes("settings") && isO ? [["growth", "gift", "Offers &amp; Coupons"], ["managers", "users", "Staff &amp; Roles"]] : [];
+      const sxOn = k => tab === "settings" && setSec === k;
+      const dB = ([k, ic, l]) => `<button class="dnv ${onK(k) ? "on" : ""}" data-act="tab" data-t="${k}">${li(ic)}<span>${l}</span>${badge(k) ? `<i class="nb">${badge(k)}</i>` : ""}</button>`;
+      const dn = (wui() ? [["floor", "tables", "My Tables"], ["orders", "orders", "Orders"], ["take", "plus", "Take Order"], ["calls", "bell", "Calls"]].filter(([k]) => at.includes(k)) : DN).map(dB).join("")
+        + SX.slice().reverse().map(([k, ic, l]) => `<button class="dnv ${sxOn(k) ? "on" : ""}" data-act="gosec" data-k="${k}">${li(ic)}<span>${l}</span></button>`).join("") + DN2.map(dB).join("")
+        + (at.includes("settings") ? `<button class="dnv ${tab === "settings" && !SX.some(([k]) => sxOn(k)) ? "on" : ""}" data-act="tab" data-t="settings">${li("gear")}<span>Settings</span></button>` : "");
       const dsb = `<div class="dsb"><div class="dbr">${typeof IMG8 === "object" && IMG8.mark ? `<img src="${IMG8.mark}" alt="">` : ""}<b>CafeSathi</b><small>Manage · Serve · Grow</small></div>${dn}${isO ? `<button class="dnv" data-act="qrs">${li("qr")}<span>QR Code Studio</span></button>` : ""}
-        ${isO ? `<div class="dpl"><span class="cr">${li("crown")}</span><b>${d.cafe.days_left > 0 ? "Pro Plan" : "Plan Expired"}</b><small>${d.cafe.days_left > 0 ? d.cafe.days_left + " day" + (d.cafe.days_left === 1 ? "" : "s") + " left" : "Renew to keep ordering on"}</small><button class="rnb" data-act="rnopen">Renew Plan</button></div>` : ""}
+        ${isO ? `<div class="dpl"><span class="cr">${li("crown")}</span><b>${d.cafe.days_left > 0 ? "Pro Plan" : "Plan Expired"}</b><small>${d.cafe.days_left > 0 ? d.cafe.days_left + " day" + (d.cafe.days_left === 1 ? "" : "s") + " left" : "Renew to keep ordering on"}</small>${d.cafe.plan_end ? `<small>Expires on: ${fmtDate(d.cafe.plan_end)}</small>` : ""}<button class="rnb" data-act="rnopen">Renew Plan</button></div>` : ""}
         <a class="dnv" target="_blank" rel="noopener" href="https://wa.me/${CONTACT}?text=${encodeURIComponent("Hello! I need help with CafeSathi for " + c.name + ".")}">${li("help")}<span>Help & Support</span></a><button class="dnv" data-act="logout">${li("logout")}<span>Logout</span></button></div>`;
       nv.innerHTML = ph + dsb;
     }
@@ -5001,8 +5213,8 @@ async function staffView(slug, kitLogin) {
     <div class="row"><a class="btn sec" target="_blank" rel="noopener" href="https://wa.me/${CONTACT}?text=${encodeURIComponent("Hello! I want to renew the CafeSathi plan for " + d.cafe.name + ".")}">WhatsApp</a><a class="btn sec" href="tel:+${CONTACT}">Call</a></div></div><div id="rnbox">${rnHtml()}</div></div>`;
   function drawBody() { setTimeout(maybeModeOverlay, 0);
     if (!d || !d.cafe.open) return; const el = app.querySelector("#sbody"); if (!el) return; const y = window.scrollY;
-    const fn = { home: homeHtml, orders: ordersHtml, floor: floorHtml, bill: billHtml, pay: payHtml, menu: menuHtml, stats: statsHtml, guests: guestsHtml, settings: settingsHtml, more: moreHtml }[tab];
-    const seg = !dm() && (tab === "bill" || tab === "pay") ? `<div class="seg"><button class="${tab === "bill" ? "on" : ""}" data-act="tab" data-t="bill">Counter</button><button class="${tab === "pay" ? "on" : ""}" data-act="tab" data-t="pay">Receipts</button></div>` : "";
+    const fn = { home: homeHtml, orders: ordersHtml, floor: wui() ? wFloorHtml : floorHtml, take: takeHtml, calls: callsHtml, bill: billHtml, pay: payHtml, menu: menuHtml, stats: statsHtml, guests: guestsHtml, settings: settingsHtml, more: moreHtml }[tab];
+    const seg = !dm() && (tab === "bill" || tab === "pay") ? `<div class="seg"><button class="${tab === "bill" ? "on" : ""}" data-act="tab" data-t="bill">Counter POS &amp; Open Bills</button><button class="${tab === "pay" ? "on" : ""}" data-act="tab" data-t="pay">Receipts &amp; Day Hisaab</button></div>` : "";
     const back = ["menu", "stats", "guests", "settings"].includes(tab) ? `<button class="bk" data-act="tab" data-t="more">${li("chev")} Back to More</button>` : "";
     el.innerHTML = `<div class="sw">${back}${seg}${fn()}</div>` + "" + (alertsOpen ? alertsHtml() : "") + (tab === "floor" && flT !== null ? drawerHtml() : "") + (odId !== null ? odetHtml() : "");
     mounts(); window.scrollTo(0, y); tickEta(); tickCd();
@@ -5043,7 +5255,18 @@ async function staffView(slug, kitLogin) {
     const sumSec = tm || !tb.length ? "" : `<section class="hx s-sm">${sh("tables", "Table Status Summary")}<div class="sbd tss"><div class="ring r2" style="--a:${pOcc};--b:${Math.min(100, pOcc + pCall)};"><div><b>${pOcc}%</b><small>Occupied</small></div></div><div class="kll"><div><i style="background:#16A34A"></i>Occupied<b>${occ}</b></div><div><i style="background:#2563EB"></i>Available<b>${freeN}</b></div><div><i style="background:#F97316"></i>Waiter Call<b>${callN}</b></div></div></div></section>`;
     const hlSec = `<section class="hx s-hl">${sh("check", "Today's Highlights")}<div class="sbd hlt"><div>${li("check")}<b>${todayN}</b> orders today</div>${isO ? `<div>${li("check")}<b>${rs(sales)}</b> revenue</div>` : ""}${tm ? "" : `<div>${li("check")}<b>${occ}</b> tables in use now</div>`}</div></section>`;
     const cmpl = d.orders.filter(o => o.at >= day && ["served", "done"].includes(o.status)); const avgO = cmpl.length ? Math.round(cmpl.reduce((a, o) => a + (o.total || 0), 0) / cmpl.length) : 0;
-    return `<div class="kg">${isO ? kpi("wallet", "g", rs(sales), "Today's Sales", "", "stats") : ""}${kpi("orders", "b", live.length, "Live Orders", "", "orders")}${kpi("clock", "a", nw, "Pending Review", nw ? "Needs your action" : "", "orders")}${kpi("tables", "p", occ + "/" + tb.length, "Active Tables", "", "floor")}${kpi("check", "g", cmpl.length, "Completed Orders", "", "orders")}${isO ? kpi("chart", "b", avgO ? rs(avgO) : "—", "Avg Order Value", "", "stats") : ""}</div>${isO ? pmChart() : ""}<div class="hg">${crown}${role === "owner" ? `<button class="qshort" data-act="qrs"><span class="ki tn-b">${li("qr")}</span><span class="sp"><b>QR Code Studio</b><small>Table, takeaway, counter and staff QRs. Design, print, PDF.</small></span>${li("chev")}</button>` : ""}${plan}${tilesSec}${kitSec}${recSec}${wcSec}${qaSec}${sumSec}${hlSec}</div>`;
+    const mng = can("orders_manage");
+    const ccRow = o => { const sl = STL[o.status] || ["", "ob-b"]; const bt = !mng ? "" : o.status === "new" ? `<button class="s ok" data-act="st" data-id="${o.id}" data-st="accepted">Accept</button>` : o.status === "accepted" ? `<button class="s" data-act="ccstart" data-id="${o.id}">Start</button>` : o.status === "prep" ? `<button class="s ok" data-act="st" data-id="${o.id}" data-st="ready">Ready</button>` : o.status === "ready" ? `<button class="s" data-act="st" data-id="${o.id}" data-st="served">Served</button>` : "";
+      return `<div class="ccr1"><b>${o.code ? esc(o.code) : "#" + o.id}</b><span class="tb">${esc(tblName(o.tbl))}${(() => { const se = d.sessions.find(x => x.id === o.session_id || (o.tbl && x.tbl === o.tbl && x.phone === o.phone)); const nm = se && se.name; return nm ? `<small class="cnm">${esc(nm)}</small>` : ""; })()}</span><span class="it">${esc((o.lines || []).slice(0, 3).map(l => l.q + "\u00d7 " + l.name).join(", "))}${(o.lines || []).length > 3 ? " +" + ((o.lines || []).length - 3) : ""}</span>${isO ? `<span class="am">${rs(o.total || 0)}</span>` : ""}<span class="ob ${sl[1]}">${sl[0]}</span>${bt}</div>`; };
+    const actv = d.orders.filter(o => SOON.includes(o.status)).sort((a, b) => (a.status === "new" ? 0 : 1) - (b.status === "new" ? 0 : 1) || a.at - b.at);
+    const CA = [["bill", "tab", "bill", "+ New POS Bill", "bill"], ["menu", "tab", "menu", "+ Add Menu Item", "menu"], ["menu", "tab", "menu", "AI Menu Scan", "menu"], ["managers", "gosec", "managers", "Staff &amp; Roles", ""], ["qr", "qrs", "", "Table QRs", ""]].filter(([k]) => k === "managers" || k === "qr" ? role === "owner" : at.includes(k));
+    const cc = tm ? "" : `<div class="cc"><div class="ccs">${isO ? kpi("wallet", "g", rs(sales), "Today's Sales", "", "stats") : ""}${kpi("orders", "b", live.length, "New / Live Orders", nw ? nw + " new" : "", "orders")}${kpi("tables", "p", occ + "/" + tb.length, "Active Tables", "", "floor")}${kpi("bell", "a", callN, "Waiter Calls", "", "floor")}${kpi("check", "g", cmpl.length, "Completed Orders", "", "orders")}</div>
+      <div class="ccm"><section class="ccl"><div class="cch"><b>${li("tables")} Live Tables</b><span class="lvp"><i></i>Live</span><button data-act="tab" data-t="floor">View All ${li("chev")}</button></div><div class="flg sm2 cct">${items.map(t => tileHtml(t, false)).join("")}</div>
+        <div class="cch"><b>${li("orders")} Active Orders (${actv.length})</b><button data-act="tab" data-t="orders">Open ${li("chev")}</button></div><div class="cco">${actv.length ? actv.map(ccRow).join("") : '<div class="empt">No active orders right now.</div>'}</div></section>
+        <section class="ccrr"><div class="card ccrg"><div class="cch"><b>${li("chef")} Kitchen Status</b></div><div class="kst"><div class="ring" style="--p:${onT}"><div><b>${onT}%</b><small>On Track</small></div></div><div class="kll"><div><i style="background:#2563EB"></i>Active<b>${act}</b></div><div><i style="background:#F59E0B"></i>Preparing<b>${prep.length}</b></div><div><i style="background:#16A34A"></i>Ready<b>${rdy.length}</b></div><div><i style="background:#DC2626"></i>Overdue<b>${late.length}</b></div></div></div></div>
+        <div class="card ccwc"><div class="cch"><b>${li("bell")} Pending Waiter Calls (${callN})</b></div>${d.calls.length ? d.calls.map(k => `<div class="row nw wcr"><div class="sp"><b>${esc(tblName(k.tbl))}</b> <span class="mut xs">${Math.max(0, Math.round((d.now - k.at) / 60000))} min ago</span><div class="xs">${callTag(k)}${k.reason ? `<b>${esc(k.reason.replace(/^ESCALATED( to owner)?:?\s*/, ""))}</b>` : ""}</div></div>${callBtn(k).replace(/>[^<]*(Accept Call|Mark Completed)[^<]*</, m => m.includes("Mark") ? ">\u2713 Done<" : ">Accept<")}</div>`).join("") : '<div class="empt">No waiter calls.</div>'}</div></section></div>
+      <div class="cca">${CA.map(([k, a, t, l], i) => `<button class="cq${i}" data-act="${a}" ${a === "gosec" ? `data-k="${t}"` : t ? `data-t="${t}"` : ""}>${l}</button>`).join("")}</div></div>`;
+    return `${cc}<div class="${cc ? "dashold" : ""}"><div class="kg">${isO ? kpi("wallet", "g", rs(sales), "Today's Sales", "", "stats") : ""}${kpi("orders", "b", live.length, "Live Orders", "", "orders")}${kpi("clock", "a", nw, "Pending Review", nw ? "Needs your action" : "", "orders")}${kpi("tables", "p", occ + "/" + tb.length, "Active Tables", "", "floor")}${kpi("check", "g", cmpl.length, "Completed Orders", "", "orders")}${isO ? kpi("chart", "b", avgO ? rs(avgO) : "—", "Avg Order Value", "", "stats") : ""}</div>${isO ? pmChart() : ""}<div class="hg">${crown}${role === "owner" ? `<button class="qshort" data-act="qrs"><span class="ki tn-b">${li("qr")}</span><span class="sp"><b>QR Code Studio</b><small>Table, takeaway, counter and staff QRs. Design, print, PDF.</small></span>${li("chev")}</button>` : ""}${plan}${tilesSec}${kitSec}${recSec}${wcSec}${qaSec}${hlSec}</div></div>`;
   }
   const MORE = [["menu", "utensils", "Menu & Items", "Manage items, stock, prices and photos", "tn-a", ["owner", "manager", "kitchen"]], ["stats", "chart", "Reports", "Sales, Net Sales and daily summary", "tn-g", ["owner"]], ["guests", "users", "Customers", "Visitors, rewards and offers", "tn-p", ["owner"]], ["settings", "gear", "Settings", "Profile, tables, QR codes, PINs and offers", "tn-b", ["owner"]]];
   function moreHtml() {
@@ -5054,15 +5277,15 @@ async function staffView(slug, kitLogin) {
   const seg = (w, cur, opts) => `<div class="chp">${opts.map(([v, l]) => `<button class="${cur === v ? "on" : ""}" data-act="nmode" data-w="${w}" data-v="${v}">${l}</button>`).join("")}</div>`;
   function modesCard() {
     const n = nf(), om = n.owner_mode || "chime", wm = n.waiter_mode || "ring", vl = vLang();
-    return `<div class="card"><h3>Alert modes</h3><div class="b sm">Owner alerts</div>${seg("owner_mode", om, [["chime", "Classic Ting / Chime Bell"], ["silent", "Silent Mode"]])}<button class="s sec" data-act="ntest" data-v="chime">Test chime</button>
-      <div class="b sm" style="margin-top:14px">Waiter alerts</div>${seg("waiter_mode", wm, [["ring", "Alarm Ring Tone"], ["voice", "Polite Voice Announcement"], ["silent", "Silent Mode"]])}<button class="s sec" data-act="ntest" data-v="ring">Test ring tone</button>
-      <div class="b sm" style="margin-top:14px">Voice script</div>${seg("voice_lang", vl, [["urdu", "Polite Urdu"], ["english", "Classy English"]])}
+    return `<div class="card"><h3>Alert modes</h3><div class="b sm">Owner alerts</div>${seg("owner_mode", om, [["chime", "Ring Only"], ["both", "Voice + Ring"], ["silent", "Silent"]])}<button class="s sec" data-act="ntest" data-v="chime">Test chime</button>
+      <div class="b sm" style="margin-top:14px">Waiter alerts</div>${seg("waiter_mode", wm, [["ring", "Ring Only"], ["both", "Ring + Voice"], ["voice", "Voice Only"], ["silent", "Silent"]])}<button class="s sec" data-act="ntest" data-v="ring">Test ring tone</button>
+      <div class="b sm" style="margin-top:14px">Voice script</div>${seg("voice_lang", vl, [["urdu", "Urdu Adab"], ["hinglish", "Hinglish"], ["english", "English"]])}
       <div class="xs mut" style="margin:4px 0 8px">${vl === "urdu" ? "Tawajjo farmaiye, Table number 5 par mehman aap ke muntazir hain. Table number 5 ka order tayyar hai, barah-e-karam serve kar dein." : "Attention please, guests at Table number 5 require assistance. Order for Table number 5 is ready to serve."}</div>
-      <div class="row"><button class="s sec" data-act="ntest" data-v="voiceu">Test Urdu voice</button><button class="s sec" data-act="ntest" data-v="voicee">Test English voice</button></div>
+      <div class="row"><button class="s sec" data-act="ntest" data-v="voiceu">Test Urdu voice</button><button class="s sec" data-act="ntest" data-v="voiceh">Test Hinglish voice</button><button class="s sec" data-act="ntest" data-v="voicee">Test English voice</button></div>
       <button class="blk sec" style="margin-top:12px" data-act="nsame">Apply the same to both</button><p class="xs mut">Voice uses your phone's free speech engine. If no Urdu voice is installed, Hindi or English is used.</p></div>`;
   }
   function quickModes() {
-    const m = myMode(), mine = role === "owner" ? [["chime", "Chime"], ["silent", "Silent"]] : [["ring", "Ring"], ["voice", "Voice"], ["silent", "Silent"]];
+    const m = myMode(), mine = role === "owner" ? [["chime", "Ring Only"], ["both", "Voice + Ring"], ["silent", "Silent"]] : [["ring", "Ring"], ["both", "Ring + Voice"], ["voice", "Voice"], ["silent", "Silent"]];
     return `<div class="card flat"><div class="b sm">Alert sound on this device</div><div class="chp">${mine.map(([v, l]) => `<button class="${m === v ? "on" : ""}" data-act="nmode" data-w="${role === "owner" ? "owner_mode" : "wl"}" data-v="${v}">${l}</button>`).join("")}<button data-act="ntest" data-v="mine">Test</button></div></div>`;
   }
   function alertsHtml() {
@@ -5089,7 +5312,7 @@ async function staffView(slug, kitLogin) {
     const canCx = ["accepted", "prep", "ready"].includes(o.status) && can("orders_cancel");
     if (o.status === "new") {
       ctl = rejectFor === o.id ? `<div class="sm b" style="width:100%">Reason for rejecting</div>${REJ.map(r => `<button class="s bad" data-act="reject" data-id="${o.id}" data-r="${esc(r)}">${esc(r)}</button>`).join("")}<button class="s sec" data-act="rejcancel">Back</button>`
-        : `<button class="sp ok" data-act="st" data-id="${o.id}" data-st="accepted">${li("check")} Accept</button><button class="bad" data-act="rejask" data-id="${o.id}">${li("x")} Reject</button>`;
+        : `<button class="sp ok" data-act="st" data-id="${o.id}" data-st="accepted">${li("check")} Accept &amp; Send to Kitchen</button><button class="bad" data-act="rejask" data-id="${o.id}">${li("x")} Reject</button>`;
     } else if (o.status === "accepted") ctl = `${etaSel}<button class="sp" data-act="st" data-id="${o.id}" data-st="prep" data-useeta="1">${li("flame")} Start Preparing</button>`;
     else if (o.status === "prep") ctl = `${etaSel}<button class="s sec" data-act="st" data-id="${o.id}" data-st="prep" data-useeta="1">Update Time</button><button class="sp ok" data-act="st" data-id="${o.id}" data-st="ready">${li("check")} Mark Ready</button>`;
     else if (o.status === "ready" && can("orders_manage")) ctl = `<button class="sp" data-act="st" data-id="${o.id}" data-st="served">${li("check")} Mark Served</button>`;
@@ -5109,22 +5332,25 @@ async function staffView(slug, kitLogin) {
       <div class="row" style="margin-top:8px"> ${role !== "kitchen" && o.stn && o.stn.length > 1 && ["accepted", "prep"].includes(o.status) ? o.stn.map(x => `<span class="ob ${o.stp && o.stp[x] === "ready" ? "ob-g" : o.stp && o.stp[x] === "prep" ? "ob-a" : "ob-b"}">${li(STN_I[x])} ${o.stp && o.stp[x] === "ready" ? "ready" : o.stp && o.stp[x] === "prep" ? "preparing" : "queued"}</span>`).join("") : ""}<span class="ob ${ST_B[o.status]}">${ST_L[o.status]}</span>${eta}<span class="sp"></span>${role !== "kitchen" ? `<b>${rs(o.total)}</b>` : ""}</div>
       ${ctl ? `<div class="row" style="margin-top:10px">${ctl}</div>` : ""}${["accepted", "prep", "ready"].includes(o.status) ? `<button class="s sec" style="margin-top:8px" data-act="kot" data-id="${o.id}">${li("receipt")} Print KOT</button>` : ""}${canCx && !cxOpen ? `<button class="cxb" data-act="cxopen" data-id="${o.id}">${li("ban")} Cancel Order / Item</button>` : ""}${cxPanel}</div>`;
   }
+  const OT4 = [["new", "New Orders"], ["kit", "In Kitchen"], ["done", "Completed"], ["rejected", "Cancelled"]];
+  const KIT = ["accepted", "prep", "ready"], DONE = ["served", "done"];
   const OT = [["all", "All"], ["new", "New"], ["accepted", "Sent to Kitchen"], ["prep", "Preparing"], ["ready", "Ready"], ["served", "Served"], ["done", "Completed"], ["rejected", "Cancelled"]];
   function ordersHtml() {
     if (role === "kitchen") return kitchenHtml();
     const stf = o => station === "all" || o.lines.some(l => STATION(l) === station);
-    const tabs = OT.filter(([k]) => role !== "kitchen" || ["accepted", "prep", "ready"].includes(k));
-    if (!otabInit) { otabInit = true; if (isStf() && !can("reports_view") && role !== "kitchen") otab = "ready"; }
+    const tabs = OT4;
+    if (KIT.includes(otab)) otab = "kit"; else if (DONE.includes(otab)) otab = "done"; else if (otab === "all") otab = "new";
+    if (!otabInit) { otabInit = true; if (isStf() && !can("reports_view") && role !== "kitchen") otab = "kit"; }
     if (!tabs.some(([k]) => k === otab)) otab = tabs[0][0];
     const day = d.day_start || 0;
-    const pick = k => k === "all" ? d.orders.filter(o => stf(o) && (SOON.includes(o.status) || o.at >= day)).sort((a, b) => b.id - a.id).slice(0, 150) : d.orders.filter(o => o.status === k && stf(o) && (["served", "done"].includes(k) ? o.at >= day : true)).sort((a, b) => SOON.includes(k) ? a.id - b.id : b.id - a.id).slice(0, ["rejected", "served", "done"].includes(k) ? 40 : 200);
+    const pick = k => k === "kit" ? d.orders.filter(o => KIT.includes(o.status) && stf(o)).sort((a, b) => a.id - b.id).slice(0, 200) : k === "done" ? d.orders.filter(o => DONE.includes(o.status) && stf(o) && o.at >= day).sort((a, b) => b.id - a.id).slice(0, 60) : k === "all" ? d.orders.filter(o => stf(o) && (SOON.includes(o.status) || o.at >= day)).sort((a, b) => b.id - a.id).slice(0, 150) : d.orders.filter(o => o.status === k && stf(o) && (["served", "done"].includes(k) ? o.at >= day : true)).sort((a, b) => SOON.includes(k) ? a.id - b.id : b.id - a.id).slice(0, ["rejected", "served", "done"].includes(k) ? 40 : 200);
     const lists = {}; tabs.forEach(([k]) => { lists[k] = pick(k); });
-    const empty = { all: "No orders yet today.", new: "No orders waiting for review.", accepted: "The kitchen queue is empty.", prep: "Nothing is being prepared.", ready: "No orders are ready.", served: "No orders served today.", done: "No completed orders today.", rejected: "No cancelled orders." };
+    const empty = { kit: "Nothing in the kitchen right now.", done: "No completed orders today.", all: "No orders yet today.", new: "No orders waiting for review.", accepted: "The kitchen queue is empty.", prep: "Nothing is being prepared.", ready: "No orders are ready.", served: "No orders served today.", done: "No completed orders today.", rejected: "No cancelled orders." };
     const found = () => { const dg = osq.replace(/\D/g, ""); if (!dg) return null; return d.orders.filter(o => stf(o) && String(o.id).includes(dg)).sort((a, b) => b.id - a.id).slice(0, 40); };
     const tl = o => `<div class="xs mut" style="margin:-4px 2px 8px">Received ${new Date(o.at).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })} \u2022 ${ST_L[o.status]}${o.eta_min ? " \u2022 ETA " + o.eta_min + " min" : ""} \u2022 ${o.tbl > 0 ? "Table " + o.tbl : "Takeaway"}</div>`;
     olistFn = () => { const f = found(); if (f) return f.map(o => orderCard(o) + tl(o)).join("") || `<div class="card mut ctr">No order found with that ID.</div>`; return lists[otab].map(orderCard).join("") || `<div class="card mut ctr">${empty[otab]}</div>`; };
-    return `<div class="srch2" style="margin-bottom:6px"><input data-in="osq" placeholder="Search Order ID, e.g. CS24876" value="${esc(osq)}" autocomplete="off" inputmode="search"></div><div class="chp scr">${tabs.map(([k, l]) => `<button class="${otab === k ? "on" : ""}" data-act="otab" data-k="${k}">${l}${lists[k].length ? ` <i>${lists[k].length}</i>` : ""}</button>`).join("")}</div>
-      <div class="row" style="margin:2px 0 6px">${myStn ? "" : [["all", "All", "orders"], ["drinks", "Drinks", "glass"], ["food", "Food", "utensils"], ["dessert", "Dessert", "cake"]].map(([k, l, ic]) => `<button class="s ${station === k ? "" : "sec"}" data-act="stn" data-k="${k}">${k === "all" ? "" : li(ic) + " "}${l}</button>`).join("")}${d.cafe.auto_accept ? '<span class="ob ob-g">Auto-accept on</span>' : ""}</div>
+    return `<div class="srch2" style="margin-bottom:6px"><input data-in="osq" placeholder="Search Order ID, e.g. CS24876" value="${esc(osq)}" autocomplete="off" inputmode="search"></div><div class="ot4">${tabs.map(([k, l]) => `<button class="ot-${k} ${otab === k ? "on" : ""}" data-act="otab" data-k="${k}"><span class="otd"></span>${l}<i>${lists[k].length}</i></button>`).join("")}</div>
+      <div class="row" style="margin:2px 0 6px"><button class="s ${sound ? "ok" : "bad"}" data-act="sndtest">${li(sound ? "sound" : "mute")} ${sound ? "Sound ON \u00b7 Test Bell" : "Turn Sound ON"}</button>${myStn ? "" : [["all", "All", "orders"], ["drinks", "Drinks", "glass"], ["food", "Food", "utensils"], ["dessert", "Dessert", "cake"]].map(([k, l, ic]) => `<button class="s ${station === k ? "" : "sec"}" data-act="stn" data-k="${k}">${k === "all" ? "" : li(ic) + " "}${l}</button>`).join("")}${d.cafe.auto_accept ? '<span class="ob ob-g">Auto-accept on</span>' : ""}</div>
       <div id="olist">${olistFn()}</div>`;
   }
 
@@ -5136,7 +5362,8 @@ async function staffView(slug, kitLogin) {
   function kLines(o, cancel) {
     return o.lines.map((l, i) => ({ l, i })).filter(x => station === "all" || STATION(x.l) === station).map(({ l, i }) => {
       const oc = chipsOf(l.opts), nc = chipsOf(l.cn); const size = oc.filter(x => SIZE_RE.test(x)), mods = oc.filter(x => !SIZE_RE.test(x));
-      return `<div class="kll"><div class="row nw"><b class="kq">${l.q}</b><b class="sp kn">${esc(l.name)}</b>${size.map(x => `<span class="kz">${esc(x.replace(/^portion:\s*/i, ""))}</span>`).join("")}${cancel && o.lines.length > 1 ? `<label class="cxl"><input type="radio" name="cxl-${o.id}" data-act="cxline" data-id="${o.id}" data-i="${i}" ${cx.line === i ? "checked" : ""}> Remove</label>` : ""}</div>
+      const oosB = !cancel && can("orders_cancel") && (o.status === "accepted" || o.status === "prep") ? `<button class="kdoos" data-act="kos" data-id="${o.id}" data-i="${o.lines.length > 1 ? i : -1}">\u2715 Out of Stock</button>` : "";
+      return `<div class="kll"><div class="row nw"><b class="kq">${l.q}</b><b class="sp kn">${esc(l.name)}</b>${size.map(x => `<span class="kz">${esc(x.replace(/^portion:\s*/i, ""))}</span>`).join("")}${oosB}${cancel && o.lines.length > 1 ? `<label class="cxl"><input type="radio" name="cxl-${o.id}" data-act="cxline" data-id="${o.id}" data-i="${i}" ${cx.line === i ? "checked" : ""}> Remove</label>` : ""}</div>
         ${mods.length || nc.length ? `<div class="kch">${mods.map(x => `<span class="km">${esc(x)}</span>`).join("")}${nc.map(x => `<span class="kc">${li("note")} ${esc(x)}</span>`).join("")}</div>` : ""}</div>`;
     }).join("");
   }
@@ -5170,7 +5397,7 @@ async function staffView(slug, kitLogin) {
     return `<div class="srch2"><input data-in="ks" placeholder="Search items" value="${esc(kq)}" autocomplete="off"></div>${ok ? "" : '<div class="card flat sm">The owner has not allowed you to change stock. Ask the owner or manager.</div>'}
       <div id="kslist">${cats.map(c => `<h3 class="kh">${esc(c)}</h3>${L.filter(m => (m.cat || "Menu") === c).map(m => `<div class="ksr ${m.off ? "off" : ""}"><div class="sp"><b>${esc(m.name)}</b><div class="xs mut">${m.off ? "Out of stock" : "Available"}</div></div><button class="s ${m.off ? "ok" : "sec"}" ${ok ? "" : "disabled"} data-act="off" data-id="${esc(m.id)}" data-v="${m.off ? "0" : "1"}">${m.off ? "Mark Available" : "Mark Out of Stock"}</button></div>`).join("")}`).join("") || '<p class="mut ctr">No items found.</p>'}</div>`;
   }
-  function kitchenHtml() {
+  function kitchenHtmlOld() {
     const stf = o => station === "all" || o.lines.some(l => STATION(l) === station), now = nowMs();
     const by = k => d.orders.filter(o => o.status === k && stf(o)).sort((a, b) => a.id - b.id);
     const q = by("accepted"), pr = by("prep"), rd = by("ready"), ov = pr.filter(o => o.eta_at && o.eta_at < now);
@@ -5180,6 +5407,96 @@ async function staffView(slug, kitLogin) {
     return sw + `<div class="kstat"><div class="k-b"><b>${q.length}</b><span>Queued</span></div><div class="k-a"><b>${pr.length - ov.length}</b><span>Preparing</span></div><div class="k-r"><b>${ov.length}</b><span>Overdue</span></div><div class="k-g"><b>${rd.length}</b><span>Ready</span></div></div>
       <div class="row" style="margin:4px 0 8px">${myStn ? "" : [["all", "All"], ["drinks", "Drinks"], ["food", "Food"], ["dessert", "Dessert"]].map(([k, l]) => `<button class="s ${station === k ? "" : "sec"}" data-act="stn" data-k="${k}">${l}</button>`).join("")}${d.cafe.auto_accept ? '<span class="ob ob-g">Auto-accept on</span>' : ""}</div>
       <div class="kgrid">${col("Queue", "orders", q, "No orders waiting.")}${col("Preparing", "flame", pr, "Nothing in preparation.")}${col("Ready", "check", rd, "No orders ready.")}</div>`;
+  }
+
+
+
+  /* ---------- Part 2: Waiter app ---------- */
+  const tblPad = t => t === 0 ? "Takeaway" : "T" + String(t).padStart(2, "0");
+  function wFloorHtml() {
+    const items = tileList(), tb = items.filter(x => x > 0), occ = tb.filter(x => d.sessions.some(s => s.tbl === x)).length, rdy = d.orders.filter(o => o.status === "ready"), mineT = x => items.includes(x) || !(d.me && d.me.from);
+    const rdyM = rdy.filter(o => mineT(o.tbl)), calls = d.calls.filter(k => mineT(k.tbl));
+    const m = d.me && d.me.staff && d.me.from ? d.me : null;
+    const cnt = `<div class="wtcnt"><div><b>${tb.length}</b><small>My Tables</small></div><div><b>${occ}</b><small>Active</small></div><div><b>${rdyM.length}</b><small>Ready Pickup</small></div><div><b>${calls.length}</b><small>Calls</small></div></div>${m ? `<div class="xs mut" style="margin:-4px 2px 8px">Tables ${tblPad(m.from)}\u2013${tblPad(Math.min(+d.cafe.tables || m.to, m.to))}</div>` : ""}`;
+    const ago = at => Math.max(0, Math.floor((nowMs() - at) / 60000)) + "m ago";
+    const bn = calls.map(k => `<div class="wtbn a"><span class="sp">${li("bell")} <b>${esc(tblName(k.tbl))} Calling Waiter</b> \u2022 ${ago(k.at)}</span>${can("tables_manage") ? (k.acc ? `<button data-act="calldone" data-id="${k.id}">\u2713 Done</button>` : `<button data-act="callacc" data-id="${k.id}">\u2713 Attend</button>`) : ""}</div>`).join("")
+      + rdyM.map(o => `<div class="wtbn b"><span class="sp">${li("utensils")} <b>Order ${o.code ? esc(o.code) : "#" + o.id} \u2022 ${esc(tblName(o.tbl))} Ready at Kitchen!</b></span>${can("orders_manage") ? `<button data-act="st" data-id="${o.id}" data-st="served">\u2713 Mark Served</button>` : ""}</div>`).join("")
+      + d.orders.filter(o => o.status === "rejected" && o.at >= (d.day_start || 0) && /stock|khatam/i.test(o.reason || "") && mineT(o.tbl)).slice(-3).map(o => `<div class="wtbn r"><span class="sp">${li("alert")} <b>${esc((o.lines[0] || {}).name || "Item")} Out of Stock (${esc(tblName(o.tbl))}) \u2014 Inform Guest</b></span></div>`).join("");
+    const st = x => tblState(x)[0], isCall = x => d.calls.some(k => k.tbl === x);
+    const F = [["all", "All", () => true], ["calls", "Calls", isCall], ["ready", "Ready", x => st(x) === "ready"], ["occ", "Occupied", x => st(x) !== "free"], ["free", "Available", x => st(x) === "free"]];
+    const pills = `<div class="wtpl">${F.map(([k, l, f]) => `<button class="${wf === k ? "on" : ""}" data-act="wfil" data-k="${k}">${l} (${tb.filter(f).length})</button>`).join("")}</div>`;
+    const ff = (F.find(x => x[0] === wf) || F[0])[2];
+    const card = x => { const ss = d.sessions.filter(s => s.tbl === x), sum = ss.reduce((a, s) => a + (s.total || 0), 0), s0 = st(x), nm = ss.map(s => s.name).filter(Boolean)[0];
+      const bd = isCall(x) ? ["Calling Waiter", "c"] : s0 === "free" ? ["Available", "f"] : s0 === "ready" ? ["Ready to Serve", "r"] : s0 === "bill" ? ["Bill Pending", "p"] : ["Occupied \u2022 " + rs(sum), "o"];
+      return `<div class="wtc"><div class="row nw"><b class="wtn">${tblPad(x)}</b><span class="wtbd ${bd[1]}">${bd[0]}</span></div><div class="xs mut" style="margin:3px 0 7px">${s0 === "free" ? "Walk-in Guest" : esc(nm || "Guest")}</div><div class="row nw" style="gap:6px">${can("orders_manage") ? `<button class="wtb" data-act="wadd" data-t="${x}">+ Add Items</button>` : ""}<button class="wtb dk" data-act="flpick" data-t="${x}">Bill / Details</button></div></div>`; };
+    const tk = items.includes(0) ? `<div class="wtc wide"><div class="row nw"><b class="wtn">${li("bag")} Takeaway</b><span class="sp"></span><button class="wtb dk" data-act="flpick" data-t="0">View Details \u2192</button></div></div>` : "";
+    return cnt + bn + pills + `<div class="wtg">${tb.filter(ff).map(card).join("") || '<div class="kem" style="grid-column:1/-1">No tables here.</div>'}</div>${tk}`;
+  }
+  function callsHtml() {
+    const ago = at => Math.max(0, Math.floor((nowMs() - at) / 60000)) + " min ago";
+    return `<h2 style="margin:6px 0 10px">Calls (${d.calls.length})</h2>` + (d.calls.map(k => `<div class="card"><div class="row nw"><div class="sp"><b>${esc(tblName(k.tbl))}</b><div class="xs mut">${ago(k.at)}${k.reason ? " \u2022 " + esc(k.reason) : ""}</div></div>${can("tables_manage") ? (k.acc ? `<button class="s ok" data-act="calldone" data-id="${k.id}">\u2713 Done</button>` : `<button class="s" data-act="callacc" data-id="${k.id}">Attend</button>`) : ""}</div></div>`).join("") || '<div class="card mut ctr">No waiter calls right now.</div>');
+  }
+  const wtItems = () => posItems();
+  const wtTot = () => Object.keys(wt.cart).reduce((a, id) => { const m = (d.menu || []).find(x => x.id === id); return a + (m ? m.price * wt.cart[id] : 0); }, 0);
+  function takeHtml() {
+    const tb = tileList().filter(x => x > 0);
+    if (wt.t == null || wt.pick) return `<h2 style="margin:6px 0 10px">${li("plus")} Take Order</h2><div class="card"><b>Choose a table</b><div class="wtg" style="margin-top:8px">${tb.map(x => { const has = d.sessions.some(s => s.tbl === x); return `<button class="wtb ${has ? "" : "dk"}" data-act="wsel" data-t="${x}" style="padding:12px 4px">${tblPad(x)}<small style="display:block;font-weight:500">${has ? "Open bill" : "No bill yet"}</small></button>`; }).join("")}</div></div>`;
+    const ses = d.sessions.filter(s => s.tbl === wt.t), nm = ses.map(s => s.name).filter(Boolean)[0], all = wtItems(), cats = [...new Set(all.map(m => m.cat || "Menu"))];
+    const q = wt.q.trim().toLowerCase(), L = all.filter(m => (!wt.cat || (m.cat || "Menu") === wt.cat) && (!q || m.name.toLowerCase().includes(q)));
+    const n = Object.keys(wt.cart).reduce((a, id) => a + wt.cart[id], 0);
+    return `<div class="wttb"><b class="sp">${li("tables")} ${tblPad(wt.t)} \u2022 ${esc(nm || "Walk-in Guest")}</b><button class="wtb" data-act="wchg">\u21c4 Change</button></div>
+      ${ses.length ? "" : '<div class="wtbn a">This table has no open bill yet. Items can be added once the guest has opened the table by scanning the QR.</div>'}
+      <div class="srch2"><input data-in="wtq" placeholder="Search Dishes\u2026" value="${esc(wt.q)}" autocomplete="off"></div>
+      <div class="wtpl"><button class="${!wt.cat ? "on" : ""}" data-act="wcat" data-c="">All</button>${cats.map(c => `<button class="${wt.cat === c ? "on" : ""}" data-act="wcat" data-c="${esc(c)}">${esc(c)}</button>`).join("")}</div>
+      <div class="wtmg">${L.map(m => { const c = wt.cart[m.id] || 0; return `<div class="wtm"><div class="wtph">${m.photo ? `<img src="${m.photo}" alt="">` : esc((m.name || "?").charAt(0))}</div><b>${esc(m.name)}</b><span class="mut sm">${rs(m.price)}</span><div class="stp"><button data-act="wdec" data-id="${esc(m.id)}">\u2212</button><b>${c}</b><button data-act="winc" data-id="${esc(m.id)}">+</button></div></div>`; }).join("") || '<div class="kem" style="grid-column:1/-1">No dishes found.</div>'}</div>
+      <div class="wtsum"><div class="row nw"><span class="sp"><b>Order Summary</b><div class="xs mut">Items: ${n} \u2022 Total: ${rs(wtTot())}</div></span><button class="s sec" data-act="wclr">Clear</button></div><button class="blk" data-act="wsend" ${n && ses.length ? "" : "disabled"}>Send Order (${rs(wtTot())}) \u2192</button></div>`;
+  }
+
+  /* ---------- Part 2: Chef KDS ---------- */
+  const KOOS = ["Maal Khatam", "Kitchen Busy", "Customer Request"];
+  const kDay = () => d.day_start || 0;
+  const kLists = () => { const stf = o => station === "all" || o.lines.some(l => STATION(l) === station), day = kDay(), by = f => d.orders.filter(o => stf(o) && f(o)).sort((a, b) => a.id - b.id);
+    return { new: by(o => o.status === "accepted"), prep: by(o => o.status === "prep"), ready: by(o => (o.status === "ready" || DONE.includes(o.status)) && o.at >= day).reverse(), cx: by(o => o.status === "rejected" && o.at >= day).reverse(), all: by(o => o.at >= day && o.status !== "new" && o.status !== "rejected") }; };
+  const kQty = L => L.reduce((a, o) => a + o.lines.reduce((m, l) => m + (l.q || 0), 0), 0);
+  function kdCard(o) {
+    const now = nowMs(), age = Math.max(0, Math.floor((now - o.at) / 60000)), over = o.status === "prep" && o.eta_at && o.eta_at < now;
+    const ses = d.sessions.find(s => (s.orders || []).includes(o.id)), addOn = ses && (ses.orders || []).length > 1 && ses.orders[0] !== o.id, nm = ses && ses.name;
+    const tone = o.status === "rejected" ? "kd-x" : over ? "kd-r" : o.status === "ready" || DONE.includes(o.status) ? "kd-g" : o.status === "prep" ? "kd-b" : "kd-a";
+    const ttl = o.tbl ? `${esc(tblName(o.tbl))}${nm ? " (" + esc(nm) + ")" : ""}` : "Takeaway / Parcel";
+    const cxOpen = cancelFor === o.id, oos = kOos && kOos.id === o.id;
+    const timer = o.status === "prep" && o.eta_at ? `<span class="kdtm ${over ? "r" : ""}" data-eta="${o.eta_at}">${over ? "Overdue" : Math.max(0, Math.ceil((o.eta_at - now) / 60000)) + " min left"}</span>` : o.status === "accepted" ? `<span class="kdtm">${li("clock")} ${age}m ${age >= 10 ? "waiting" : ""}</span>` : "";
+    const oosP = oos ? `<div class="kdoosp"><b>Why is it out of stock?</b><div class="chp">${KOOS.map(r => `<button class="${kOos.r === r ? "on" : ""}" data-act="kosr" data-r="${r}">${r}</button>`).join("")}</div><div class="row"><button class="s bad" data-act="kosgo">Confirm Out of Stock</button><button class="s sec" data-act="kosx">Back</button></div><div class="xs mut">Maal Khatam also hides the item from the customer menu.</div></div>` : "";
+    let ctl = "";
+    if (can("orders_manage")) {
+      if (o.status === "accepted") ctl = `<button class="kdb pri" data-act="kset" data-id="${o.id}">\u2713 Accept &amp; Start</button>`;
+      else if (o.status === "prep") ctl = `<button class="kdb ok" data-act="st" data-id="${o.id}" data-st="ready">\u2713 Mark Ready &amp; Notify Waiter</button><button class="kdb sec" data-act="kset" data-id="${o.id}">Change wait time</button>`;
+      else if (o.status === "ready") ctl = `<button class="kdb sec" data-act="st" data-id="${o.id}" data-st="prep">\u21bb Recall</button>`;
+    }
+    const cxBtn = can("orders_cancel") && (o.status === "accepted" || o.status === "prep") && !cxOpen ? `<button class="kdb bad" data-act="cxopen" data-id="${o.id}">\u2715 Cancel Order</button>` : "";
+    const cxPan = cxOpen ? `<div class="cxp"><b>Cancel item or order</b><p class="sm mut" style="margin:2px 0 8px">The customer sees a red alert with your reason. A reason is required.</p><div class="chp">${CXR.map(r => `<button class="${cx.reason === r ? "on" : ""}" data-act="cxr" data-r="${esc(r)}">${esc(r)}</button>`).join("")}</div><input id="cx-t" placeholder="Or type another reason" maxlength="80" value="${esc(cx.reason && !CXR.includes(cx.reason) ? cx.reason : "")}">${o.lines.length > 1 ? `<label class="cxl"><input type="radio" name="cxl-${o.id}" data-act="cxline" data-id="${o.id}" data-i="-1" ${cx.line === -1 ? "checked" : ""}> Whole order</label>` : ""}<label class="cxl"><input type="checkbox" id="cx-off" data-act="cxoff" ${cx.off ? "checked" : ""}> Mark the item(s) Out of Stock automatically</label><div class="row" style="margin-top:8px"><button class="s bad" data-act="cxgo" data-id="${o.id}">Confirm Cancel</button><button class="s sec" data-act="cxclose">Keep Order</button></div></div>` : "";
+    const cxWhy = o.status === "rejected" ? `<div class="kdwhy"><b>Reason: ${esc(o.reason || o.cx_reason || "Cancelled")}</b></div>` : "";
+    return `<div class="kdc ${tone}"><div class="row nw"><b class="kdt">${ttl}</b><span class="sp"></span><span class="kdbd ${o.tbl ? "d" : "t"}">${o.tbl ? "Dine-In" : "Takeaway"}</span></div>
+      <div class="row nw" style="margin:5px 0;gap:6px;flex-wrap:wrap">${timer}${addOn ? '<span class="kdbd a">+ Add-On Order</span>' : ""}<span class="xs mut">${o.code ? esc(o.code) : "#" + o.id} \u00b7 ${fmtT(o.at)}</span></div>
+      <div class="kls">${kLines(o, cxOpen)}</div>${oosP}${o.note ? `<div class="kon">${li("note")} <span><b>Customer Note:</b><br>${esc(o.note)}</span></div>` : ""}${cxWhy}
+      ${ctl || cxBtn ? `<div class="kdbr">${ctl}${cxBtn}</div>` : ""}${cxPan}</div>`;
+  }
+  const kdBar = () => { const o = kSel != null && d.orders.find(x => x.id === kSel); if (!o) return ""; const v = etaPick[o.id] || 5;
+    return `<div class="kdwt"><div class="sp"><b>${li("clock")} Set Customer Wait Time</b><div class="xs mut">How much time will it take to serve this order? (${o.tbl ? esc(tblName(o.tbl)) : "Takeaway"})</div><div class="chp">${[2, 3, 5, 7, 10].map(m => `<button class="${v === m && !kCus ? "on" : ""}" data-act="kpick2" data-id="${o.id}" data-m="${m}">${m} min</button>`).join("")}<button class="${kCus ? "on" : ""}" data-act="kcus">\u270e Custom</button>${kCus ? `<input id="kd-cu" inputmode="numeric" maxlength="3" placeholder="min" value="${v}" style="width:70px;margin:0">` : ""}</div></div><div class="row" style="flex-direction:column;gap:6px"><button class="kdb pri" data-act="kgo" data-id="${o.id}">\u2713 Set Time</button><button class="kdb sec" data-act="kclose">Cancel</button></div></div>`; };
+  function kitchenHtml() {
+    if (kview === "stock") return kitchenHtmlOld();
+    const L = kLists(), day = kDay(), nowT = nowMs();
+    const pend = L.new.concat(L.prep), agg = {}; pend.forEach(o => o.lines.forEach(l => { agg[l.name] = (agg[l.name] || 0) + (l.q || 0); }));
+    const mk = Object.keys(agg).sort((a, b) => agg[b] - agg[a]).slice(0, 4).map(n => `${agg[n]} \u00d7 ${esc(n)}`).join(" &nbsp;|&nbsp; ");
+    if (!["new", "prep", "ready", "cx"].includes(kst)) kst = "new";
+    const tabs = [["new", "New KOTs", L.new.length, "a"], ["prep", "Preparing", L.prep.length, "b2"], ["ready", "Ready / Done", L.ready.length, "g"], ["cx", "Cancelled", L.cx.length, "x"]];
+    const cur = L[kst];
+    return `<div class="kdtop"><div class="sp"><b>${esc(d.cafe.name)}</b><div class="xs mut">${myStn ? "Chef \u00b7 " + esc(myStn) : "Chef \u00b7 All Kitchen"}</div></div><button class="kdb ${sound ? "ok" : "bad"} sm" data-act="snd">${li(sound ? "sound" : "mute")} Sound ${sound ? "ON" : "OFF"}</button><button class="kdb amb sm" data-act="kview" data-k="stock">\u25a3 Quick Stock / Sold Out</button></div>
+      <div class="kdcnt"><div><span class="kdi g">${li("check")}</span><b>${L.all.length}</b><small>Accepted</small></div><div><span class="kdi a">${li("clock")}</span><b>${kQty(pend)}</b><small>Pending Items</small></div><div><span class="kdi b">${li("check")}</span><b>${L.ready.length}</b><small>Ready / Done</small></div><div><span class="kdi x">${li("x")}</span><b>${L.cx.length}</b><small>Cancelled</small></div></div>
+      <div class="kdmk">${li("utensils")} <b>To Make Now:</b> ${mk || "Nothing pending"}</div>
+      <div class="row" style="margin:4px 0 8px">${myStn ? "" : [["all", "All"], ["drinks", "Drinks"], ["food", "Food"], ["dessert", "Dessert"]].map(([k, l]) => `<button class="s ${station === k ? "" : "sec"}" data-act="stn" data-k="${k}">${l}</button>`).join("")}</div>
+      <div class="kdtabs">${tabs.map(([k, l, n, c]) => `<button class="kdtb kdt${c} ${kst === k ? "on" : ""}" data-act="kst" data-k="${k}">${l} (${n})</button>`).join("")}</div>
+      <div class="kdg">${cur.map(kdCard).join("") || `<div class="kem" style="grid-column:1/-1">Nothing here right now.</div>`}</div>${kdBar()}
+      <div class="kdft"><b>Kitchen Panel</b><span>Total Orders Today: <b>${L.all.length + L.cx.length}</b></span><span>In Kitchen: <b>${L.new.length + L.prep.length}</b></span><span>Ready: <b>${L.ready.length}</b></span><button class="kdb sec sm" data-act="kref">\u21bb Refresh</button></div>`;
   }
 
   /* ---------- live floor: table map ---------- */
@@ -5306,13 +5623,16 @@ async function staffView(slug, kitLogin) {
   }
   function tileHtml(t, big) {
     const st = tblState(t), call = d.calls.some(k => k.tbl === t);
-    return `<button class="flt ${st[0] === "free" ? "free" : "occ"} s-${st[0]} ${flT === t ? "sel" : ""}" data-act="${big ? "flpick" : "hotbl"}" data-t="${t}">${call ? `<i class="cb">${li("bell")}</i>` : ""}<b>${t === 0 ? li("bag") : "T" + String(t).padStart(2, "0")}</b><span>${t === 0 ? "Takeaway" : st[1]}</span></button>`;
+    let ex = "";
+    if (big) { const ss = d.sessions.filter(x => x.tbl === t), sum = ss.reduce((a, x) => a + (x.total || 0), 0), bad = st[0] === "bill", av = st[0] === "free"; const nm = ss.map(x => x.name).filter(Boolean)[0];
+      ex = `<em class="ptb ${av ? "pa" : bad ? "pb" : "po"}">${av ? "Available" : bad ? "Bill Pending" : "Occupied"}</em><em class="pgn">${av ? "No guest" : esc(nm || "Guest")}</em><em class="ptt">${av ? "\u2014" : rs(sum)}</em><em class="ptm">${ss.length ? "\u23f1 <span data-since=\"" + Math.min(...ss.map(x => x.at || nowMs())) + "\"></span>" : ""}</em>`; }
+    return `<button class="flt ${st[0] === "free" ? "free" : "occ"} s-${st[0]} ${flT === t ? "sel" : ""}" data-act="${big ? "flpick" : "hotbl"}" data-t="${t}">${call ? `<i class="cb">${li("bell")}</i>` : ""}<b>${t === 0 ? li("bag") : "T" + String(t).padStart(2, "0")}</b><span>${t === 0 ? "Takeaway" : st[1]}</span>${ex}</button>`;
   }
   function floorHtml() {
     const items = tileList(); const cnt = { free: 0, occ: 0 }; items.forEach(t => { cnt[tblState(t)[0] === "free" ? "free" : "occ"]++; });
     const callN = d.calls.length;
-    return `<div class="row" style="gap:6px;margin-bottom:10px"><span class="ob ob-b">Available ${cnt.free}</span><span class="ob ob-g">Occupied ${cnt.occ}</span>${callN ? `<span class="ob ob-o pulse">${li("bell")} Waiter calls ${callN}</span>` : ""}</div>
-      <div class="flg">${items.map(t => tileHtml(t, true)).join("") || '<p class="mut">No tables are set up yet. Go to Settings and enter the number of tables.</p>'}</div>`;
+    return `<div class="row" style="gap:6px;margin-bottom:10px"><span class="ob ob-b">Available ${cnt.free}</span><span class="ob ob-g">Occupied ${cnt.occ}</span><span class="sp"></span>${role === "owner" ? `<button class="s sec" data-act="gosec" data-k="platform">+ Add Table</button><button class="s" data-act="printqr">${li("qr")} Print All Table QRs</button>` : ""}${callN ? `<span class="ob ob-o pulse">${li("bell")} Waiter calls ${callN}</span>` : ""}</div>
+      <div class="flg bigt">${items.map(t => tileHtml(t, true)).join("") || '<p class="mut">No tables are set up yet. Go to Settings and enter the number of tables.</p>'}</div>`;
   }
   function drawerHtml() {
     const sel = flT; if (sel === null || !tileList().includes(sel)) return "";
@@ -5413,9 +5733,25 @@ async function staffView(slug, kitLogin) {
     return `<div class="row nw"><input id="bdc" maxlength="5" placeholder="BD7K9" autocapitalize="characters" autocomplete="off" style="margin:0;text-transform:uppercase;letter-spacing:3px;font-weight:800" value="${esc(bdv ? bdv.code : "")}"><button class="ok" data-act="bdgo">Confirm & Give Item</button></div>
       ${r ? `<div class="card" style="border-color:var(--ok);margin:8px 0 0"><b class="good">${li("check")} Coupon accepted and now used</b><div style="font:800 18px var(--serif);margin:4px 0">${esc(r.offer)}</div><div class="xs mut">${esc(r.name || "Customer")} · ${esc(r.phone)} · valid ${esc(r.date)}</div></div>` : ""}${bdv && bdv.err ? `<div class="err" style="margin-top:8px">${esc(bdv.err)}</div>` : ""}`;
   }
+  /* ---------- P3: counter POS (dish tiles + live bill) on top of the existing open-bill flow ---------- */
+  let pos = { q: "", cat: "", cart: {}, sid: null };
+  const posItems = () => (d.menu || []).filter(m => !m.combo && !m.off && !(m.opts || []).some(g => g.req));
+  const posTot = () => Object.keys(pos.cart).reduce((a, id) => { const m = menuById(id); return a + (m ? m.price * pos.cart[id] : 0); }, 0);
+  const posTiles = () => { const qq = pos.q.trim().toLowerCase(); return posItems().filter(m => (!pos.cat || (m.cat || "Menu") === pos.cat) && (!qq || (m.name + " " + (m.cat || "")).toLowerCase().includes(qq))).map(m => { const n = pos.cart[m.id] || 0; return `<button class="pt ${n ? "on" : ""}" data-act="posadd" data-id="${esc(m.id)}"><i class="vdot ${m.v === "v" || m.veg === "v" ? "v" : m.v === "n" || m.veg === "n" ? "n" : ""}"></i><b>${esc(m.name)}</b><span>${rs(m.price)}</span>${n ? `<u>${n}</u>` : ""}</button>`; }).join("") || '<div class="mut sm" style="padding:10px">No dishes match.</div>'; };
+  const posCart = () => { const ids = Object.keys(pos.cart); return ids.length ? ids.map(id => { const m = menuById(id); return m ? `<div class="pcl"><span class="sp"><b>${esc(m.name)}</b><small>${rs(m.price)}</small></span><span class="stp"><button data-act="posdec" data-id="${esc(id)}">\u2212</button><b>${pos.cart[id]}</b><button data-act="posadd" data-id="${esc(id)}">+</button></span><b class="pam">${rs(m.price * pos.cart[id])}</b></div>` : ""; }).join("") : '<div class="mut sm" style="padding:8px 0">Tap a dish to add it.</div>'; };
+  function posPanel() {
+    if (dm() || !canBill() || !posItems().length) return "";
+    const cats = [...new Set(posItems().map(m => m.cat || "Menu"))], bills = d.sessions;
+    if (pos.sid != null && !bills.some(x => x.id === pos.sid)) pos.sid = null; if (pos.sid == null && bills.length) pos.sid = bills[0].id;
+    return `<div class="card posw"><div class="posl"><div class="row nw" style="margin-bottom:8px"><h3 class="sp" style="margin:0">${li("receipt")} Counter POS</h3></div><input data-in="posq" placeholder="Search dishes..." value="${esc(pos.q)}" style="margin-bottom:8px"><div class="chp scr" id="poscats"><button class="${!pos.cat ? "on" : ""}" data-act="poscat" data-c="">All</button>${cats.map(c => `<button class="${pos.cat === c ? "on" : ""}" data-act="poscat" data-c="${esc(c)}">${esc(c)}</button>`).join("")}</div><div class="ptg" id="ptiles">${posTiles()}</div></div>
+      <div class="posr"><h3 style="margin:0 0 6px">Live bill</h3><label class="xs mut">Add to which open bill?</label>${bills.length ? `<select data-in="possel" style="margin:2px 0 8px">${bills.map(x => `<option value="${x.id}" ${x.id === pos.sid ? "selected" : ""}>${esc(tblName(x.tbl))} \u00b7 ${esc(x.code)}${x.name ? " \u00b7 " + esc(x.name) : ""}</option>`).join("")}</select>` : '<div class="xs mut" style="margin:4px 0 8px">No open bill yet. A new bill opens when the customer scans the table or counter QR.</div>'}
+        <div id="poscart">${posCart()}</div><div class="ptot"><span>Total (before GST)</span><b id="postot">${rs(posTot())}</b></div>
+        <button class="blk" data-act="posgo" style="margin-top:8px" ${bills.length && Object.keys(pos.cart).length ? "" : "disabled"}>Add to bill</button>
+        <div class="xs mut" style="margin:8px 0 4px">Settle this customer's bill:</div><div class="row">${["cash", "upi", "card"].map(k => `<button class="s ok" data-act="posmode" data-m="${k}" ${bills.length ? "" : "disabled"}>${k === "cash" ? "Cash" : k === "upi" ? "UPI" : "Card"}</button>`).join("")}</div></div></div>`;
+  }
   function billHtml() {
     if (dm()) return tabsPanel();
-    return tabsPanel() + `<div class="card" style="border-color:#F59E0B"><h3 style="margin:0 0 2px">${li("gift")} Verify Birthday Coupon</h3><div class="sm mut" style="margin-bottom:8px">Enter the customer's 5-character code. It becomes invalid right after you confirm.</div><div id="bdbox">${bdvHtml()}</div></div>` + extraHtml() + `<div class="card"><label>Customer code (e.g. A7), last digits of phone, or table number</label><input id="q" data-in="q" placeholder="Enter code..." value="${esc(q)}" autocomplete="off">
+    return posPanel() + tabsPanel() + `<div class="card" style="border-color:#F59E0B"><h3 style="margin:0 0 2px">${li("gift")} Verify Birthday Coupon</h3><div class="sm mut" style="margin-bottom:8px">Enter the customer's 5-character code. It becomes invalid right after you confirm.</div><div id="bdbox">${bdvHtml()}</div></div>` + extraHtml() + `<div class="card"><label>Customer code (e.g. A7), last digits of phone, or table number</label><div class="row nw"><input id="q" data-in="q" placeholder="Enter code..." value="${esc(q)}" autocomplete="off" style="margin:0" class="sp"><button class="s" data-act="findbill">${li("search")} Find Bill</button></div>
       <div class="row nw" style="margin-top:6px"><div class="sm mut sp">Paid at counter today: <b>${rs(d.paid_today)}</b></div><span class="xs mut">Printer</span><span class="seg2 sm"><button class="${thW() === 58 ? "on" : ""}" data-act="pw" data-w="58">58 mm</button><button class="${thW() === 80 ? "on" : ""}" data-act="pw" data-w="80">80 mm</button></span></div></div><div id="bills">${billsHtml()}</div>`;
   }
 
@@ -5444,11 +5780,12 @@ async function staffView(slug, kitLogin) {
   async function loadLed() { try { const r = await rpc("owner_payments", { p_slug: slug, p_pin: pin, p_days: 7 }); led = r.list; } catch (e) { led = []; toast(msg(e)); } if (tab === "pay") { const el = app.querySelector("#led"); if (el) el.innerHTML = ledHtml(); } }
   function ledHtml() {
     if (!led) return '<div class="skel" style="height:120px"></div>';
-    const t0 = d.day_start; const today = led.filter(x => x.at >= t0); const sm = k => today.filter(x => x.mode === k).reduce((a, x) => a + x.amount, 0);
-    return `<div class="kpis"><div class="kpi"><span class="mut xs">Today total</span><b>${rs(sm("cash") + sm("upi") + sm("card"))}</b></div><div class="kpi"><span class="mut xs"> Cash</span><b>${rs(sm("cash"))}</b></div><div class="kpi"><span class="mut xs"> UPI</span><b>${rs(sm("upi"))}</b></div><div class="kpi"><span class="mut xs"> Card</span><b>${rs(sm("card"))}</b></div></div>
-      ${led.length ? led.map(x => `<div class="card"><div class="row nw"><b class="sp" style="font:700 17px var(--serif)">#${x.rno} · ${rs(x.amount)}</b><span class="tag ok">${esc(x.mode.toUpperCase())}</span></div>
-        <div class="xs mut">${fmtT(x.at)} · ${esc(tblName(x.tbl))} · code ${esc(x.scode || "")} · ...${esc(x.phone.slice(-4))}${x.ref ? " · ref " + esc(x.ref) : ""} · ${esc(x.by)}</div><div class="xs">Verify code: <b style="font-family:monospace;letter-spacing:2px">${esc(x.code)}</b></div>
-        <div class="row" style="margin-top:8px"><button class="s ok" data-act="wa" data-g="${esc(x.gid)}" data-tx="${esc("Hello! Your receipt from " + d.cafe.name + " for " + rs(x.amount) + ": " + slipLink(slug, x.rno, x.code))}">${li("chat")} WhatsApp PDF Receipt</button><button class="s sec" data-act="ledpr" data-n="${x.rno}" data-c="${esc(x.code)}">${li("receipt")} Print</button></div></div>`).join("") : '<p class="mut">No payments yet.</p>'}`;
+    /* item names: an order is shown on the first receipt of the same phone and table that was paid after it (orders still loaded on this screen only) */
+    const byR = new Map(); (d.orders || []).filter(o => o.status !== "rejected" && o.phone && o.lines && o.lines.length).forEach(o => { let best = null; led.forEach(x => { if (x.phone === o.phone && (x.tbl || 0) === (o.tbl || 0) && x.at >= o.at && x.at - o.at < 12 * 3600e3 && (!best || x.at < best.at)) best = x; }); if (best) { const k = best.rno; if (!byR.has(k)) byR.set(k, []); byR.get(k).push(...o.lines); } });
+    const itm = x => { const L = byR.get(x.rno); if (!L || !L.length) return ""; const mp = {}; L.forEach(l => { mp[l.name] = (mp[l.name] || 0) + (l.q || 1); }); return `<div class="rcit">${Object.keys(mp).slice(0, 6).map(n => esc(n) + (mp[n] > 1 ? " \u00d7" + mp[n] : "")).join(", ")}${Object.keys(mp).length > 6 ? " +" + (Object.keys(mp).length - 6) + " more" : ""}</div>`; };
+    return `<div class="rcl">${led.length ? led.map(x => `<div class="card rcc"><div class="row nw"><b class="sp" style="font:700 17px var(--serif)">#${x.rno} \u00b7 ${rs(x.amount)}</b><span class="tag ok">${esc(x.mode.toUpperCase())}</span></div>${itm(x)}
+        <div class="xs mut">${fmtT(x.at)} \u00b7 ${esc(tblName(x.tbl))} \u00b7 code ${esc(x.scode || "")} \u00b7 ...${esc(x.phone.slice(-4))}${x.ref ? " \u00b7 ref " + esc(x.ref) : ""} \u00b7 ${esc(x.by)}</div><div class="xs">Verify code: <b style="font-family:monospace;letter-spacing:2px">${esc(x.code)}</b></div>
+        <div class="row" style="margin-top:8px"><button class="s ok" data-act="wa" data-g="${esc(x.gid)}" data-tx="${esc("Hello! Your receipt from " + d.cafe.name + " for " + rs(x.amount) + ": " + slipLink(slug, x.rno, x.code))}">${li("chat")} WhatsApp Receipt</button><button class="s sec" data-act="ledpr" data-n="${x.rno}" data-c="${esc(x.code)}">${li("receipt")} Print</button></div></div>`).join("") : '<p class="mut">No payments yet.</p>'}</div>`;
   }
   async function loadHs() { try { const r = await rpc("owner_hisaab", { p_slug: slug, p_pin: pin, p_days: hsDays }); hs = r; } catch (e) { hs = { error: 1 }; } if (tab === "pay") { const el = app.querySelector("#hsx"); if (el) el.innerHTML = hsHtml(); } else if (tab === "home") { const el = app.querySelector("#pmh"); if (el) el.outerHTML = pmChart(); } }
   function hsHtml() {
@@ -5458,34 +5795,37 @@ async function staffView(slug, kitLogin) {
       ${(() => { const p = hs.paid || {}, tot = (p.cash || 0) + (p.upi || 0) + (p.card || 0), bar = (l, v, col) => `<div class="pmr"><span>${l}</span><i><u style="width:${tot ? Math.round((v || 0) * 100 / tot) : 0}%;background:${col}"></u></i><b>${rs(v || 0)}</b><em>${tot ? Math.round((v || 0) * 100 / tot) : 0}%</em></div>`; return `<div class="card flat pmb"><b>Payment Mode Breakdown</b>${bar("Cash", p.cash, "#16A34A")}${bar("UPI", p.upi, "#2563EB")}${bar("Card", p.card, "#7C3AED")}</div>`; })()}`;
   }
   function payHtml() {
-    return `<div class="card"><h3 style="margin:0 0 8px">Hisaab Summary</h3><div id="hsx">${hsHtml()}</div></div><div class="card"><h3> Verify receipt</h3><div class="sm mut">If a customer says they paid, enter the receipt number and code here to confirm the payment is real.</div>
-      <div class="row nw"><input data-in="vno" inputmode="numeric" placeholder="Receipt # (e.g. 1024)" style="margin:0" value="${esc(vr ? vr.no : "")}"><input data-in="vcode" maxlength="4" placeholder="Code" style="margin:0;width:90px;text-transform:uppercase" value="${esc(vr ? vr.code : "")}"></div>
-      <button class="blk" data-act="vgo" style="margin-top:8px">Verify</button>${vr && vr.res ? (vr.res.valid ? `<div class="card" style="border-color:var(--ok);margin-top:8px"><b class="good"> Genuine payment</b><div>${rs(vr.res.amount)} · ${esc(vr.res.mode.toUpperCase())}${vr.res.ref ? " · ref " + esc(vr.res.ref) : ""}</div><div class="xs mut">${fmtDate(new Date(vr.res.at + 5.5 * 3600e3).toISOString().slice(0, 10))} ${fmtT(vr.res.at)} · ${esc(tblName(vr.res.tbl))} · phone ...${esc(vr.res.phone_last4)} · ${esc(vr.res.by)} ne confirm kiya</div></div>` : '<div class="err" style="margin-top:8px"> Receipt not found. Number or code is wrong.</div>') : ""}</div>
-      <h2>Payments, last 7 days</h2><div id="led">${ledHtml()}</div>`;
+    return `<div class="card hsb"><div class="row nw" style="margin-bottom:6px"><h3 class="sp" style="margin:0">Hisaab Summary</h3></div><div id="hsx">${hsHtml()}</div></div>
+      <div class="card vrf"><div class="vrr"><b class="vrt">Verify receipt</b><input data-in="vno" inputmode="numeric" placeholder="Receipt #" aria-label="Receipt number" value="${esc(vr ? vr.no : "")}"><input data-in="vcode" maxlength="4" placeholder="Code" aria-label="Verify code" style="text-transform:uppercase" value="${esc(vr ? vr.code : "")}"><button class="ok" data-act="vgo">Verify</button></div><div class="xs mut" style="margin-top:4px">Customer says they paid? Enter receipt number and code to confirm it is real.</div>${vr && vr.res ? (vr.res.valid ? `<div class="card" style="border-color:var(--ok);margin-top:8px"><b class="good"> Genuine payment</b><div>${rs(vr.res.amount)} \u00b7 ${esc(vr.res.mode.toUpperCase())}${vr.res.ref ? " \u00b7 ref " + esc(vr.res.ref) : ""}</div><div class="xs mut">${fmtDate(new Date(vr.res.at + 5.5 * 3600e3).toISOString().slice(0, 10))} ${fmtT(vr.res.at)} \u00b7 ${esc(tblName(vr.res.tbl))} \u00b7 phone ...${esc(vr.res.phone_last4)} \u00b7 ${esc(vr.res.by)} ne confirm kiya</div></div>` : '<div class="err" style="margin-top:8px"> Receipt not found. Number or code is wrong.</div>') : ""}</div>
+      <div id="led">${ledHtml()}</div>`;
   }
 
   /* ---------- menu: sold-out + (owner) full editor ---------- */
 
   /* ---------- Phase 5C: combo offers ---------- */
+  const cbBase = () => (d.menu || []).filter(m => !m.combo && !m.off);
+  const cbSum = () => Object.keys(cb.cart).reduce((a, id) => { const m = menuById(id); return a + (m ? m.price * cb.cart[id] : 0); }, 0);
+  const cbParts = () => Object.keys(cb.cart).reduce((a, id) => a + cb.cart[id], 0);
+  const cbSaveTxt = () => { const sm = cbSum(), p = +cb.price; return cb.price && sm > p ? `<div class="good xs b cbsv">Customer Saves ${rs(sm - p)}</div>` : ""; };
+  const cbDraw = () => { const l = app.querySelector("#cblist"), st = l ? l.scrollTop : 0; drawBody(); const l2 = app.querySelector("#cblist"); if (l2) l2.scrollTop = st; };
   function cbListHtml(base) {
-    const qq = cb.q.trim().toLowerCase(), L = base.filter(m => !qq || (m.name + " " + (m.cat || "")).toLowerCase().includes(qq)).slice(0, 60);
+    const qq = cb.q.trim().toLowerCase(), L = base.filter(m => !qq || (m.name + " " + (m.cat || "")).toLowerCase().includes(qq));
     if (!L.length) return '<div class="xs mut" style="padding:10px 0">No items match. Clear the search to see all items.</div>';
-    return L.map(m => { const n = cb.cart[m.id] || 0; return `<div class="row nw cbr ${n ? "on" : ""}" style="padding:8px 0;border-bottom:1px solid var(--bd)"><button class="cbk ${n ? "on" : ""}" data-act="${n ? "cbdel1" : "cbinc"}" data-id="${esc(m.id)}" aria-label="${n ? "Remove" : "Add"} ${esc(m.name)}">${n ? li("check") : ""}</button><div class="sp"><b>${esc(m.name)}</b> <span class="xs mut">${rs(m.price)}</span></div>${n ? `<div class="stp"><button data-act="cbdec" data-id="${esc(m.id)}">\u2212</button><b>${n}</b><button data-act="cbinc" data-id="${esc(m.id)}">+</button></div>` : ""}</div>`; }).join("");
+    return L.map(m => { const n = cb.cart[m.id] || 0; return `<div class="row nw cbr ${n ? "on" : ""}" style="padding:8px 0;border-bottom:1px solid var(--bd)"><button class="cbk ${n ? "on" : ""}" data-act="${n ? "cbdel1" : "cbinc"}" data-id="${esc(m.id)}" aria-label="${n ? "Remove" : "Add"} ${esc(m.name)}">${n ? li("check") : ""}</button><div class="sp"><b>${esc(m.name)}</b> <span class="xs mut">${rs(m.price)}${(m.opts || []).some(g => g.req) ? " \u00b7 base price (has size/options)" : ""}</span></div>${n ? `<div class="stp"><button data-act="cbdec" data-id="${esc(m.id)}">\u2212</button><b>${n}</b><button data-act="cbinc" data-id="${esc(m.id)}">+</button></div>` : ""}</div>`; }).join("");
   }
   function comboCard() {
     if (!can("menu_edit") || role === "kitchen") return "";
-    const combos = (d.menu || []).filter(m => m.combo), base = (d.menu || []).filter(m => !m.combo && !m.off && !(m.opts || []).some(g => g.req));
-    const sum = Object.keys(cb.cart).reduce((a, id) => { const m = menuById(id); return a + (m ? m.price * cb.cart[id] : 0); }, 0);
-    const parts = Object.keys(cb.cart).reduce((a, id) => a + cb.cart[id], 0);
+    const combos = (d.menu || []).filter(m => m.combo), base = cbBase();
+    const sum = cbSum(), parts = cbParts();
     const builder = cb.open ? `<div class="card flat" style="margin-top:8px"><label>Combo name</label><input data-in="cbn" maxlength="40" placeholder="e.g. Burger + Fries + Cold Coffee" value="${esc(cb.name)}"><label>Pick 2 or more items</label><input data-in="cbq" placeholder="Search items" value="${esc(cb.q)}">
       <div id="cblist" style="max-height:240px;overflow:auto">${cbListHtml(base)}</div>
-      <div class="xs mut" style="margin-top:6px">Separately these cost ${rs(sum)} (${parts} items).</div><label>Special combo price</label><input data-in="cbp" inputmode="numeric" maxlength="6" placeholder="e.g. 299" value="${esc(cb.price)}">${cb.price && sum > +cb.price ? `<div class="good xs b">Customers save ${rs(sum - +cb.price)}</div>` : ""}
-      <div class="xs mut">To add a photo, use Edit menu on the item list after saving. Until then the first item's photo is shown.</div>${cb.err ? `<div class="err">${esc(cb.err)}</div>` : ""}<div class="row" style="margin-top:8px"><button class="s sec" data-act="cbclose">Cancel</button><button class="blk sp" data-act="cbsave" style="margin:0">Save Combo</button></div></div>` : "";
+      <div class="cbtot" id="cbtot">Separately these cost <b>${rs(sum)}</b> (${parts} item${parts === 1 ? "" : "s"})</div><label>Special combo price</label><input data-in="cbp" inputmode="numeric" maxlength="6" placeholder="e.g. 299" value="${esc(cb.price)}"><div id="cbsv">${cbSaveTxt()}</div>
+      <div class="xs mut">To add a photo, use Edit menu on the item list after saving. Until then the first item's photo is shown.</div>${cb.err ? `<div class="err">${esc(cb.err)}</div>` : ""}<div class="row" style="margin-top:8px"><button class="s sec" data-act="cbclose">Cancel</button><button class="blk sp" data-act="cbsave" style="margin:0">Save Combo Offer</button></div></div>` : "";
     return `<div class="mm-cb"><div class="mm-cbt"><b>Food Combo Offers</b><span>Bundle items at a special price</span></div><button data-act="cbnew">+ Create Combo Offer</button></div><div class="card" style="margin-top:8px">${builder}
       ${combos.length ? combos.map(m => `<div class="row nw" style="padding:8px 0;border-bottom:1px solid var(--bd)"><div class="sp"><b>${esc(m.name)}</b> <span class="tag ${m.off ? "" : "ok"}">${m.off ? "Inactive" : "Active"}</span><div class="xs mut">${esc(m.d || "")} · ${rs(m.price)}${m.mrp > m.price ? " (save " + rs(m.mrp - m.price) + ")" : ""}</div></div><button class="s sec" data-act="cbtog" data-id="${esc(m.id)}">${m.off ? "Activate" : "Deactivate"}</button><button class="s sec" data-act="cbdel" data-id="${esc(m.id)}">Delete</button></div>`).join("") : '<div class="xs mut" style="margin-top:6px">No combos yet. Bundle 2 or more items at a special price.</div>'}</div>`;
   }
   function menuHtml() {
-    if (edit) return `<div class="mm"><div class="row"><h2 class="sp" style="margin:0">Menu Management</h2></div><div id="ed"></div>${comboCard()}${edit.err ? `<div class="err">${esc(edit.err)}</div>` : ""}<div class="mm-sv"><button class="blk ok" data-act="edsave" ${editBusy ? "disabled" : ""}>${editBusy ? "Saving..." : "Save menu"}</button></div></div>`;
+    if (edit) return `<div class="mm"><div class="row"><h2 class="sp" style="margin:0">Menu Management</h2></div><div id="ed"></div>${comboCard()}${edit.err ? `<div class="err">${esc(edit.err)}</div>` : ""}<div class="mm-sv ${edit.dirty || editBusy ? "show" : ""}"><button class="blk ok" data-act="edsave" ${editBusy ? "disabled" : ""}>${editBusy ? "Saving..." : "\u2713 Save Changes"}</button></div></div>`;
     if (isStaffOwner() && can("menu_edit") && !edFail) return `<div class="mm"><div class="row"><h2 class="sp" style="margin:0">Menu Management</h2></div><div class="mm-sk"></div><div class="mm-sk" style="height:84px"></div><div class="mm-sk" style="height:84px"></div></div>`;
     const s = mq.trim().toLowerCase(); const items = (d.menu || []).filter(m => !s || m.name.toLowerCase().includes(s));
     return `${comboCard()}${isStaffOwner() ? `<button class="blk" data-act="ededit" style="margin-bottom:10px"> Edit menu · add items · photos · prices</button>` : ""}
@@ -5508,12 +5848,9 @@ async function staffView(slug, kitLogin) {
     const act = (t, ic, l) => `<button data-act="tab" data-t="${t}"><i>${ic}</i>${l}</button>`;
     return `<div class="sales"><div class="l">Today's sales</div><div class="v">${rs(rev)}</div>${chg !== null ? `<div class="xs" style="color:${chg >= 0 ? "#8ee8b0" : "#ffb3a8"};font-weight:700">${chg >= 0 ? "▲" : "▼"} ${Math.abs(chg)}% kal onward</div>` : ""}${sp}</div>
       <div class="kp4"><div class="kc c1"><div class="l">Today's orders</div><b>${todays.length}</b><small>${d.orders.filter(o => o.status === "new").length} new</small></div>
-      <div class="kc c2"><div class="l">Alag customers</div><b>${people}</b><small>visited today</small></div>
+      <div class="kc c2"><div class="l">Unique Customers</div><b>${people}</b><small>visited today</small></div>
       <div class="kc c3"><div class="l">Paid at counter</div><b>${rs(d.paid_today)}</b><small>paid bills</small></div>
       <div class="kc c4"><div class="l">Currently at tables</div><b>${d.sessions.length}</b><small>bills open</small></div></div>
-      <div class="lab2 sm b" style="margin:14px 0 4px">Quick actions</div>
-      <a class="helpbar" target="_blank" rel="noopener" href="https://wa.me/${CONTACT}?text=${encodeURIComponent("Hello! I need help with CafeSathi.")}"><span> Need Help? Contact Support</span><span>›</span></a>
-      <div class="qa6">${act("orders", "", "Live orders")}${act("bill", "", "Counter")}${act("pay", "", "Receipts")}${act("menu", "", "Menu")}</div>
       <div class="card"><h3>Top sellers today</h3>${top.length ? top.map(([n, qn]) => `<div class="row"><div class="sp">${esc(n)}</div><b>${qn}</b></div>`).join("") : '<span class="mut">No data yet.</span>'}</div>
       <div class="card"><h3>Last 7 days</h3><div class="bars">${days.map(x => `<div style="height:${Math.max(2, x.v / mx * 100)}%"><span>${new Date(x.s + 12 * 3600e3).toLocaleDateString("en-IN", { weekday: "short" })}</span></div>`).join("")}</div></div>
       <div id="fbk">${fbHtml()}</div><h2>Monthly report</h2><div id="rep">${repHtml()}</div>`;
@@ -5530,9 +5867,10 @@ async function staffView(slug, kitLogin) {
     const mx = Math.max(1, ...rep.daily.map(x => x.total)); const [yy, mm] = rep.month.split("-");
     const mname = new Date(+yy, +mm - 1, 1).toLocaleDateString("en-IN", { month: "long", year: "numeric" });
     const nowM = new Date(d.now + 5.5 * 3600e3).toISOString().slice(0, 7);
-    return `<div class="row nw"><button class="s sec" data-act="rmon" data-d="-1">←</button><b class="sp ctr" style="font:700 18px var(--serif)">${esc(mname)}</b><button class="s sec" data-act="rmon" data-d="1" ${rep.month >= nowM ? "disabled" : ""}>→</button></div>
+    const mopt = []; { let y0 = +nowM.slice(0, 4), m0 = +nowM.slice(5, 7), seen = false; for (let i = 0; i < 12; i++) { const v = y0 + "-" + String(m0).padStart(2, "0"); if (v === rep.month) seen = true; mopt.push(`<option value="${v}" ${v === rep.month ? "selected" : ""}>${new Date(y0, m0 - 1, 1).toLocaleDateString("en-IN", { month: "long", year: "numeric" })}</option>`); m0--; if (m0 < 1) { m0 = 12; y0--; } } if (!seen) mopt.unshift(`<option value="${rep.month}" selected>${esc(mname)}</option>`); }
+    return `<div class="row nw rmb"><label class="sp" style="margin:0"><span class="xs mut">Month</span><select data-in="rsel" aria-label="Choose month" style="margin:2px 0 0">${mopt.join("")}</select></label><button class="s ok" data-act="rcsv">${li("download")} Export CSV</button></div>
       <div class="kpis" style="margin-top:10px"><div class="kpi"><span class="mut xs">Total sales</span><b>${rs(rep.sales)}</b>${ch !== null ? `<span class="xs ${ch >= 0 ? "good" : "err"}">${ch >= 0 ? "▲" : "▼"} ${Math.abs(ch)}% vs last month</span>` : ""}</div><div class="kpi"><span class="mut xs">Orders</span><b>${rep.orders}</b></div>
-      <div class="kpi"><span class="mut xs">Avg order</span><b>${rs(avg)}</b></div><div class="kpi"><span class="mut xs">Alag customers</span><b>${rep.customers}</b></div></div>
+      <div class="kpi"><span class="mut xs">Avg order</span><b>${rs(avg)}</b></div><div class="kpi"><span class="mut xs">Unique Customers</span><b>${rep.customers}</b></div></div>
       <div class="card"><h3>Daily sales</h3><div class="bars">${rep.daily.map((x, i) => `<div style="height:${Math.max(2, x.total / mx * 100)}%" title="${esc(x.d)}: ${rs(x.total)}">${(i + 1) % 5 === 0 || i === 0 ? `<span>${i + 1}</span>` : ""}</div>`).join("")}</div>
       <div class="xs mut">Paid at counter (paid bills): <b>${rs(rep.collected)}</b></div></div>
       <div class="card"><h3>Top sellers (this month)</h3>${rep.top.length ? rep.top.map(t => `<div class="row"><div class="sp">${esc(t.name)}</div><span class="mut">${t.q} pcs</span><b style="min-width:70px;text-align:right">${rs(t.amt)}</b></div>`).join("") : '<span class="mut">No data for this month.</span>'}</div>
@@ -5562,7 +5900,9 @@ async function staffView(slug, kitLogin) {
     const c = d.cafe, sel = crmDays || [];
     const bds = crm.birthdays || [];
     const bdTxt = (x, day) => day ? `Happy Birthday${x.name ? " " + x.name : ""}! ${c.name} has a gift for you today: ${x.offer}. Show this coupon code at the counter: ${x.code} (valid ${x.date}).` : `Hi${x.name ? " " + x.name : ""}! Your birthday is coming up. ${c.name} has a gift for you: ${x.offer}. Show this coupon code at the counter: ${x.code} (valid ${x.date}).`;
-    return `<div class="card"><h3 style="margin:0 0 4px">${li("cake")} Birthday offer</h3><div class="sm mut">Set the gift. The system creates a one-time coupon code for every customer whose birthday is within 3 days.</div>
+    const dir = new Map(); (bds || []).forEach(x => { dir.set(x.gid || x.phone, { n: x.name, p: x.phone, b: x.date || "", v: "", l: "" }); }); (crm.due || []).forEach(x => { const k = x.gid || x.phone, o = dir.get(k) || { n: x.name, p: x.phone, b: "", v: "", l: "" }; o.n = o.n || x.name; o.v = x.visits; o.l = "Day " + x.days; dir.set(k, o); }); (Array.isArray(crm.guests) ? crm.guests : []).forEach(x => { const k = x.gid || x.phone, o = dir.get(k) || { n: x.name, p: x.phone, b: "", v: "", l: "" }; o.n = o.n || x.name; if (x.visits != null) o.v = x.visits; if (x.birthday || x.bday) o.b = o.b || x.birthday || x.bday; if (x.last_visit || x.last) o.l = o.l || x.last_visit || x.last; dir.set(k, o); });
+    const dirHtml = `<div class="card crmd"><h3 style="margin:0 0 6px">Customer Directory</h3><div class="crmt"><table><thead><tr><th>Name</th><th>Phone (masked)</th><th>Birthday</th><th>Visits</th><th>Last Visit</th></tr></thead><tbody>${[...dir.values()].map(o => `<tr><td>${esc(o.n || "Customer")}</td><td>${esc(o.p || "")}</td><td>${esc(o.b || "\u2014")}</td><td>${o.v === "" ? "\u2014" : esc(o.v)}</td><td>${esc(o.l || "\u2014")}</td></tr>`).join("") || `<tr><td colspan="5" class="mut">Customers with a birthday or a reminder due show here.</td></tr>`}</tbody></table></div></div>`;
+    return `<div class="crmg"><div class="card"><h3 style="margin:0 0 4px">${li("cake")} Birthday offer</h3><div class="sm mut">Set the gift. The system creates a one-time coupon code for every customer whose birthday is within 3 days.</div>
       <input id="bdo" maxlength="60" placeholder="e.g. Free Cold Coffee, Free Pizza, 20% off" value="${esc(crm.bday_offer || "")}" style="margin-top:8px"></div>
       <div class="card"><h3 style="margin:0 0 4px">Upcoming birthdays (${bds.length})</h3>
       ${bds.length ? bds.map(x => `<div class="bdr"><div class="row nw"><div class="sp"><b>${esc(x.name || "Customer")}</b> <span class="xs mut">${esc(x.phone)}</span><div style="margin-top:4px">${bdPill(x)}</div></div>${x.code ? `<span class="bdc">${esc(x.code)}</span>` : ""}</div>
@@ -5576,7 +5916,7 @@ async function staffView(slug, kitLogin) {
       <div class="card"><h3 style="margin:0 0 4px">Reminders due today (${(crm.due || []).length})</h3>
       ${(crm.due || []).length ? crm.due.map(x => `<div class="row item" style="padding:8px 0"><div class="sp"><b>${esc(x.name || "Customer")}</b><div class="sm mut">${esc(x.phone)} · Day ${x.days} · ${x.visits} visits</div></div><button class="s ok" data-act="wa" data-g="${esc(x.gid)}" data-k="remind" data-tx="${esc(crm.remind_msg || ("Hello" + (x.name ? " " + x.name : "") + "! " + c.name + " misses you. Visit this week for a special surprise!"))}">${li("chat")} ${x.sent ? "Sent" : "Send"}</button></div>`).join("") : '<div class="mut sm">Nobody is due today. Turn on reminder days above.</div>'}</div>
       <div class="card"><h3 style="margin:0 0 4px">Inactive 21+ days (${crm.lapsed})</h3><div class="sm mut">Automatic reminders stop after Day 20. Guests inactive for 21+ days can only be reached through a paid Promotional Ad Campaign, limited to your own cafe's past visitors.</div>
-      ${promo && promo.ok ? (promo.pending ? `<div class="tag" style="margin-top:8px">${li("check")} Request sent. The CafeSathi team will contact you.</div>` : `<label>Message for your campaign</label><textarea id="pmsg" rows="2" maxlength="200" placeholder="We miss you! Come back this week for a free dessert."></textarea><button class="blk" data-act="promoreq" style="margin-top:8px">Request campaign · ₹${(promo.rates && promo.rates.retention) || 79}</button>`) : ""}</div>
+      ${promo && promo.ok ? (promo.pending ? `<div class="tag" style="margin-top:8px">${li("check")} Request sent. The CafeSathi team will contact you.</div>` : `<label>Message for your campaign</label><textarea id="pmsg" rows="2" maxlength="200" placeholder="We miss you! Come back this week for a free dessert."></textarea><button class="blk" data-act="promoreq" style="margin-top:8px">Request campaign · ₹${(promo.rates && promo.rates.retention) || 79}</button>`) : ""}</div></div>${dirHtml}
       <p class="mut sm">Total customers: ${crm.total}. Phone numbers are masked for your customers' privacy.</p>`;
   }
   function guestsHtml() {
@@ -5618,7 +5958,7 @@ async function staffView(slug, kitLogin) {
   const PRESET_L = { manager: "Manager", waiter: "Waiter", chef: "Chef / Kitchen", cashier: "Cashier" };
   const permAdd = (arr, k) => { const s2 = new Set(arr); s2.add(k); let ch = true; while (ch) { ch = false; PERMS.forEach(([c, , p]) => { if (s2.has(c) && p && !s2.has(p)) { s2.add(p); ch = true; } }); } return [...s2]; };
   const permDrop = (arr, k) => { const s2 = new Set(arr); s2.delete(k); let ch = true; while (ch) { ch = false; PERMS.forEach(([c, , p]) => { if (s2.has(c) && p && !s2.has(p)) { s2.delete(c); ch = true; } }); } return [...s2]; };
-  const SET9 = [["profile", "user", "Profile Settings", "Owner and cafe details"], ["qrstudio", "qr", "QR Code Studio", "Generate, design and print QR codes"], ["notif", "bell", "Notification Settings", "Alerts and summaries"], ["billing", "card", "Subscription & Billing", "Plan, renewal by UPI, auto-lock"], ["pays", "card", "Payment Settings", "UPI, card and net banking"], ["growth", "gift", "Offers, Devices & Languages", "Coupons, staff devices, menu languages"], ["platform", "gear", "Platform Settings", "Branding, tables, QR codes, offers"], ["security", "shield", "Security Center", "Recovery, activity log, lockdown"], ["managers", "users", "Manager Permissions", "Staff roles, tables and 14 permissions"], ["backup", "download", "Data & Backup", "Download your cafe data"], ["help", "headset", "Support & Help", "Talk to CafeSathi"], ["about", "info", "About CafeSathi", "Version and log out"]];
+  const SET9 = [["profile", "user", "Profile Settings", "Owner and cafe details"], ["qrstudio", "qr", "QR Code Studio", "Generate, design and print QR codes"], ["notif", "bell", "Notification Settings", "Alerts and summaries"], ["billing", "card", "Subscription & Billing", "Plan, renewal by UPI, auto-lock"], ["pays", "card", "Payment Settings", "UPI, card and net banking"], ["growth", "gift", "Offers, Devices & Languages", "Coupons, staff devices, menu languages"], ["platform", "gear", "Platform Settings", "Branding, tables, QR codes, offers"], ["security", "shield", "Security Center", "Recovery, activity log, lockdown"], ["managers", "users", "Staff & Roles", "Staff logins, sounds, tables and 14 permissions"], ["backup", "download", "Data & Backup", "Download your cafe data"], ["help", "headset", "Support & Help", "Talk to CafeSathi"], ["about", "info", "About CafeSathi", "Version and log out"]];
   const nVal = k => { const n = (ss && ss.notif) || d.notif || {}; return n[k] !== false; };
   const tR = (f, t) => "T" + String(f).padStart(2, "0") + "-T" + String(t).padStart(2, "0");
   function settingsHtml() {
@@ -5676,20 +6016,37 @@ async function staffView(slug, kitLogin) {
       <div class="card"><h3 style="margin:0 0 4px">Activity log</h3><div class="xs mut" style="margin-bottom:4px">Read-only. Entries cannot be edited or deleted by anyone.</div>${(sLog.log || []).length ? sLog.log.map(x => `<div class="row nw" style="padding:6px 0;border-top:1px solid var(--bd)"><div class="sp sm"><b>${esc(x.action)}</b><div class="xs mut">${esc(x.actor || "")}</div></div><span class="xs mut">${f(x.at)}</span></div>`).join("") : '<div class="mut sm">Nothing recorded yet.</div>'}</div>`;
   }
   function stSync() { if (!stEdit) return; const v = id => { const e = app.querySelector(id); return e ? e.value : null; }; const n = v("#st-n"), a = v("#st-f"), b = v("#st-t"), pp = v("#st-p"); if (pp !== null) stEdit.pin = pp; if (n !== null) stEdit.name = n; if (a !== null) stEdit.from = a; if (b !== null) stEdit.to = b; }
+  const SNDM = [["both", "Ring + Voice"], ["ring", "Ring Only"], ["silent", "Silent"]], SNDL = [["urdu", "Urdu Adab"], ["hinglish", "Hinglish"], ["english", "English"]];
+  const sndTag = id => { const o = (nf().staff_snd || {})[id] || {}; const m = o.mode || "ring", l = o.lang || nf().voice_lang || "urdu"; return m === "silent" ? "Silent" : m === "ring" ? "Ring Only" : (l === "english" ? "English" : l === "hinglish" ? "Hinglish" : "Urdu Adab") + " + Ring"; };
+  const swx = (on, act, attrs, dis) => `<button class="srswx ${on ? "on" : ""}" ${dis ? "disabled" : `data-act="${act}" ${attrs || ""}`} role="switch" aria-checked="${on}"><i></i><b>${on ? "ON" : "OFF"}</b></button>`;
   function secManagers() {
     if (!stf) return wait;
     if (pinShown) return `<div class="card" style="border-color:var(--ok)"><h3 style="margin:0 0 4px">New PIN for ${esc(pinShown.name)}</h3><div style="font:800 40px monospace;letter-spacing:6px;text-align:center;margin:8px 0">${esc(pinShown.pin)}</div><div class="sm mut ctr">Tell them now. It is shown only once and the old PIN no longer works.</div><button class="blk" data-act="pindone" style="margin-top:10px">Done</button></div>`;
-    if (stEdit) { const e = stEdit; return `<div class="card"><h3 style="margin:0 0 6px">${e.id ? "Edit staff member" : "Add staff member"}</h3>
-      <label>Name</label><input id="st-n" maxlength="30" value="${esc(e.name)}" placeholder="e.g. Ravi">
-      <label>Role preset</label><div class="seg2 sm" style="flex-wrap:wrap">${Object.keys(PRESET_L).map(k => `<button class="${e.preset === k ? "on" : ""}" style="${e.preset === k ? "background:#2563EB" : ""}" data-act="stpre" data-k="${k}">${PRESET_L[k]}</button>`).join("")}</div>
-      ${e.preset === "waiter" ? `<label>Assigned tables (optional)</label><div class="row nw"><input id="st-f" inputmode="numeric" maxlength="3" placeholder="From, e.g. 1" value="${esc(e.from)}" style="margin:0"><input id="st-t" inputmode="numeric" maxlength="3" placeholder="To, e.g. 10" value="${esc(e.to)}" style="margin:0"></div><div class="xs mut">${e.from && e.to ? "Shows as " + tR(e.from, e.to) + ". " : ""}Leave blank for all tables. This cafe has ${stf.tables} tables.</div>` : ""}
-      <label>Permissions (${e.perms.length} of 14)</label>${PERMS.map(([k, l, p]) => `<button class="s ${e.perms.includes(k) ? "" : "sec"}" data-act="stperm" data-k="${k}" style="display:flex;width:100%;text-align:left;margin:3px 0;gap:8px;align-items:center;${p ? "padding-left:26px" : ""}">${li(e.perms.includes(k) ? "check" : "lock")}<span>${l}</span></button>`).join("")}
-      <div class="xs mut" style="margin-top:4px">Turning a permission on also turns on the one it depends on. Turning a parent off turns off its dependants.</div>
-      <label style="margin-top:8px">${e.id ? "New PIN (leave blank to keep the current one)" : "PIN (4 to 6 digits)"}</label><input id="st-p" type="password" inputmode="numeric" maxlength="6" autocomplete="off" value="${esc(e.pin || "")}">
-      ${secMsg ? `<div class="err">${esc(secMsg)}</div>` : ""}<div class="row" style="margin-top:8px"><button class="sp ok" data-act="stsave">Save</button><button class="s sec" data-act="stcancel">Cancel</button></div></div>`; }
-    return `${stOffPend ? `<div class="card" style="border-color:#F59E0B;background:#FFFBEB"><div class="row nw"><span class="sp"><b>${esc(stOffPend.name)}</b>\u2019s login will be turned off in 6 seconds.</span><button class="s" data-act="stundo">Undo</button></div></div>` : ""}<div class="card"><div class="sm mut">A Manager works in a restricted version of this panel. Managers can never change the owner profile or recovery, open subscription and billing, or delete the cafe.</div><button class="blk" data-act="stnew" style="margin-top:8px">${li("plus")} Add staff member</button></div>
-      ${(stf.staff || []).map(x => `<div class="card"><div class="row nw"><div class="sp"><b>${esc(x.name)}</b> <span class="tag">${PRESET_L[x.preset]}</span>${x.active ? "" : ' <span class="tag bad">Off</span>'}<div class="xs mut">${x.from ? "Tables " + tR(x.from, x.to) + " · " : ""}${x.perms.length} permissions${x.last_login ? " · last seen " + fmtT(x.last_login) : ""}</div></div></div>
-        <div class="row" style="margin-top:8px"><button class="s" data-act="stedit" data-id="${x.id}">${li("edit")} Edit</button><button class="s sec" data-act="stpin" data-id="${x.id}">${li("key")} Reset PIN</button><button class="s sec" data-act="stact" data-id="${x.id}">${x.active ? "Turn off" : "Turn on"}</button><button class="s ${stDel === x.id ? "bad" : "sec"}" data-act="stdel" data-id="${x.id}">${stDel === x.id ? "Remove permanently" : li("trash")}</button></div>${stDel === x.id ? `<div class="cxp" style="margin-top:8px"><div class="sm"><b>Permanent delete.</b> Type the full name <b>${esc(x.name)}</b> to confirm.</div><input data-in="stdn" value="${esc(stDelTxt)}" placeholder="${esc(x.name)}" autocomplete="off" style="margin-top:6px"></div>` : ""}</div>`).join("") || '<p class="mut ctr">No staff added yet.</p>'}
+    const stl = stf.staff || [], nW = stl.filter(x => x.preset === "waiter" && x.active).length, nC = stl.filter(x => x.preset === "chef" && x.active).length, om = nf().owner_mode || "chime";
+    const link = location.origin + location.pathname + "#o-" + slug;
+    const top = `<div class="srk"><div class="src"><i class="ci b">${li("users")}</i><div><small>Total Staff</small><b>${stl.length}</b></div></div><div class="src"><i class="ci g">${li("tables")}</i><div><small>Active Waiters</small><b>${nW}</b></div></div><div class="src"><i class="ci a">${li("chef")}</i><div><small>Active Chefs</small><b>${nC}</b></div></div>
+      <div class="src srq"><div class="qrb">${qrSvg(link)}</div><div class="sp"><b>Cafe Staff Login QR &amp; Link</b><small>Staff sign in with their own PIN</small><button class="s sec" data-act="copyso">${li("copy")} Copy link</button><small class="srsoon">Mobile Number + PIN login: coming with the login update</small></div></div>
+      <div class="src srm"><b>All Staff Access</b>${swx(true, "", "", true)}<small class="srsoon">Master switch: coming with the login update</small></div>
+      <div class="src srm"><b>Owner Counter Sound</b><div class="srpil">${[["chime", "Ring Only"], ["both", "Voice + Ring"], ["silent", "Silent"]].map(([v, l]) => `<button class="${om === v || (v === "chime" && om === "ring") ? "on" : ""}" data-act="nmode" data-w="owner_mode" data-v="${v}">${l}</button>`).join("")}</div></div></div>`;
+    if (stEdit) { const e = stEdit, sn = e.snd || (e.snd = { mode: "ring", lang: nf().voice_lang || "urdu" }), lock = e.lockOn || !!e.from, isW = e.preset === "waiter", isC = e.preset === "chef";
+      const KEY = [["orders_manage", "Take Orders", "utensils"], ["orders_cancel", "Cancel Items", "x"], ["billing_collect", "POS Billing Access", "receipt"]];
+      const prm = (k, l, ic) => `<div class="srprr"><span class="srpri">${li(ic || "check")}</span><span class="sp">${l}</span>${swx(e.perms.includes(k), "stperm", `data-k="${k}"`)}</div>`;
+      return top + `<div class="card stf"><h3 class="srh">${li("user")} ${e.id ? "Edit Staff ID" : "Create New Staff ID"}</h3>
+        <div class="srfg"><div><label>Staff Name *</label><input id="st-n" maxlength="30" value="${esc(e.name)}" placeholder="e.g. Rahul Sharma"></div><div><label>Mobile Number *</label><input disabled placeholder="Saved with the login update" title="Mobile + PIN login is added later"></div></div>
+        <label>Login PIN (4 to 6 digits) ${e.id ? "- leave blank to keep the current one" : "*"}</label><div class="row nw" style="position:relative"><input id="st-p" type="password" inputmode="numeric" maxlength="6" autocomplete="off" value="${esc(e.pin || "")}" style="margin:0" class="sp"><button class="s srsb" data-act="sndpop">${li("sound")} Sound &amp; Language \u2304</button>
+        ${e.pop ? `<div class="srpop"><div class="b sm">Alert Mode:</div><div class="srpil">${SNDM.map(([v, l]) => `<button class="${sn.mode === v ? "on" : ""}" data-act="sndset" data-f="mode" data-v="${v}">${l}</button>`).join("")}</div><div class="b sm" style="margin-top:10px">Voice Language:</div><div class="srpil">${SNDL.map(([v, l]) => `<button class="${sn.lang === v ? "on" : ""}" data-act="sndset" data-f="lang" data-v="${v}">${l}</button>`).join("")}</div><div class="row nw" style="margin-top:10px"><button class="blk sp" data-act="sndpop" style="margin:0">\u2713 Done</button><button class="s sec" data-act="sndprev">${li("sound")} Test</button></div></div>` : ""}</div>
+        <div class="xs mut" style="margin-top:4px">Sound: <b>${sn.mode === "silent" ? "Silent" : sn.mode === "ring" ? "Ring Only" : (sn.lang === "english" ? "English" : sn.lang === "hinglish" ? "Hinglish" : "Urdu Adab") + " + Ring"}</b></div>
+        <div class="srtabs">${["chef", "waiter", "manager", "cashier"].map(k => `<button class="${e.preset === k ? "on" : ""}" data-act="stpre" data-k="${k}">${PRESET_L[k]}</button>`).join("")}</div>
+        ${isW ? `<label>Table Assignment (For Waiter)</label><div class="srrad"><button class="${!lock ? "on" : ""}" data-act="stlock" data-v="all"><i></i>All Tables (Open Floor)</button><button class="${lock ? "on" : ""}" data-act="stlock" data-v="lock"><i></i>Lock Specific Tables</button></div>${lock ? `<div class="row nw"><input id="st-f" inputmode="numeric" maxlength="3" placeholder="From T" value="${esc(e.from)}" style="margin:0"><input id="st-t" inputmode="numeric" maxlength="3" placeholder="To T" value="${esc(e.to)}" style="margin:0"></div><div class="xs mut">${e.from && e.to ? "Shows as " + tR(e.from, e.to) + ". " : ""}This cafe has ${stf.tables} tables.</div>` : ""}` : ""}
+        ${isC ? `<label>Category Assignment (For Chef)</label><div class="srrad"><button class="on" data-act="noop"><i></i>All Kitchen</button><button disabled><i></i>Lock Categories <small>(soon)</small></button></div>` : ""}
+        <label>Permissions (${isW ? "For Waiter" : PRESET_L[e.preset]})</label>${KEY.map(([k, l, ic]) => prm(k, l, ic)).join("")}
+        <details><summary class="b sm" style="margin-top:6px">More permissions (${PERMS.length - 3})</summary>${PERMS.filter(([k]) => !KEY.some(x => x[0] === k)).map(([k, l]) => prm(k, l)).join("")}</details>
+        <div class="xs mut" style="margin-top:4px">Turning a permission on also turns on the one it depends on. Turning a parent off turns off its dependants.</div>
+        ${secMsg ? `<div class="err">${esc(secMsg)}</div>` : ""}<div class="row" style="margin-top:10px"><button class="sp blk" data-act="stsave" style="margin:0">\u2713 Save Staff ID</button><button class="s sec" data-act="stcancel">Cancel</button></div></div>`; }
+    return top + `${stOffPend ? `<div class="card" style="border-color:#F59E0B;background:#FFFBEB"><div class="row nw"><span class="sp"><b>${esc(stOffPend.name)}</b>\u2019s login will be turned off in 6 seconds.</span><button class="s" data-act="stundo">Undo</button></div></div>` : ""}
+      <div class="card"><div class="row nw"><div class="sp"><h3 style="margin:0">Active Staff Directory</h3><div class="xs mut">A Manager works in a restricted version of this panel and can never change owner profile, billing or delete the cafe.</div></div><button class="s ok" data-act="stnew">${li("plus")} Add staff</button></div></div>
+      <div class="srd">${stl.map(x => `<div class="card srdc"><div class="row nw"><span class="av">${esc((x.name || "?").trim().charAt(0).toUpperCase())}</span><div class="sp"><b>${esc(x.name)}</b> <span class="tag">${PRESET_L[x.preset]}</span><div class="xs"><span class="srsnb">${li("sound")} ${sndTag(String(x.id))}</span></div><div class="xs mut">${x.preset === "chef" ? "All Kitchen" : x.from ? "Tables: " + tR(x.from, x.to) : x.preset === "waiter" ? "All Tables" : x.perms.length + " permissions"}${x.last_login ? " \u00b7 last seen " + fmtT(x.last_login) : ""}</div></div>${swx(x.active, "stact", `data-id="${x.id}"`)}</div>
+        <div class="row" style="margin-top:8px"><button class="s" data-act="stedit" data-id="${x.id}">${li("edit")} Edit</button><button class="s sec" data-act="stpin" data-id="${x.id}">${li("key")} Reset PIN</button><button class="s ${stDel === x.id ? "bad" : "sec"}" data-act="stdel" data-id="${x.id}">${stDel === x.id ? "Remove permanently" : li("trash") + " Remove"}</button></div>${stDel === x.id ? `<div class="cxp" style="margin-top:8px"><div class="sm"><b>Permanent delete.</b> Type the full name <b>${esc(x.name)}</b> to confirm.</div><input data-in="stdn" value="${esc(stDelTxt)}" placeholder="${esc(x.name)}" autocomplete="off" style="margin-top:6px"></div>` : ""}</div>`).join("") || '<p class="mut ctr">No staff added yet.</p>'}</div>
       <details class="card"><summary><b>Shared PINs (older method)</b></summary>${legacyPins()}</details>`;
   }
 
@@ -5714,11 +6071,15 @@ async function staffView(slug, kitLogin) {
     if (tab === "stats" && !rep && role === "owner") loadRep(0);
     if (tab === "stats" && !fbk && (!isStf() || can("reports_view"))) loadFb();
     if (tab === "guests" && !crm) loadCrm();
+    if (tab === "bill") { const qi = app.querySelector("#q"); if (qi && !qi.dataset.k) { qi.dataset.k = "1"; qi.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); H.findbill(); } }); } }
     if (tab === "pay" && !led) loadLed();
     if (tab === "pay" && !hs) loadHs();
     if (tab === "home" && role === "owner" && !hs) loadHs();
     if (tab === "floor" && role === "owner" && !wtrs) loadWtrs();
-    if (tab === "menu" && edit) { const el = app.querySelector("#ed"); if (el) mountEditor(el, edit.items, { aiAuth: () => ({ slug, pin }), off: (id, v) => rpc("owner_item_off", { p_slug: slug, p_pin: pin, p_item: id, p_off: v }), save: () => { const sb = app.querySelector('[data-act="edsave"]'); if (sb && !sb.disabled) sb.click(); } }); }
+    if (tab === "menu" && edit) { const el = app.querySelector("#ed"); if (el) mountEditor(el, edit.items, { combo: true, aiAuth: () => ({ slug, pin }), off: (id, v) => rpc("owner_item_off", { p_slug: slug, p_pin: pin, p_item: id, p_off: v }), save: () => { const sb = app.querySelector('[data-act="edsave"]'); if (sb && !sb.disabled) sb.click(); } });
+      if (el && !el.dataset.dt) { el.dataset.dt = "1"; const mark = () => { if (edit && !edit.dirty) { edit.dirty = true; const sv = app.querySelector(".mm-sv"); if (sv) sv.classList.add("show"); } };
+        el.addEventListener("input", e => { if (!(e.target.closest && e.target.closest("#vq,.ed-q"))) mark(); }); el.addEventListener("change", e => { if (!(e.target.matches && e.target.matches("#vq,#vc,.ed-q"))) mark(); });
+        el.addEventListener("click", e => { const b = e.target.closest && e.target.closest("[data-e]"); if (b && ["savei", "del", "impadd", "autoall", "rdel"].includes(b.dataset.e)) setTimeout(mark, 0); }); } }
     else if (tab === "menu" && !edit && isStaffOwner() && can("menu_edit") && !edLoading && !edFail) {
       edLoading = true;
       (async () => { try { await ensureMedia(); if (tab === "menu" && !edit && d) edit = { items: menuToModel((d.menu || []).filter(m => !m.combo), media.photos), err: "" }; } catch (e) { edFail = true; } edLoading = false; if (tab === "menu") drawBody(); })();
@@ -5753,7 +6114,7 @@ async function staffView(slug, kitLogin) {
     },
     bell: () => { alertsOpen = true; drawBody(); },
     alclose: () => { alertsOpen = false; drawBody(); },
-    alorder: () => { alertsOpen = false; otab = role === "kitchen" ? "accepted" : "new"; H.tab({ dataset: { t: "orders" } }); },
+    alorder: () => { alertsOpen = false; otab = role === "kitchen" ? "kit" : "new"; H.tab({ dataset: { t: "orders" } }); },
     ordsw: b => { const on = !!d.cafe.paused; b.disabled = true; run(async () => { await rpc("owner_set_ordering", { p_slug: slug, p_pin: pin, p_on: on }); toast(on ? "Cafe is open. Customers can order." : "Cafe is closed. Customer ordering is paused."); }); },
     otab: b => { otab = b.dataset.k; cancelFor = null; drawBody(); },
     hotbl: b => { flT = +b.dataset.t; moveOpen = false; moveTo = null; tab = "floor"; drawHdr(); drawBody(); window.scrollTo(0, 0); },
@@ -5763,6 +6124,28 @@ async function staffView(slug, kitLogin) {
     copyk: () => { const u = location.origin + location.pathname + "#k-" + slug; (navigator.clipboard ? navigator.clipboard.writeText(u) : Promise.reject()).then(() => toast("Link copied"), () => toast(u)); },
     kpick: b => { etaPick[+b.dataset.id] = +b.dataset.m; drawBody(); },
     kview: b => { kview = b.dataset.k; drawBody(); },
+    wfil: b => { wf = b.dataset.k; drawBody(); },
+    wadd: b => { wt.t = +b.dataset.t; wt.pick = false; tab = "take"; drawHdr(); drawBody(); window.scrollTo(0, 0); },
+    wsel: b => { wt.t = +b.dataset.t; wt.pick = false; wt.cart = {}; drawBody(); },
+    wchg: () => { wt.pick = true; drawBody(); },
+    wcat: b => { wt.cat = b.dataset.c; drawBody(); },
+    winc: b => { wt.cart[b.dataset.id] = Math.min(30, (wt.cart[b.dataset.id] || 0) + 1); drawBody(); },
+    wdec: b => { const c = (wt.cart[b.dataset.id] || 0) - 1; if (c <= 0) delete wt.cart[b.dataset.id]; else wt.cart[b.dataset.id] = c; drawBody(); },
+    wclr: () => { wt.cart = {}; drawBody(); },
+    wsend: b => { const ses = d.sessions.filter(s => s.tbl === wt.t)[0]; const items = Object.keys(wt.cart).map(id => ({ id, q: wt.cart[id] })); if (!ses || !items.length) return; b.disabled = true; run(async () => { await rpc("owner_add_items", { p_slug: slug, p_pin: pin, p_session: ses.id, p_items: items }); wt.cart = {}; toast("Order sent for " + tblPad(wt.t)); }); },
+
+    kst: b => { kst = b.dataset.k; kSel = null; kOos = null; drawHdr(); drawBody(); },
+    kset: b => { kSel = +b.dataset.id; kCus = false; const o = d.orders.find(x => x.id === kSel); if (o && !etaPick[o.id]) etaPick[o.id] = 5; drawBody(); },
+    kpick2: b => { etaPick[+b.dataset.id] = +b.dataset.m; kCus = false; drawBody(); },
+    kcus: () => { kCus = true; drawBody(); },
+    kclose: () => { kSel = null; kCus = false; drawBody(); },
+    kgo: b => { const id = +b.dataset.id; let m = etaPick[id] || 5; const cu = app.querySelector("#kd-cu"); if (kCus && cu) m = parseInt(cu.value) || 0; if (m < 1 || m > 180) { toast("Enter 1 to 180 minutes."); return; } b.disabled = true; kSel = null; kCus = false; run(async () => { await rpc("owner_order_status", { p_slug: slug, p_pin: pin, p_id: id, p_status: "prep", p_eta: m }); toast("Customer told: about " + m + " min"); }); },
+    kos: b => { kOos = { id: +b.dataset.id, i: +b.dataset.i, r: "" }; drawBody(); },
+    kosr: b => { if (kOos) kOos.r = b.dataset.r; drawBody(); },
+    kosx: () => { kOos = null; drawBody(); },
+    kosgo: b => { if (!kOos || !kOos.r) { toast("Choose a reason first."); return; } const k = kOos; kOos = null; b.disabled = true; run(async () => { await rpc("owner_cancel_order", { p_slug: slug, p_pin: pin, p_id: k.id, p_reason: k.r === "Maal Khatam" ? "Item just went out of stock" : k.r === "Kitchen Busy" ? "Kitchen issue" : "Customer request", p_line: k.i >= 0 ? k.i : null, p_off: k.r === "Maal Khatam" }); toast("Marked out of stock. Customer updated."); }); },
+    kref: () => { toast("Refreshing\u2026"); load(); },
+
     cxr: b => { cx.reason = b.dataset.r; cx.off = cx.off || /out of stock/i.test(b.dataset.r); drawBody(); },
     cxline: b => { const t = app.querySelector("#cx-t"); if (t && t.value.trim()) cx.reason = t.value.trim(); cx.line = +b.dataset.i; drawBody(); },
     cxoff: b => { const t = app.querySelector("#cx-t"); if (t && t.value.trim()) cx.reason = t.value.trim(); cx.off = !cx.off; drawBody(); },
@@ -5785,9 +6168,11 @@ async function staffView(slug, kitLogin) {
     flx: () => { flT = null; moveOpen = false; moveTo = null; drawBody(); },
     flgo: b => H.tab({ dataset: { t: b.dataset.t } }),
     flbill: b => { q = String(b.dataset.t); H.tab({ dataset: { t: "bill" } }); },
+    gosec: b => { H.tab({ dataset: { t: "settings" } }); H.sset({ dataset: { k: b.dataset.k } }); },
     tab: b => { tab = b.dataset.t; if (tab === "settings") setSec = null; armed = null; rejectFor = null; cancelFor = null; alertsOpen = false; flT = (tab === "floor" ? flT : null); edit = null; drawHdr(); drawBody(); window.scrollTo(0, 0); if (!busy) load(); },
     logout: () => { store.sset("cs_pin_" + slug, ""); store.sset("cs_ll_" + slug, ""); pin = ""; d = null; clearTimers(); gate(); },
-    snd: () => { sound = !sound; store.set("cs_snd", sound ? "1" : "0"); if (sound) beep(); drawHdr(); },
+    snd: () => { sound = !sound; store.set("cs_snd", sound ? "1" : "0"); if (sound) beep(); drawHdr(); syncNewLoop(); },
+    sndtest: () => { if (!sound) { sound = true; store.set("cs_snd", "1"); } newChime(); drawHdr(); drawBody(); syncNewLoop(); toast("Sound is ON. New orders will ring until accepted."); },
     stn: b => { station = b.dataset.k; drawBody(); },
     newcode: () => run(() => rpc("owner_guard_newcode", { p_slug: slug, p_pin: pin }).then(r => { if (r.error) throw new Error(r.error); })),
     vredeem: b => run(() => rpc("owner_visit_redeem", { p_slug: slug, p_pin: pin, p_phone: b.dataset.p, p_rule: b.dataset.r }).then(r => { if (r.error) throw new Error(r.error); toast("Reward given"); })),
@@ -5796,11 +6181,11 @@ async function staffView(slug, kitLogin) {
     rsave: async () => { try { const r = await rpc("owner_visit_rules_save", { p_slug: slug, p_pin: pin, p_rules: rl.map(x => ({ id: x.id, n: +x.n, d: +x.d, reward: String(x.reward || ""), on: x.on !== false })) }); if (r.error) throw new Error(r.error); rl = r.rules.map(x => ({ ...x })); exMsg = " Rules save ho gaye"; } catch (e) { exMsg = msg(e); } await load(); drawBody(); },
     setgeo: () => { if (!navigator.geolocation) { exMsg = "Location is not available on this phone."; return drawBody(); } navigator.geolocation.getCurrentPosition(async p => { try { const r = await rpc("owner_guard_save", { p_slug: slug, p_pin: pin, p_guard: ex.guard || "off", p_lat: p.coords.latitude, p_lng: p.coords.longitude, p_m: +ex.geo_m || 50 }); if (r.error) throw new Error(r.error); exMsg = " Cafe location saved"; } catch (e) { exMsg = msg(e); } await load(); drawBody(); }, () => { exMsg = "Allow location access (tap Allow in the browser)."; drawBody(); }, { enableHighAccuracy: true, timeout: 12000 }); },
     gdsave: async () => { try { const m = app.querySelector("#gd-m").value, rr = +app.querySelector("#gd-r").value || 50; const r = await rpc("owner_guard_save", { p_slug: slug, p_pin: pin, p_guard: m, p_m: rr }); if (r.error) throw new Error(r.error); exMsg = " Saved"; } catch (e) { exMsg = msg(e); } await load(); drawBody(); },
-    cbnew: () => { cb = { open: true, id: "", name: "", price: "", cart: {}, q: "", err: "" }; drawBody(); },
+    cbnew: () => { cb = { open: true, id: "", name: "", price: "", cart: {}, q: "", err: "" }; drawBody(); setTimeout(() => { const e = app.querySelector(".mm-cb"); if (e && e.scrollIntoView) e.scrollIntoView({ behavior: "smooth", block: "start" }); }, 60); },
     cbclose: () => { cb.open = false; drawBody(); },
-    cbdel1: b => { delete cb.cart[b.dataset.id]; drawBody(); },
-    cbinc: b => { cb.cart[b.dataset.id] = Math.min(10, (cb.cart[b.dataset.id] || 0) + 1); drawBody(); },
-    cbdec: b => { const n = (cb.cart[b.dataset.id] || 0) - 1; if (n <= 0) delete cb.cart[b.dataset.id]; else cb.cart[b.dataset.id] = n; drawBody(); },
+    cbdel1: b => { delete cb.cart[b.dataset.id]; cbDraw(); },
+    cbinc: b => { cb.cart[b.dataset.id] = Math.min(10, (cb.cart[b.dataset.id] || 0) + 1); cbDraw(); },
+    cbdec: b => { const n = (cb.cart[b.dataset.id] || 0) - 1; if (n <= 0) delete cb.cart[b.dataset.id]; else cb.cart[b.dataset.id] = n; cbDraw(); },
     cbsave: async () => { const items = Object.keys(cb.cart).map(id => ({ id, q: cb.cart[id] })); if (!cb.name.trim()) { cb.err = "Enter a combo name."; drawBody(); return; } if (items.length < 2) { cb.err = "Pick at least 2 items."; drawBody(); return; } if (!/^[0-9]{1,6}$/.test(cb.price) || +cb.price < 1) { cb.err = "Enter the combo price."; drawBody(); return; } try { await rpc("owner_combo_save", { p_slug: slug, p_pin: pin, p_id: cb.id, p_name: cb.name.trim(), p_items: items, p_price: +cb.price, p_on: true }); cb.open = false; toast("Combo saved"); await load(); } catch (e) { cb.err = /combo_min2/.test(String(e.message)) ? "Pick at least 2 items." : msg(e); drawBody(); } },
     cbtog: async b => { const m = menuById(b.dataset.id); if (!m) return; try { await rpc("owner_combo_save", { p_slug: slug, p_pin: pin, p_id: m.id, p_name: m.name, p_items: m.parts || [], p_price: m.price, p_on: !!m.off }); await load(); } catch (e) { toast(msg(e)); } },
     cbdel: async b => { try { await rpc("owner_combo_delete", { p_slug: slug, p_pin: pin, p_id: b.dataset.id }); await load(); } catch (e) { toast(msg(e)); } },
@@ -5819,7 +6204,7 @@ async function staffView(slug, kitLogin) {
     callacc: b => run(() => rpc("owner_call_accept", { p_slug: slug, p_pin: pin, p_id: +b.dataset.id })),
     nmode: async b => { const n = Object.assign({}, (ss && ss.notif) || d.notif || {}); const w = b.dataset.w; if (w === "wl") { store.set("cs_wmode_" + slug, b.dataset.v); drawBody(); return; } n[w] = b.dataset.v; try { await rpc("owner_notif_save", { p_slug: slug, p_pin: pin, p_notif: n }); if (ss) ss.notif = n; d.notif = n; drawBody(); drawHdr(); } catch (e) { toast(msg(e)); } },
     nsame: async () => { const n = Object.assign({}, (ss && ss.notif) || d.notif || {}); n.waiter_mode = nf().owner_mode === "silent" ? "silent" : "ring"; try { await rpc("owner_notif_save", { p_slug: slug, p_pin: pin, p_notif: n }); if (ss) ss.notif = n; d.notif = n; toast("Waiter alerts now match the owner setting"); drawBody(); } catch (e) { toast(msg(e)); } },
-    ntest: b => { const v = b.dataset.v; const sv = sound; sound = true; if (v === "chime") beep(); else if (v === "ring") ringTone(); else if (v === "voiceu") { speak("call", 5, "urdu"); setTimeout(() => speak("ready", 5, "urdu"), 5200); } else if (v === "voicee") { speak("call", 5, "english"); setTimeout(() => speak("ready", 5, "english"), 4200); } else if (v === "mine") alertNow("call", 5); sound = sv; },
+    ntest: b => { const v = b.dataset.v; const sv = sound; sound = true; if (v === "chime") beep(); else if (v === "ring") ringTone(); else if (v === "voiceu") { speak("call", 5, "urdu"); setTimeout(() => speak("ready", 5, "urdu"), 5200); } else if (v === "voiceh") { speak("order", 5, "hinglish", { items: "2 Cold Coffee" }); setTimeout(() => speak("ready", 5, "hinglish", { items: "2 Cold Coffee" }), 5200); } else if (v === "voicee") { speak("call", 5, "english"); setTimeout(() => speak("ready", 5, "english"), 4200); } else if (v === "mine") alertNow("call", 5); sound = sv; },
     calldone: b => run(() => rpc("owner_call_done", { p_slug: slug, p_pin: pin, p_id: +b.dataset.id })),
     st: b => { const id = +b.dataset.id; const sel = app.querySelector("#eta-" + id); const eta = b.dataset.useeta === "1" && etaPick[id] ? etaPick[id] : b.dataset.useeta === "1" && sel ? +sel.value : (b.dataset.st === "prep" && sel ? +sel.value : null);
       b.disabled = true; run(() => rpc("owner_order_status", { p_slug: slug, p_pin: pin, p_id: id, p_status: b.dataset.st, p_eta: eta })); },
@@ -5848,13 +6233,21 @@ async function staffView(slug, kitLogin) {
     lockdown: async () => { const on = !(ss && ss.lockdown); if (on && !lkAsk) { lkAsk = true; drawBody(); return; } lkAsk = false; try { await rpc("owner_lockdown", { p_slug: slug, p_pin: pin, p_on: on }); if (ss) ss.lockdown = on; toast(on ? "Lockdown is ON" : "Lockdown is off"); await load(); loadSec("security"); } catch (e) { toast(msg(e)); } drawBody(); },
     ownpin: async () => { const v = app.querySelector("#own-p").value.trim(); ownMsg = ""; if (!/^[0-9]{4,6}$/.test(v)) { ownMsg = "PIN must be 4 to 6 digits."; drawBody(); return; } try { await rpc("owner_set_pins", { p_slug: slug, p_pin: pin, p_owner: v, p_mgr: null, p_kit: null, p_st: null }); pin = v; store.sset("cs_pin_" + slug, pin); ownMsg = "PIN changed."; } catch (e) { ownMsg = msg(e); } drawBody(); },
     bkp: async b => { b.disabled = true; try { const r = await rpc("owner_backup", { p_slug: slug, p_pin: pin }); const blob = new Blob([JSON.stringify(r, null, 2)], { type: "application/json" }); const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "cafesathi-backup-" + slug + "-" + new Date().toISOString().slice(0, 10) + ".json"; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 800); toast("Backup downloaded"); } catch (e) { toast(msg(e)); } b.disabled = false; },
-    stnew: () => { secMsg = ""; stEdit = { id: null, name: "", preset: "waiter", perms: stf.presets.waiter.slice(), from: "", to: "", active: true }; drawBody(); },
-    stedit: b => { secMsg = ""; const x = stf.staff.find(y => y.id === +b.dataset.id); if (!x) return; stEdit = { id: x.id, name: x.name, preset: x.preset, perms: x.perms.slice(), from: x.from || "", to: x.to || "", active: x.active }; drawBody(); },
+    stnew: () => { secMsg = ""; stEdit = { id: null, name: "", preset: "waiter", perms: stf.presets.waiter.slice(), from: "", to: "", active: true, snd: { mode: "ring", lang: nf().voice_lang || "urdu" } }; drawBody(); },
+    sndpop: () => { stSync(); stEdit.pop = !stEdit.pop; drawBody(); },
+    sndset: b => { stSync(); stEdit.snd[b.dataset.f] = b.dataset.v; drawBody(); },
+    sndprev: () => { const sn = stEdit.snd, sv = sound; sound = true; if (sn.mode !== "silent") { kindChime("order"); if (sn.mode === "both") setTimeout(() => speak("order", 5, sn.lang, { items: "2 Cold Coffee", staff: stEdit.name || "Team" }), 1200); } sound = sv; },
+    stlock: b => { stSync(); stEdit.lockOn = b.dataset.v === "lock"; if (!stEdit.lockOn) { stEdit.from = ""; stEdit.to = ""; } drawBody(); },
+    noop: () => {},
+    copyso: () => { const u = location.origin + location.pathname + "#o-" + slug; (navigator.clipboard ? navigator.clipboard.writeText(u) : Promise.reject()).then(() => toast("Link copied"), () => toast(u)); },
+    stedit: b => { secMsg = ""; const x = stf.staff.find(y => y.id === +b.dataset.id); if (!x) return; stEdit = { id: x.id, name: x.name, preset: x.preset, perms: x.perms.slice(), from: x.from || "", to: x.to || "", active: x.active, snd: Object.assign({ mode: "ring", lang: nf().voice_lang || "urdu" }, (nf().staff_snd || {})[String(x.id)] || {}) }; drawBody(); },
     stpre: b => { stSync(); stEdit.preset = b.dataset.k; stEdit.perms = stf.presets[b.dataset.k].slice(); if (b.dataset.k !== "waiter") { stEdit.from = ""; stEdit.to = ""; } drawBody(); },
     stperm: b => { stSync(); const k = b.dataset.k; stEdit.perms = stEdit.perms.includes(k) ? permDrop(stEdit.perms, k) : permAdd(stEdit.perms, k); drawBody(); },
     stcancel: () => { stEdit = null; secMsg = ""; drawBody(); },
     stsave: async () => { stSync(); const e = stEdit, pn = e.pin || ""; secMsg = "";
-      try { await rpc("owner_staff_save", { p_slug: slug, p_pin: pin, p_id: e.id, p_name: e.name, p_preset: e.preset, p_perms: e.perms, p_from: e.preset === "waiter" && e.from ? parseInt(e.from) : null, p_to: e.preset === "waiter" && e.from ? parseInt(e.to) : null, p_new_pin: pn || null, p_active: e.active }); stEdit = null; stf = await rpc("owner_staff_list", { p_slug: slug, p_pin: pin }); toast("Saved"); } catch (er) { secMsg = msg(er); } drawBody(); },
+      try { await rpc("owner_staff_save", { p_slug: slug, p_pin: pin, p_id: e.id, p_name: e.name, p_preset: e.preset, p_perms: e.perms, p_from: e.preset === "waiter" && e.from ? parseInt(e.from) : null, p_to: e.preset === "waiter" && e.from ? parseInt(e.to) : null, p_new_pin: pn || null, p_active: e.active }); const sn = e.snd; stEdit = null; stf = await rpc("owner_staff_list", { p_slug: slug, p_pin: pin });
+        try { const rec = e.id ? stf.staff.find(y => y.id === e.id) : stf.staff.filter(y => y.name === e.name).sort((p, q) => q.id - p.id)[0]; if (rec && sn) { const id = String(rec.id); store.set("cs_ssnd_" + slug + "_" + id, JSON.stringify(sn)); const n = Object.assign({}, (ss && ss.notif) || d.notif || {}); n.staff_snd = Object.assign({}, n.staff_snd || {}); n.staff_snd[id] = { mode: sn.mode, lang: sn.lang }; await rpc("owner_notif_save", { p_slug: slug, p_pin: pin, p_notif: n }); if (ss) ss.notif = n; d.notif = n; } } catch (e2) { /* sound choice stays on this device */ }
+        toast("Saved"); } catch (er) { secMsg = msg(er); } drawBody(); },
     stpin: async b => { const x = stf.staff.find(y => y.id === +b.dataset.id); try { const r = await rpc("owner_staff_reset_pin", { p_slug: slug, p_pin: pin, p_id: +b.dataset.id }); pinShown = { name: x ? x.name : "", pin: r.pin }; } catch (e) { toast(msg(e)); } drawBody(); },
     pindone: () => { pinShown = null; drawBody(); },
     stundo: () => { if (stOffPend) { clearTimeout(stOffPend.t); stOffPend = null; toast("Cancelled. Login stays ON."); drawBody(); } },
@@ -5894,6 +6287,17 @@ async function staffView(slug, kitLogin) {
       catch (e) { editBusy = false; edit.err = msg(e); const el = app.querySelector("#sbody"); const er = el.querySelector(".err"); drawBodyKeepEditor(); }
     },
     rmon: b => loadRep(+b.dataset.d),
+    ccstart: b => { const id = +b.dataset.id, o = d.orders.find(x => x.id === id); if (!o) return; b.disabled = true; run(() => rpc("owner_order_status", { p_slug: slug, p_pin: pin, p_id: id, p_status: "prep", p_eta: o.eta_min || defEta(o) })); },
+    posadd: b => { pos.cart[b.dataset.id] = Math.min(30, (pos.cart[b.dataset.id] || 0) + 1); const e = app.querySelector("#ptiles"), c = app.querySelector("#poscart"), t = app.querySelector("#postot"); if (e) { const sy = e.scrollTop; e.innerHTML = posTiles(); e.scrollTop = sy; } if (c) c.innerHTML = posCart(); if (t) t.textContent = rs(posTot()); const g = app.querySelector('[data-act="posgo"]'); if (g) g.disabled = !d.sessions.length; },
+    posdec: b => { const n = (pos.cart[b.dataset.id] || 0) - 1; if (n <= 0) delete pos.cart[b.dataset.id]; else pos.cart[b.dataset.id] = n; drawBody(); },
+    poscat: b => { pos.cat = b.dataset.c || ""; drawBody(); },
+    posgo: b => { const items = Object.keys(pos.cart).map(id => ({ id, q: pos.cart[id] })); if (!items.length || pos.sid == null) return; b.disabled = true; run(async () => { await rpc("owner_add_items", { p_slug: slug, p_pin: pin, p_session: pos.sid, p_items: items }); pos.cart = {}; toast("Added to bill"); }); },
+    posmode: b => { const sid = pos.sid, ss0 = d.sessions.find(x => x.id === sid); if (!ss0) return; const items = Object.keys(pos.cart).map(id => ({ id, q: pos.cart[id] })), m = b.dataset.m;
+      run(async () => { if (items.length) { await rpc("owner_add_items", { p_slug: slug, p_pin: pin, p_session: sid, p_items: items }); pos.cart = {}; } payFor = { k: "s", id: sid, mode: m, ref: "", oid: "", err: "" }; billSel = ss0.tbl; }); },
+    findbill: () => { const el = app.querySelector("#q"); if (el) q = el.value; armed = null; rbills(); const sc = app.querySelector("#bills"); if (sc && sc.scrollIntoView) sc.scrollIntoView({ behavior: "smooth", block: "start" }); },
+    rcsv: () => { if (!rep) return; const q = v => { let t = v == null ? "" : String(v); if (typeof v === "string" && /^[=+\-@]/.test(t)) t = "'" + t; return '"' + t.replace(/"/g, '""') + '"'; };
+      const rows = [["Month", rep.month], ["Total sales", rep.sales], ["Orders", rep.orders], ["Average order", rep.orders ? Math.round(rep.sales / rep.orders) : 0], ["Unique customers", rep.customers], ["Paid at counter", rep.collected], [], ["Day", "Sales"], ...rep.daily.map(x => [x.d, x.total]), [], ["Top seller", "Qty", "Amount"], ...rep.top.map(t => [t.name, t.q, t.amt])];
+      const csv = "\ufeff" + rows.map(r => r.map(q).join(",")).join("\r\n"); const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" })); a.download = "cafesathi-report-" + rep.month + ".csv"; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 800); toast("Report CSV downloaded"); },
     printqr: () => printQrSheet({ slug, name: d.cafe.name }, d.cafe.tables, d.cafe.takeaway),
     cp: b => copyText(b.dataset.v, b),
     pinsave: async b => {
@@ -5917,7 +6321,7 @@ async function staffView(slug, kitLogin) {
       drawBody(); },
     clearpin: () => {},
   };
-  const I = { osq: t => { osq = t.value; const e = app.querySelector("#olist"); if (e) e.innerHTML = olistFn(); }, stdn: t => { stDelTxt = t.value; }, payoid: t => { if (payFor) payFor.oid = t.value.toUpperCase(); }, tpo: t => { tabUi.oid = t.value.toUpperCase(); }, cbn: t => { cb.name = t.value; }, cbq: t => { cb.q = t.value; const e = app.querySelector("#cblist"); if (e) e.innerHTML = cbListHtml((d.menu || []).filter(m => !m.combo && !m.off && !(m.opts || []).some(g => g.req))); }, cbp: t => { cb.price = t.value.replace(/\D/g, "").slice(0, 6); t.value = cb.price; }, tsp: t => { tabUi.spin = t.value.replace(/\D/g, "").slice(0, 4); t.value = tabUi.spin; }, tnp: t => { tabUi.np = t.value.replace(/\D/g, "").slice(0, 4); t.value = tabUi.np; }, tph: t => { tabUi.ph = t.value.replace(/\D/g, "").slice(0, 10); t.value = tabUi.ph; }, ttb: t => { tabUi.tb = t.value.replace(/\D/g, "").slice(0, 2); t.value = tabUi.tb; }, tnm: t => { tabUi.nm = t.value; }, tq: t => { tabUi.q = t.value; }, ks: t => { kq = t.value; const e = app.querySelector("#kslist"); if (e) { const x = document.createElement("div"); x.innerHTML = stockHtml(); e.innerHTML = x.querySelector("#kslist").innerHTML; } }, rn: t => { rl[+t.dataset.i].n = t.value; }, rd: t => { rl[+t.dataset.i].d = t.value; }, rw: t => { rl[+t.dataset.i].reward = t.value; }, ro: t => { rl[+t.dataset.i].on = t.checked; }, dn: t => { dl[+t.dataset.i].name = t.value; }, dp: t => { dl[+t.dataset.i].pct = t.value; }, df: t => { dl[+t.dataset.i].from = t.value; }, dt: t => { dl[+t.dataset.i].to = t.value; }, don: t => { dl[+t.dataset.i].on = t.checked; }, vno: t => { vr = Object.assign(vr || {}, { no: t.value }); }, vcode: t => { vr = Object.assign(vr || {}, { code: t.value }); }, payref: t => { if (payFor) payFor.ref = t.value; }, q: t => { q = t.value; armed = null; rbills(); }, mq: t => { mq = t.value; const l = app.querySelector("#mlist"); if (l) l.innerHTML = mlist((d.menu || []).filter(m => m.name.toLowerCase().includes(mq.trim().toLowerCase()))); } };
+  const I = { wtq: t => { wt.q = t.value; const p = t.selectionStart; drawBody(); const e = app.querySelector("[data-in=wtq]"); if (e) { e.focus(); try { e.setSelectionRange(p, p); } catch (x) {} } }, posq: t => { pos.q = t.value; const e = app.querySelector("#ptiles"); if (e) e.innerHTML = posTiles(); }, possel: t => { pos.sid = +t.value; }, rsel: t => { repMonth = t.value; loadRep(0); }, osq: t => { osq = t.value; const e = app.querySelector("#olist"); if (e) e.innerHTML = olistFn(); }, stdn: t => { stDelTxt = t.value; }, payoid: t => { if (payFor) payFor.oid = t.value.toUpperCase(); }, tpo: t => { tabUi.oid = t.value.toUpperCase(); }, cbn: t => { cb.name = t.value; }, cbq: t => { cb.q = t.value; const e = app.querySelector("#cblist"); if (e) e.innerHTML = cbListHtml(cbBase()); }, cbp: t => { cb.price = t.value.replace(/\D/g, "").slice(0, 6); t.value = cb.price; const e = app.querySelector("#cbsv"); if (e) e.innerHTML = cbSaveTxt(); }, tsp: t => { tabUi.spin = t.value.replace(/\D/g, "").slice(0, 4); t.value = tabUi.spin; }, tnp: t => { tabUi.np = t.value.replace(/\D/g, "").slice(0, 4); t.value = tabUi.np; }, tph: t => { tabUi.ph = t.value.replace(/\D/g, "").slice(0, 10); t.value = tabUi.ph; }, ttb: t => { tabUi.tb = t.value.replace(/\D/g, "").slice(0, 2); t.value = tabUi.tb; }, tnm: t => { tabUi.nm = t.value; }, tq: t => { tabUi.q = t.value; }, ks: t => { kq = t.value; const e = app.querySelector("#kslist"); if (e) { const x = document.createElement("div"); x.innerHTML = stockHtml(); e.innerHTML = x.querySelector("#kslist").innerHTML; } }, rn: t => { rl[+t.dataset.i].n = t.value; }, rd: t => { rl[+t.dataset.i].d = t.value; }, rw: t => { rl[+t.dataset.i].reward = t.value; }, ro: t => { rl[+t.dataset.i].on = t.checked; }, dn: t => { dl[+t.dataset.i].name = t.value; }, dp: t => { dl[+t.dataset.i].pct = t.value; }, df: t => { dl[+t.dataset.i].from = t.value; }, dt: t => { dl[+t.dataset.i].to = t.value; }, don: t => { dl[+t.dataset.i].on = t.checked; }, vno: t => { vr = Object.assign(vr || {}, { no: t.value }); }, vcode: t => { vr = Object.assign(vr || {}, { code: t.value }); }, payref: t => { if (payFor) payFor.ref = t.value; }, q: t => { q = t.value; armed = null; rbills(); }, mq: t => { mq = t.value; const l = app.querySelector("#mlist"); if (l) l.innerHTML = mlist((d.menu || []).filter(m => m.name.toLowerCase().includes(mq.trim().toLowerCase()))); } };
   function rbills() { const el = app.querySelector("#bills"); if (el) el.innerHTML = billsHtml(); else drawBody(); }
   function drawBodyKeepEditor() { const e = edit; drawBody(); toast(e.err); }
 
@@ -8147,6 +8551,12 @@ function legalView(k) {
 
 </script>
 <script id="pwa-js">
+/* P3-0: status bar colour follows the screen (navy on owner / Super Admin) */
+(function(){var de=document.documentElement;function m(){return document.querySelector('meta[name=theme-color]');}
+function fix(){try{var t=m();if(!t)return;var r=de.getAttribute("data-role"),c=t.getAttribute("content");
+if(r==="staff"||r==="admin"){var w=r==="staff"?"#16213E":"#0A1F5C";if(c!==w){if(t.dataset.prev==null)t.dataset.prev=c||"";t.setAttribute("content",w);}}
+else if(t.dataset.prev!=null){var p=t.dataset.prev;delete t.dataset.prev;if(p&&c!==p)t.setAttribute("content",p);}}catch(e){}}
+try{new MutationObserver(fix).observe(de,{attributes:true,attributeFilter:["data-role"]});var t0=m();if(t0)new MutationObserver(fix).observe(t0,{attributes:true,attributeFilter:["content"]});}catch(e){}fix();})();
 /* CafeSathi app mode: service worker + auto-update, Install button, remembered start screen, pull-to-refresh. Does not touch app data. */
 (function () {
   "use strict";
